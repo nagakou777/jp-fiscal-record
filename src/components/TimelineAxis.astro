@@ -1,0 +1,41 @@
+---
+// 経緯の出来事を、年の軸の上に点で並べる小さな図（期間の図の無い事例に出す）。
+// 点の説明は下の「経緯」の表にある。点の番号と表の行の番号をそろえ、色だけに頼らない。
+// 未来の出来事（予定）は白抜きの点。見た目を変えたいときはこのファイル。
+import { toYear, fmtDate, todayKey } from '../lib/data.mjs';
+const { events } = Astro.props; // 古い順に並んだ timeline
+const now = todayKey();
+const ys = events.map((e: any) => toYear(e.date));
+const min = Math.floor(Math.min(...ys));
+const max = Math.max(Math.ceil(Math.max(...ys)), Math.ceil(now));
+const span = Math.max(1, max - min);
+const x = (y: number) => ((y - min) / span) * 100;
+// 目盛り：幅に応じて 5・10・20 年ごと
+const step = span > 60 ? 20 : span > 25 ? 10 : span > 8 ? 5 : 1;
+const ticks = [];
+for (let t = Math.ceil(min / step) * step; t <= max; t += step) ticks.push(t);
+---
+{events.length >= 2 && (
+  <figure class="tl-axis">
+    <figcaption>出来事の並び（{fmtDate(events[0].date)}〜{fmtDate(events.at(-1).date)}、{events.length}件。番号は下の表と同じ）</figcaption>
+    <div class="ta-plot" aria-hidden="true">
+      <div class="ta-line"></div>
+      {now <= max && <div class="ta-now" style={`left:${x(now)}%`}><span>今</span></div>}
+      {events.map((e: any, i: number) => (
+        <span class={`ta-dot${toYear(e.date) > now ? ' plan' : ''}`} style={`left:${x(toYear(e.date))}%;top:${(i % 3) * 14}px`} title={`${fmtDate(e.date)} ${e.event}`}>{i + 1}</span>
+      ))}
+      {ticks.map((t) => <span class="ta-tick" style={`left:${x(t)}%`}>{t}</span>)}
+    </div>
+  </figure>
+)}
+<style>
+  .tl-axis { margin: 8px 0 12px; }
+  .tl-axis figcaption { font-size: 13px; color: var(--text-2); margin-bottom: 4px; }
+  .ta-plot { position: relative; height: 86px; margin: 0 12px; }
+  .ta-line { position: absolute; left: 0; right: 0; top: 58px; height: 2px; background: var(--text-2); }
+  .ta-dot { position: absolute; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; background: var(--s1); color: #fff; font-size: 10px; line-height: 18px; text-align: center; border: 1px solid var(--bg); }
+  .ta-dot.plan { background: var(--bg); color: var(--text); border: 1px dashed var(--text-2); }
+  .ta-now { position: absolute; top: 0; bottom: 18px; border-left: 1px dashed var(--text); }
+  .ta-now span { position: absolute; top: -2px; left: 3px; font-size: 11px; color: var(--text); }
+  .ta-tick { position: absolute; top: 64px; transform: translateX(-50%); font-size: 11px; color: var(--text-2); }
+</style>

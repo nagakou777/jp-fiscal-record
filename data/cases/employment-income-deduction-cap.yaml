@@ -1,0 +1,127 @@
+id: employment-income-deduction-cap
+title: 給与所得控除の上限の引き下げ
+summary: 給与所得控除は、2013年分から上限（給与収入1,500万円超で245万円）が設けられ、段階的に引き下げられて、2020年分からは給与収入850万円超で195万円になった
+summary_source_ids: [s2, s3]
+side: tax
+category: [p4-deduction-insurance]
+tax_type: 国税 / 所得税（給与所得控除）
+status: 変更済み
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    2012年、財務副大臣は、給与所得者の必要経費が収入の増加につれて上がっていくものではないこと、諸外国にも上限があることから、2013年分から給与収入1,500万円超の人の控除の上限を245万円にすると説明した。
+  source_ids: [s3]
+current_state:
+  text: |-
+    2020年分からの給与所得控除は、給与収入850万円超で195万円が上限（所得税法第28条第3項）。
+    それより前は、給与収入1,000万円超で220万円が上限だった。
+    2020年分からは、給与所得控除が全体で10万円下がり、どの所得にも使える基礎控除が10万円上がった。
+  as_of: "2026-12-07"
+  source_ids: [s1, s2, s5]
+government_rationale:
+  text: |-
+    2018年、財務省主税局長は、給与所得控除が給与所得者の勤務関連の支出や主要国の概算控除と比べて過大なため、上限がかかる給与収入を850万円超に下げると説明した。子育てや介護の世帯に配慮し、給与所得者の96%は負担増にならない見込みだとした。
+    あわせて、働き方の多様化を踏まえ、給与所得控除などから、どの所得にも適用される基礎控除へ負担調整の比重を移すとした。
+  source_ids: [s5]
+criticisms:
+  - text: |-
+      2014年の国会で、上限がかかる給与収入を2016年分から1,200万円、2017年分から1,000万円に下げる改正について、大企業の課長・部長級への課税強化でよいのか、との質疑があった。
+    source_ids: [s4]
+  - text: |-
+      2018年の採決の際、一部の給与所得者に負担を求める改正で、選挙の公約に無かった、上限の引き下げで今後もなし崩しの増税がありうる、との反対意見が述べられた。
+    source_ids: [s6]
+timeline:
+  - date: "2013"
+    event: 上限を設定（給与収入1,500万円超で245万円）
+    source_ids: [s3]
+  - date: "2016"
+    event: 上限がかかる給与収入を1,200万円超に引き下げ（上限額は230万円。2014年の改正）
+    source_ids: [s4, s7]
+  - date: "2017"
+    event: 上限がかかる給与収入を1,000万円超に引き下げ（上限額は220万円）
+    source_ids: [s1, s4]
+  - date: "2020-01-01"
+    event: 上限を給与収入850万円超で195万円に。給与所得控除を全体で10万円下げ、基礎控除を10万円上げた
+    source_ids: [s2, s5]
+legal_basis:
+  - law_id: 340AC0000000033
+    law_title: 所得税法
+    law_number: 昭和四十年法律第三十三号
+    article: 第28条第3項
+    role: その他
+    revisions:
+      - amending_law: 所得税法等の一部を改正する法律
+        amending_law_number: 平成三十年法律第七号
+        promulgated: "2018-03-31"
+        effective: "2020-01-01"
+        before: 四前項に規定する収入金額が六百六十万円を超え千万円以下である場合百八十六万円と当該収入金額から六百六十万円を控除した金額の百分の十に相当する金額との合計額五前項に規定する収入金額が千万円を超える場合二百二十万円
+        after: 四前項に規定する収入金額が六百六十万円を超え八百五十万円以下である場合百七十六万円と当該収入金額から六百六十万円を控除した金額の百分の十に相当する金額との合計額五前項に規定する収入金額が八百五十万円を超える場合百九十五万円
+        summary: 上限がかかる給与収入を1,000万円超から850万円超に、上限額を220万円から195万円に（第1号〜第3号も10万円ずつ下がった）
+        diff_url: null
+        source_ids: [s1, s2]
+rs_project_ids: []
+hook:
+  label: 給与所得控除の上限
+  order: 8
+  before: { heading: "2013年分から", value: "245万円", caption: "給与収入1,500万円超の人の上限として設けられた" }
+  after: { heading: "2020年分から", value: "195万円", caption: "給与収入850万円超で上限" }
+  source_ids: [s3, s2]
+sources:
+  - id: s1
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 所得税法 2019年1月1日施行の版（第28条第3項）
+    date: "2019-01-01"
+    url: https://laws.e-gov.go.jp/law/340AC0000000033/20190101_430AC0000000007
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 所得税法 2020年1月1日施行の版（第28条第3項）
+    date: "2020-01-01"
+    url: https://laws.e-gov.go.jp/law/340AC0000000033/20200101_430AC0000000007
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 社会保障と税の一体改革に関する特別委員会 2012年5月24日 財務副大臣の答弁
+    date: "2012-05-24"
+    url: https://kokkai.ndl.go.jp/txt/118004401X00720120524/209
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2014年3月18日 委員の質疑
+    date: "2014-03-18"
+    url: https://kokkai.ndl.go.jp/txt/118614370X00520140318/98
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2018年3月22日 財務省主税局長の答弁
+    date: "2018-03-22"
+    url: https://kokkai.ndl.go.jp/txt/119614370X00520180322/136
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2018年3月28日 反対討論
+    date: "2018-03-28"
+    url: https://kokkai.ndl.go.jp/txt/119614370X00720180328/127
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 財務金融委員会 2016年2月12日 委員の質疑（2016年分・2017年分の上限額）
+    date: "2016-02-12"
+    url: https://kokkai.ndl.go.jp/txt/119004376X00220160212/28
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

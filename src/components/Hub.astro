@@ -1,0 +1,22 @@
+---
+// 「知りたいこと」から各ページへの入口（トップ・/tax/・/spending/）。中身は src/lib/sections.mjs。
+import { SECTIONS } from '../lib/sections.mjs';
+import { u } from '../lib/url.mjs';
+const { side, heading = true } = Astro.props;
+const s = SECTIONS[side];
+---
+<section class="hub">
+  {heading && <h2>{s.title}</h2>}
+  <ul class="qcards">
+    {s.pages.map((p) => (
+      <li><a href={u(p.path)}><span class="q">{p.q}</span><span class="t">{p.title} →</span></a></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .qcards { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .qcards a { display: block; border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; text-decoration: none; color: var(--text); height: 100%; box-sizing: border-box; }
+  .qcards a:hover, .qcards a:focus-visible { border-color: var(--s1); }
+  .qcards .q { display: block; font-weight: bold; line-height: 1.5; }
+  .qcards .t { display: block; margin-top: 6px; color: var(--s1); font-size: 14px; }
+</style>

@@ -1,0 +1,37 @@
+---
+// 控除・保険料の変化（視点4）。数字は各事例（出典付き）から出し、このページでは新しい数字を足さない。
+// 載せる事例は分類 p4-deduction-insurance と、減税の事例 EXTRA。増減の向きはサイトでは判定せず、事例の文章で読んでもらう。
+import Base from '../../layouts/Base.astro';
+import { load, fmtDate, sortKey, lastChecked, checkLabel } from '../../lib/data.mjs';
+import { u } from '../../lib/url.mjs';
+const EXTRA = ['fixed-tax-cut-2024'];
+const { cases } = load();
+const list = cases.filter((c) => c.category.includes('p4-deduction-insurance') || EXTRA.includes(c.id))
+  .map((c) => ({ c, start: [...c.timeline].sort((a, b) => sortKey(a.date) - sortKey(b.date))[0]?.date }))
+  .sort((a, b) => sortKey(a.start ?? '9999') - sortKey(b.start ?? '9999'));
+---
+<Base title="控除・保険料の変化" checkedLabel="載せている事例のうち、いちばん新しい確認日" lastChecked={lastChecked(list.map((x) => x.c.last_checked))}>
+  <h1>控除・保険料の変化</h1>
+  <p class="lead">税率が同じでも、所得から差し引く額（控除）や社会保険料が変わると、手取りは変わります。負担が増える方向の変化と減る方向の変化を、同じ基準で並べます。</p>
+  <ul class="note-list">
+    <li>控除の額が何年も据え置かれると、物価や賃金が上がったぶん、実質的な負担が増えることがあります（事例「基礎控除の長い据え置き」）。</li>
+    <li>各事例の数字と出典は、事例のページにあります。</li>
+  </ul>
+  <ol class="dlist">
+    {list.map(({ c, start }) => (
+      <li>
+        <span class="when">{start ? `${fmtDate(start)}〜` : ''}</span>
+        <a href={u(`/${c.side}/cases/${c.id}/`)}><strong>{c.title}</strong></a>
+        <span class="badge">{checkLabel(c).text}{checkLabel(c).partial && '・一部未確認'}</span>
+        <p>{c.summary}</p>
+      </li>
+    ))}
+  </ol>
+  <p>税率そのものの変化は<a href={u('/tax/rates/')}>税率の推移</a>、税と保険料の負担全体は<a href={u('/tax/burden/')}>国民負担率</a>で見られます。</p>
+</Base>
+<style>
+  .dlist { list-style: none; padding: 0; }
+  .dlist li { border-left: 4px solid var(--s1); padding: 4px 0 4px 12px; margin-bottom: 16px; }
+  .dlist .when { display: block; font-size: 13px; color: var(--text-2); }
+  .dlist p { margin: 4px 0 0; font-size: 15px; }
+</style>

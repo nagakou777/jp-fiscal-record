@@ -1,0 +1,263 @@
+---
+// 統合年表（縦）。上に選んだ数字の図を固定し、読み進めると縦線が出来事の年へ動く（案A）。年代ごとに区切り、税・支出・事例で絞り込み、新しい順／古い順を切り替える。
+// 税と支出は色と文字（「税」「支出」）の両方で区別する（色だけに頼らない）。ビルドした日より後の出来事には「予定」を付ける。
+// 見た目を変えたいときはこのファイルの <style>、絞り込みの動きは <script>。
+import Base from '../layouts/Base.astro';
+import { load, fmtDate, sortKey, lastChecked, toYear, todayKey } from '../lib/data.mjs';
+import { u } from '../lib/url.mjs';
+const { cases, rates, burden } = load();
+const now = todayKey();
+const yearOf = (d: string) => Number(/(\d{4})/.exec(d)![1]);
+const short = (c: any) => c.hook?.label ?? c.title;
+const events = cases.flatMap((c) => c.timeline.map((t) => ({ ...t, c })))
+  .sort((a, b) => sortKey(a.date) - sortKey(b.date));
+// 上に固定する図で追う数字。[年, 値] の並び。税率は施行日からの階段、国民負担率は年度ごと
+const stepOf = (tax: string, item: string) => rates.filter((r: any) => r.tax === tax && r.item === item && r.status === '施行済み')
+  .map((r: any) => [toYear(r.effective_date), Number(r.rate_total || r.rate_national)]).sort((a: any, b: any) => a[0] - b[0]);
+const SERIES = {
+  burden: { label: '国民負担率', kind: 'line', pts: burden.map((r: any) => [toYear(r.fiscal_year), Number(r.national_burden), r.kind]) },
+  cons: { label: '消費税の標準税率', kind: 'step', pts: stepOf('消費税', '標準税率') },
+  income: { label: '所得税の最高税率', kind: 'step', pts: stepOf('所得税', '最高税率') },
+  corp: { label: '法人税の基本税率', kind: 'step', pts: stepOf('法人税', '基本税率') },
+  pension: { label: '厚生年金の保険料率', kind: 'step', pts: stepOf('厚生年金保険料', '保険料率（労使の合計）') },
+  health: { label: '協会けんぽの健康保険料率', kind: 'step', pts: stepOf('健康保険料（協会けんぽ）', '保険料率（労使の合計。2009年9月からは全国平均）') },
+  gasoline: { label: 'ガソリン税（1リットルあたり）', kind: 'step', unit: '円', pts: stepOf('ガソリン税（揮発油税・地方揮発油税）', '税率（1キロリットルあたり。合計は揮発油税と地方道路税・地方揮発油税の和）').map((p: any) => [p[0], p[1] / 1000]) },
+};
+const EVENT_KS = events.map((e) => [Number(sortKey(e.date).toFixed(3)), e.c.side]);
+// 区切り：ビルドした日までの出来事は年代ごと、それより後は「これからの予定」にまとめる
+const past = events.filter((e) => sortKey(e.date) <= now);
+const future = events.filter((e) => sortKey(e.date) > now);
+const decades = [...new Set(past.map((e) => Math.floor(yearOf(e.date) / 10) * 10))];
+const groups = [
+  ...decades.map((d) => ({ id: `d${d}`, label: `${d}年代`, items: past.filter((e) => Math.floor(yearOf(e.date) / 10) * 10 === d) })),
+  ...(future.length ? [{ id: 'future', label: 'これからの予定', items: future }] : []),
+];
+const caseOptions = [...cases].sort((a, b) => (a.side === b.side ? short(a).localeCompare(short(b), 'ja') : a.side === 'tax' ? -1 : 1));
+---
+<Base title="年表" checkedLabel="載せている事例のうち、いちばん新しい確認日" lastChecked={lastChecked(cases.map((c) => c.last_checked))}>
+  <h1>年表</h1>
+  <p class="lead">すべての事例の出来事を、年代ごとに並べています（{events.length}件）。出典は各事例のページにあります。</p>
+
+  <div class="controls">
+    <div class="chips" role="group" aria-label="税・支出で絞り込む">
+      <label><input type="radio" name="side" value="" checked /><span>すべて</span></label>
+      <label><input type="radio" name="side" value="tax" /><span>税・保険料</span></label>
+      <label><input type="radio" name="side" value="spending" /><span>支出</span></label>
+    </div>
+    <div class="row2">
+      <label class="sel">事例：
+        <select id="case">
+          <option value="">すべての事例</option>
+          {caseOptions.map((c) => <option value={c.id}>{c.side === 'tax' ? '税' : '支出'}｜{short(c)}</option>)}
+        </select>
+      </label>
+      <button type="button" id="order" aria-pressed="true">並び：新しい順</button>
+    </div>
+    <nav class="jump" aria-label="年代へ移動">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
+    </nav>
+    <p class="count" aria-live="polite"><span id="shown">{events.length}</span>件を表示</p>
+  </div>
+
+  <figure class="tl-chart" id="tlchart">
+    <div class="tlc-row">
+      <label class="tlc-pick">数字：<select id="tlc-series">
+        {Object.entries(SERIES).map(([k, v]) => <option value={k}>{v.label}</option>)}
+      </select></label>
+      <button type="button" id="tlc-fold" aria-expanded="true" aria-controls="tlc-svg">図をたたむ</button>
+    </div>
+    <p class="tlc-read" id="tlc-read"></p>
+    <svg id="tlc-svg" class="tlc-svg" height="96" role="img" aria-label="選んだ数字の推移と、いま読んでいる出来事の年"></svg>
+    <script type="application/json" id="tlc-data" set:html={JSON.stringify({ series: SERIES, events: EVENT_KS })} />
+  </figure>
+  <p class="src tlc-src">図：読み進めると、縦の点線がいま読んでいる出来事の年へ動きます。下の短い線は出来事（青＝税、橙＝支出）。出典：国民負担率は財務省「国民負担率の推移」、税率は e-Gov 法令検索・国会会議録（ガソリン税の1993年以前は財務省『平成財政史』も）、保険料率は日本年金機構・全国健康保険協会。値の表は<a href={u('/tax/rates/')}>税率の推移</a>・<a href={u('/tax/burden/')}>国民負担率の推移</a>。</p>
+
+  <div id="tl" class="tl">
+    {groups.map(({ id, label, items }) => (
+      <section class="decade" id={id}>
+        <h2>{label}</h2>
+        <ol>
+          {items.map((e) => {
+            const future = sortKey(e.date) > now;
+            return (
+              <li class={`ev ${e.c.side}${future ? ' future' : ''}`} data-side={e.c.side} data-case={e.c.id} data-k={sortKey(e.date).toFixed(3)}>
+                <span class="dot" aria-hidden="true"></span>
+                <div class="when">{fmtDate(e.date)}{future && <span class="badge plan">予定</span>}</div>
+                <div class="what"><span class="badge">{e.c.side === 'tax' ? '税' : '支出'}</span><a href={u(`/${e.c.side}/cases/${e.c.id}/`)}>{short(e.c)}</a></div>
+                <p class="ev-text">{e.event}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
+  <p id="empty" class="note" hidden>条件に合う出来事はありません。</p>
+  <div class="tl-bar" id="tlbar" hidden>
+    <span><span id="shown2"></span>件</span>
+    <button type="button" id="tocontrols">絞り込み・並びを変える ↑</button>
+  </div>
+
+  <script>
+    const tl = document.getElementById('tl')!;
+    const caseSel = document.getElementById('case') as HTMLSelectElement;
+    const orderBtn = document.getElementById('order')!;
+    const shown = document.getElementById('shown')!;
+    const empty = document.getElementById('empty')!;
+    let newestFirst = false;
+
+    // 並び：古い順で作ってあるので、新しい順のときは年代と各年代の中の順を逆にする
+    function reverseOrder() {
+      // 「これからの予定」の中は、どちらの並びでも近い予定から
+      for (const ol of tl.querySelectorAll('section:not(#future) ol')) [...ol.children].reverse().forEach((li) => ol.appendChild(li));
+      [...tl.children].reverse().forEach((s) => tl.appendChild(s));
+      const nav = document.querySelector('.jump')!;
+      [...nav.children].reverse().forEach((a) => nav.appendChild(a));
+    }
+    function setOrder(newest: boolean) {
+      if (newest !== newestFirst) { reverseOrder(); newestFirst = newest; }
+      orderBtn.textContent = newest ? '並び：新しい順' : '並び：古い順';
+      orderBtn.setAttribute('aria-pressed', String(newest));
+    }
+    // 絞り込み：税・支出と事例。出来事が0件になった年代は隠す
+    function filter() {
+      const side = (document.querySelector('input[name="side"]:checked') as HTMLInputElement).value;
+      const cid = caseSel.value;
+      let n = 0;
+      for (const sec of tl.querySelectorAll<HTMLElement>('.decade')) {
+        let m = 0;
+        for (const li of sec.querySelectorAll<HTMLElement>('.ev')) {
+          const ok = (!side || li.dataset.side === side) && (!cid || li.dataset.case === cid);
+          li.hidden = !ok; if (ok) m++;
+        }
+        sec.hidden = m === 0;
+        const a = document.querySelector<HTMLElement>(`.jump a[href="#${sec.id}"]`);
+        if (a) a.hidden = m === 0;
+        n += m;
+      }
+      shown.textContent = String(n);
+      document.getElementById('shown2')!.textContent = String(n);
+      empty.hidden = n > 0;
+    }
+    for (const r of document.querySelectorAll('input[name="side"]')) r.addEventListener('change', filter);
+    caseSel.addEventListener('change', filter);
+    orderBtn.addEventListener('click', () => setOrder(!newestFirst));
+    // 絞り込みの欄が画面の外に出たら、下に細い帯を出す（欄を上に固定すると、スマホで本文が狭くなるため）
+    const controls = document.querySelector('.controls')!;
+    const bar = document.getElementById('tlbar')!;
+    const shown2 = document.getElementById('shown2')!;
+    new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; shown2.textContent = shown.textContent; }).observe(controls);
+    document.getElementById('tocontrols')!.addEventListener('click', () => controls.scrollIntoView({ behavior: 'smooth' }));
+    setOrder(true);
+
+    // ---- 上に固定する図（案A）：選んだ数字の線と、いま画面のいちばん上にある出来事の年の縦線
+    // 図の形を変えたいときは draw()、縦線の年の決め方は currentYear()
+    const { series, events: evKs } = JSON.parse(document.getElementById('tlc-data')!.textContent!);
+    const svg = document.getElementById('tlc-svg') as unknown as SVGSVGElement;
+    const read = document.getElementById('tlc-read')!;
+    const pick = document.getElementById('tlc-series') as HTMLSelectElement;
+    const chartBox = document.getElementById('tlchart')!;
+    const X0 = 1960, X1 = 2030;
+    const d = new Date();
+    const NOW = d.getFullYear() + d.getMonth() / 12 + (d.getDate() - 1) / 365;
+    // 階段の数字は、その時点で施行されていた値。国民負担率はその年度の値（見通しなどは注記）
+    function valueAt(k: string, t: number): [number, string] | null {
+      const s = series[k];
+      if (s.kind === 'line') { const p = s.pts.find((p: any) => Math.floor(p[0]) === Math.floor(t - 0.25)); return p ? [p[1], p[2] === '実績' ? '' : `（${p[2]}）`] : null; }
+      let v: number | null = null; for (const p of s.pts) if (p[0] <= t) v = p[1];
+      return v === null ? null : [v, ''];
+    }
+    function visiblePts(k: string) {
+      const s = series[k]; if (s.kind === 'line') return s.pts;
+      const a = s.pts.filter((p: any) => p[0] >= X0); const v0 = valueAt(k, X0);
+      return v0 && (!a.length || a[0][0] > X0) ? [[X0, v0[0]], ...a] : a;
+    }
+    const fmt = (v: number) => `${+v.toFixed(3)}${series[pick.value].unit ?? '%'}`;
+    function draw(t: number) {
+      const k = pick.value, W = svg.clientWidth || 340, H = 96, pad = 6;
+      const x = (y: number) => pad + (Math.min(X1, Math.max(X0, y)) - X0) / (X1 - X0) * (W - pad * 2);
+      const pts = visiblePts(k), vals = pts.map((p: any) => p[1]);
+      const lo = Math.min(...vals), hi = Math.max(...vals), m = (hi - lo) * 0.15 || 1;
+      const y = (v: number) => H - 22 - (v - (lo - m)) / (hi - lo + 2 * m) * (H - 30);
+      let d = '';
+      if (series[k].kind === 'line') pts.forEach((p: any, i: number) => { d += `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`; });
+      else { pts.forEach((p: any, i: number) => { d += i ? `H${x(p[0]).toFixed(1)}V${y(p[1]).toFixed(1)}` : `M${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`; }); d += `H${x(Math.min(X1, NOW)).toFixed(1)}`; }
+      const grid = [1970, 1990, 2010, 2030].map((g) => `<line x1="${x(g)}" x2="${x(g)}" y1="2" y2="${H - 16}" class="g"/><text x="${x(g)}" y="${H - 2}" text-anchor="${g === 2030 ? 'end' : 'middle'}">${g}</text>`).join('');
+      const ticks = evKs.map(([ek, side]: [number, string]) => `<line x1="${x(ek).toFixed(1)}" x2="${x(ek).toFixed(1)}" y1="${H - 21}" y2="${H - 16}" class="t ${side}"/>`).join('');
+      const v = valueAt(k, t);
+      svg.innerHTML = grid + `<path d="${d}" class="l"/>` + ticks + `<line x1="${x(t)}" x2="${x(t)}" y1="2" y2="${H - 16}" class="cur"/>` + (v ? `<circle cx="${x(t)}" cy="${y(v[0])}" r="4.5" class="dotc"/>` : '');
+      read.textContent = `${Math.floor(t)}年ごろ　${series[k].label}：${v ? fmt(v[0]) + v[1] : 'データなし'}`;
+    }
+    function currentYear() {
+      const top = chartBox.getBoundingClientRect().bottom + 8;
+      let best: number | null = null;
+      for (const li of tl.querySelectorAll<HTMLElement>('.ev')) {
+        if (li.hidden || (li.closest('.decade') as HTMLElement).hidden) continue;
+        const r = li.getBoundingClientRect();
+        if (r.bottom > top) { best = Number(li.dataset.k); break; }
+      }
+      return best ?? NOW;
+    }
+    let raf = 0;
+    const update = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => draw(currentYear())); };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    pick.addEventListener('change', update);
+    for (const el of [orderBtn, caseSel, ...document.querySelectorAll('input[name="side"]')]) el.addEventListener('change', update);
+    orderBtn.addEventListener('click', update);
+    const fold = document.getElementById('tlc-fold')!;
+    fold.addEventListener('click', () => {
+      const open = fold.getAttribute('aria-expanded') !== 'true';
+      fold.setAttribute('aria-expanded', String(open)); fold.textContent = open ? '図をたたむ' : '図を出す';
+      svg.style.display = open ? '' : 'none'; update();
+    });
+    update();
+  </script>
+</Base>
+<style>
+  .controls { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  /* 上に固定する図（案A） */
+  .tl-chart { position: sticky; top: 0; z-index: 4; margin: 8px -16px 0; padding: 4px 16px 2px; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .tlc-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+  .tlc-pick select { font-size: 13px; padding: 2px; max-width: 11em; }
+  #tlc-fold { font-size: 12px; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; }
+  .tlc-read { margin: 2px 0 0; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tlc-svg { display: block; width: 100%; }
+  .tlc-svg :global(text) { font-size: 10px; fill: var(--text-2); }
+  .tlc-svg :global(.g) { stroke: var(--rule); }
+  .tlc-svg :global(.l) { fill: none; stroke: var(--s1); stroke-width: 2; }
+  .tlc-svg :global(.t) { stroke-width: 1.2; }
+  .tlc-svg :global(.t.tax) { stroke: var(--s1); }
+  .tlc-svg :global(.t.spending) { stroke: var(--s2); }
+  .tlc-svg :global(.cur) { stroke: var(--text); stroke-dasharray: 3 2; }
+  .tlc-svg :global(.dotc) { fill: var(--s1); stroke: var(--bg); stroke-width: 2; }
+  .tlc-src { font-size: 12px; color: var(--text-2); margin: 4px 0 0; }
+  .tl-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 16px; background: var(--bg); border-top: 1px solid var(--rule); font-size: 14px; }
+  .tl-bar[hidden] { display: none; }
+  .tl-bar button { font-size: 14px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--s1); background: var(--s1); color: #fff; cursor: pointer; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span { display: inline-block; font-size: 14px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; }
+  .chips input:checked + span { background: var(--s1); border-color: var(--s1); color: #fff; }
+  .chips input:focus-visible + span { outline: 2px solid var(--s1); outline-offset: 2px; }
+  .row2 { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .sel { font-size: 14px; flex: 1; min-width: 200px; display: flex; align-items: center; gap: 4px; }
+  .sel select { flex: 1; min-width: 0; font-size: 14px; padding: 4px; }
+  #order { font-size: 14px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; }
+  .jump { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; font-size: 13px; padding-bottom: 2px; }
+  .jump a { flex: none; padding: 2px 8px; border-radius: 4px; background: var(--surface); text-decoration: none; }
+  .jump a[hidden] { display: none; }
+  .count { margin: 6px 0 0; font-size: 13px; color: var(--text-2); }
+  .decade { scroll-margin-top: 150px; }
+  .decade h2 { font-size: 1.1rem; }
+  .decade ol { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--rule); margin-left: 6px; }
+  .ev { position: relative; padding: 4px 0 14px; }
+  .ev .dot { position: absolute; left: -29px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--s1); border: 2px solid var(--bg); }
+  .ev.spending .dot { background: var(--s2); }
+  .ev.future .dot { background: var(--bg); border: 2px dashed var(--text-2); }
+  .when { font-weight: 700; font-size: 15px; }
+  .plan { border-style: dashed; margin-left: 6px; }
+  .what { margin: 2px 0; }
+  .ev-text { margin: 2px 0 0; font-size: 14px; color: var(--text-2); line-height: 1.6; }
+</style>

@@ -1,0 +1,181 @@
+id: child-dependent-deduction-abolished
+title: 年少扶養控除（16歳未満の扶養控除）の廃止
+summary: 2010年度の税制改正で、子ども手当の創設とあわせて16歳未満の扶養控除が廃止された。手当は2012年に所得制限のある児童手当に戻り、2024年10月から所得制限がなくなったが、控除は戻っていない（2026年12月24日時点）
+summary_source_ids: [s1, s3, s6, s7, s11, s12]
+side: tax
+category: [p4-deduction-insurance, p6-tax-and-benefit, p7-claim-vs-result]
+tax_type: 国税・地方税 / 所得税・個人住民税の扶養控除
+status: 廃止
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    2010年、財務大臣は、平成22年度税制改正で「控除から手当へ」という考え方の下、子ども手当の創設と相まって年少扶養控除を廃止すると説明した。
+    ねらいは所得再分配機能の回復で、高所得者の負担がやや大きくなり、手当によって低所得者にはより手厚い支援になるとした。
+  source_ids: [s3, s4]
+current_state:
+  text: |-
+    今の所得税法で扶養控除の対象になる「控除対象扶養親族」は、扶養親族のうち年齢16歳以上の者で、控除額は1人38万円（19歳以上23歳未満は63万円、70歳以上は48万円。所得税法第2条・第84条）。
+    e-Gov で見られる2028年1月施行予定の版まで、この定めは変わっていない。
+    子ども手当は2012年に児童手当に戻り、所得制限が設けられた。その際、年少扶養控除の復活を含めて検討する条項が加えられた。
+    2024年の改正（令和6年法律第47号）で、児童手当の所得制限を定めた条文（児童手当法第5条）が削除され、2024年10月1日から所得制限はなくなった。支給の期間は高校生年代まで延びた。
+    2025年12月、首相は、年少扶養控除を再び導入すべきかは、控除から手当へとした経緯を踏まえる必要があると答弁した。
+    高校生の年代（16〜18歳）の扶養控除は、首相が、縮減を指示してはいないが、児童手当の拡充が決まってからの検討事項として、与党の税制調査会で議論されていると答弁した（2025年12月）。与党の2027年度の税制改正大綱（2026年12月18日）でも結論は出ず、「引き続き検討を進め、結論を得る」とされた。
+  as_of: "2026-12-24"
+  source_ids: [s1, s2, s6, s7, s8, s9, s11, s12, s13, s15]
+government_rationale:
+  text: |-
+    財務大臣は、「控除から手当へ」は目的税化を考えたものではなく、所得再分配機能の回復などのためで、子ども手当により低所得者への支援が手厚くなると説明した。
+    2012年の児童手当法の改正で、厚生労働大臣は、所得制限以上の世帯にも月額5,000円を支給するのは、年少扶養控除の廃止に伴う手取り額の減少に対応するためと説明した。
+    2024年、首相は、児童手当の所得制限の撤廃や高校生年代への延長などで経済的な支援を強めているとし、子ども手当の創設に合わせて「所得控除から手当へ」の考え方で廃止された年少扶養控除の復活は検討課題としていないと答弁した。
+  source_ids: [s4, s6, s14]
+criticisms:
+  - text: |-
+      2010年の採決の際、住民税の年少扶養控除も廃止するのは公約に反する、子ども手当の額によってはかえって負担が増える家庭がある、との反対意見が述べられた。
+    source_ids: [s5]
+  - text: |-
+      2025年の国会で、高校生年代の扶養控除は、児童手当が十分な額にならない限り残すべきだとして、首相に方針がただされた。
+    source_ids: [s10]
+timeline:
+  - date: "2010-03-05"
+    event: 財務大臣が国会で、平成22年度税制改正で子ども手当の創設と相まって年少扶養控除を廃止すると説明
+    source_ids: [s3]
+  - date: "2012-03-23"
+    event: 児童手当法の改正案を修正して可決（名称を児童手当に戻し、所得制限を規定。年少扶養控除の復活を含む検討条項）
+    source_ids: [s7]
+  - date: "2024-10-01"
+    event: 児童手当の所得制限がなくなり、支給の期間が高校生年代まで延びた（令和6年法律第47号の施行）
+    source_ids: [s11, s12, s13]
+  - date: "2025-12-10"
+    event: 首相が、高校生年代の扶養控除は与党の税制調査会で議論中と答弁
+    source_ids: [s8]
+legal_basis:
+  - law_id: 340AC0000000033
+    law_title: 所得税法
+    law_number: 昭和四十年法律第三十三号
+    article: 第2条第1項第34号の2、第84条
+    role: 対象
+    revisions: []
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 所得税法（昭和40年法律第33号）2026年12月1日施行の版（第2条第1項第34号の2・第84条）
+    date: "2026-12-01"
+    url: https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 所得税法 2028年1月1日施行予定の版（第84条）
+    date: "2028-01-01"
+    url: https://laws.e-gov.go.jp/law/340AC0000000033/20280101_508AC0000000012
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 予算委員会 2010年3月5日 財務大臣の答弁
+    date: "2010-03-05"
+    url: https://kokkai.ndl.go.jp/txt/117415261X00620100305/52
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2010年3月10日 財務大臣の答弁
+    date: "2010-03-10"
+    url: https://kokkai.ndl.go.jp/txt/117415254X00820100310/36
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2010年3月2日 反対討論
+    date: "2010-03-02"
+    url: https://kokkai.ndl.go.jp/txt/117405254X01120100302/53
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 厚生労働委員会 2012年3月15日 厚生労働大臣の所信
+    date: "2012-03-15"
+    url: https://kokkai.ndl.go.jp/txt/118014260X00220120315/3
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2012年3月23日 児童手当法改正案の討論（修正の内容）
+    date: "2012-03-23"
+    url: https://kokkai.ndl.go.jp/txt/118005254X01020120323/30
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2025年12月10日 内閣総理大臣の答弁
+    date: "2025-12-10"
+    url: https://kokkai.ndl.go.jp/txt/121905261X00720251210/106
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s9
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 予算委員会 2025年12月15日 内閣総理大臣の答弁
+    date: "2025-12-15"
+    url: https://kokkai.ndl.go.jp/txt/121915261X00620251215/94
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2025年12月10日 委員の質疑
+    date: "2025-12-10"
+    url: https://kokkai.ndl.go.jp/txt/121905261X00720251210/105
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s11
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 児童手当法（昭和46年法律第73号）2024年10月1日施行の版（第5条は削除。令和6年法律第47号による改正）
+    date: "2024-10-01"
+    url: https://laws.e-gov.go.jp/law/346AC0000000073/20241001_506AC0000000047
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s12
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 児童手当法 2024年6月12日施行の版（改正前の第5条。所得が政令で定める額以上なら支給しない）
+    date: "2024-06-12"
+    url: https://laws.e-gov.go.jp/law/346AC0000000073/20240612_506AC0000000047
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s13
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2024年5月17日 こども政策担当大臣の趣旨説明（所得制限の撤廃・支給期間の延長）
+    date: "2024-05-17"
+    url: https://kokkai.ndl.go.jp/txt/121315254X01920240517/3
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s14
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2024年4月2日 内閣総理大臣の答弁（年少扶養控除の復活）
+    date: "2024-04-02"
+    url: https://kokkai.ndl.go.jp/txt/121305254X01620240402/30
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s15
+    type: 政党資料
+    publisher: 自由民主党・日本維新の会（与党の税制改正大綱）
+    title: 令和9年度税制改正大綱（2026年12月18日）
+    date: "2026-12-18"
+    url: https://storage2.jimin.jp/pdf/news/policy/214884_1.pdf
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

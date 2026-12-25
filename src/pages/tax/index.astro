@@ -1,0 +1,26 @@
+---
+// 入ってくるお金（税・保険料） の入口。並びと説明は src/lib/sections.mjs。
+import Base from '../../layouts/Base.astro';
+import Hub from '../../components/Hub.astro';
+import HookCard from '../../components/HookCard.astro';
+import { load } from '../../lib/data.mjs';
+import { u } from '../../lib/url.mjs';
+// 「説明と実態」の数字カードを、この側の事例から3枚（hook.order の順）
+const hooks = load().cases.filter((c) => c.side === 'tax' && c.hook).sort((a, b) => a.hook.order - b.hook.order).slice(0, 3);
+---
+<Base title="入ってくるお金（税・保険料）" lastChecked={null}>
+  <h1>入ってくるお金（税・保険料）</h1>
+  <p class="lead">国に入ってくるお金（税と社会保険料）について、知りたいことから選んでください。</p>
+  {hooks.length > 0 && (
+    <section>
+      <h2>たとえば</h2>
+      <ul class="hooks">{hooks.map((c) => <li><HookCard c={c} /></li>)}</ul>
+      <p><a href={u('/tax/cases/')}>事例をすべて見る →</a></p>
+    </section>
+  )}
+  <h2>知りたいことから選ぶ</h2>
+  <Hub side="tax" heading={false} />
+</Base>
+<style>
+  .hooks { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+</style>

@@ -1,0 +1,43 @@
+# GitHub Pages への公開。main への push で、データの検査・テスト・ビルド・サイト内リンクの確認をして公開する。
+# どれかが失敗したら公開しない。
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+# 既定は読むだけ。公開に要る権限（pages・id-token）は deploy のジョブだけに渡す
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+# Actions はコミットの SHA で固定する（タグを差し替えられても中身が変わらない。2026-12-11 時点の最新版）。上げるときは SHA とコメントの版を両方変える
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm test
+      - run: npm run build
+      - run: npm run check-links
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

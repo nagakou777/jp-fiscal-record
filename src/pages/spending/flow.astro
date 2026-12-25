@@ -1,0 +1,191 @@
+---
+// 一般会計の歳入と歳出。財務省の概算の表から、ビルドのときに SVG を作る。
+// 歳入と歳出を線でつなぐ図（サンキー）にはしない：財務省も、公債金が特定の歳出に充てられるわけではないと注記しているため。
+// 見た目を変えたいときはこのファイル。数値は data/flow/general_account.csv。
+import DataFiles from '../../components/DataFiles.astro';
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import { load, chartSources, fmtDate, toYear } from '../../lib/data.mjs';
+import { u } from '../../lib/url.mjs';
+const { flow, supp, reserve, datasets } = load();
+// 2027年度の政府案と2026年度の第2次補正予算案（どちらも成立前）は文章だけ。成立したら図のデータ（CSV）に入れ、この文を直す
+const draft27 = datasets.get('ds-mof-budget-fy2027-gaisan'), point27 = datasets.get('ds-mof-budget-fy2027-point'), hosei2 = datasets.get('ds-mof-budget-fy2026-hosei2');
+// 補正予算（年度ごと）：当初予算と補正後の予算の線、補正予算額の横棒。数値は data/revenue/supplementary_budget.csv
+const suppRows = supp.map((r) => ({ fy: r.fiscal_year, init: Number(r.initial), add: Number(r.supplementary) }));
+const toCho = (oku) => Math.round(oku / 1000) / 10;
+const suppMax = Math.max(...suppRows.map((r) => r.add));
+const suppSrc = chartSources('budget-initial-vs-supplementary');
+// 予備費（年度ごと）：予算額と使った額の2本の横棒。数値は data/revenue/reserve_funds.csv
+const resYears = [...new Set(reserve.map((r) => r.fiscal_year))].map((fy) => {
+  const rs = reserve.filter((r) => r.fiscal_year === fy).map((r) => ({ ...r, b: Number(r.budget_oku), used: r.used_oku === '' ? null : Number(r.used_oku) }));
+  const b = rs.reduce((a, r) => a + r.b, 0);
+  const known = rs.every((r) => r.used !== null);
+  const part = rs.filter((r) => r.used !== null);
+  // 一部の予備費だけ使った額が分かる年度（2020・2021年度。分かるのはコロナ予備費だけ）は、分かる分だけを partUsed に入れる
+  return { fy, rs, b, used: known ? rs.reduce((a, r) => a + r.used, 0) : null, partUsed: part.length ? part.reduce((a, r) => a + r.used, 0) : null };
+});
+const resMax = Math.max(...resYears.map((y) => y.b));
+const resSrc = chartSources('reserve-funds');
+const okuFmt = (v) => `${v.toLocaleString('ja-JP')}億円`;
+const { chart, sources } = chartSources('flow-general-account');
+const FY = 'FY2026', KIND = '当初予算', PREV = 'FY2025';
+const OFFICIAL_TOTAL = 1223092; // 財務省の表の合計（四捨五入のため、項目の和とは一致しないことがある）
+const rows = (fy, side) => flow.filter((r) => r.fiscal_year === fy && r.side === side).map((r) => ({ ...r, v: Number(r.amount_oku) }));
+const group = (rs) => { const m = new Map(); for (const r of rs) m.set(r.group, (m.get(r.group) ?? 0) + r.v); return [...m].map(([name, v]) => ({ name, v })); };
+const rev = group(rows(FY, '歳入'));
+const exp = group(rows(FY, '歳出')).sort((a, b) => (a.name === 'その他') - (b.name === 'その他') || b.v - a.v);
+const cho = (v) => `${(v / 10000).toFixed(1)}兆円`;
+// 1兆円未満は億円で書く（0.0兆円と出ないように）
+const amt = (v) => (Math.abs(v) < 10000 ? okuFmt(v) : cho(v));
+const pct = (v) => `${((v / OFFICIAL_TOTAL) * 100).toFixed(1)}%`;
+// 歳入の帯（1本、横に積む）
+const W = 640, GAP = 2;
+let x = 0;
+const revSeg = rev.map((g, i) => { const w = (g.v / OFFICIAL_TOTAL) * W; const s = { ...g, x, w: Math.max(w - GAP, 1), cls: ['s1', 'other', 's2'][i] }; x += w; return s; });
+// 歳出の横棒（大きい順、「その他」は最後）
+const maxE = Math.max(...exp.map((g) => g.v));
+const allItems = [...new Set(flow.map((r) => `${r.side}|${r.item}`))].map((k) => k.split('|'));
+const val = (fy, side, item) => flow.find((r) => r.fiscal_year === fy && r.side === side && r.item === item)?.amount_oku;
+---
+<Base title="国の一般会計の歳入と歳出" lastChecked={sources[0].accessed}>
+  <h1>国の一般会計：入ってくるお金と出ていくお金</h1>
+  <p class="lead">令和8年度（2026年度）の一般会計の当初予算（総額{cho(OFFICIAL_TOTAL)}）を、歳入と歳出に分けて示します。補正予算・決算の数字ではありません。</p>
+  <ul class="note-list">
+    <li>税収で賄えない分は公債金（国の借金）で、歳入の{pct(rev.find((g) => g.name.startsWith('公債金')).v)}です。</li>
+    <li>歳出の約4分の1は国債費（過去の借金の返済と利払い）です。</li>
+    <li>本サイトは、特定の税が特定の事業に使われたと断定しません（税は、法律で使途が決まっているものを除き、国の収入全体に入ります）。</li>
+    <li>令和8年度の予算は、暫定予算を経て、2026年4月7日に政府案のまま成立しました。6月の補正予算で、総額は当初予算から3.1兆円増えて125.4兆円になりました（衆議院の予算委員長の報告。下の「補正予算」）。</li>
+    <li>2027年度は、2026年12月25日に閣議決定された政府案（国会で成立する前）があります。総額は151.7兆円で、2026年度の当初予算より29.3兆円多い額です（<a href={draft27.url}>{draft27.name}</a>）。政府は、補正予算で組んできた恒常的な施策を当初予算に入れ、新しい投資枠も設けたと説明しており（<a href={point27.url}>{point27.name}</a>）、前の年度の当初予算とそのままでは比べられません。下の図と表は、成立するまで2026年度のままにします。</li>
+  </ul>
+
+  <figure class="chart flow" aria-labelledby="flow-rev-title">
+    <figcaption id="flow-rev-title" class="chart-title">歳入の内訳（{fmtDate(FY)}、{KIND}）<span class="chart-unit">（単位：兆円）</span></figcaption>
+    <ul class="legend">{revSeg.map((s) => <li><span class={`swatch ${s.cls}`}></span>{s.name} {cho(s.v)}（{pct(s.v)}）</li>)}</ul>
+    <svg viewBox={`0 0 ${W} 36`} role="img" aria-label={`歳入：${revSeg.map((s) => `${s.name}${cho(s.v)}`).join('、')}`}>
+      {revSeg.map((s) => <rect class={s.cls} x={s.x} y="0" width={s.w} height="36" rx="4"><title>{s.name} {cho(s.v)}（{pct(s.v)}）</title></rect>)}
+    </svg>
+  </figure>
+
+  <figure class="chart flow" aria-labelledby="flow-exp-title">
+    <figcaption id="flow-exp-title" class="chart-title">歳出の内訳（{fmtDate(FY)}、{KIND}、主要経費別）<span class="chart-unit">（単位：兆円）</span></figcaption>
+    <ul class="hbars" aria-label={`歳出：${exp.map((g) => `${g.name}${cho(g.v)}`).join('、')}`}>
+      {exp.map((g) => (
+        <li title={`${g.name} ${cho(g.v)}（${pct(g.v)}）`}>
+          <span class="name">{g.name}</span>
+          <span class="bar-wrap"><span class={`bar ${g.name === 'その他' ? 'other' : 's1'}`} style={`width:${((g.v / maxE) * 100).toFixed(1)}%`}></span></span>
+          <span class="val">{cho(g.v)}（{pct(g.v)}）</span>
+        </li>
+      ))}
+    </ul>
+    <p class="chart-note">「その他」は、恩給・経済協力・中小企業対策・エネルギー対策・食料安定供給・その他の事項経費・予備費の合計です（内訳は下の表）。</p>
+  </figure>
+
+  <details class="chart-table" open>
+    <summary>表で見る（全項目、億円）</summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">区分</th><th scope="col">項目</th><th scope="col">{fmtDate(PREV)}（当初予算）</th><th scope="col">{fmtDate(FY)}（{KIND}）</th></tr></thead>
+        <tbody>
+          {allItems.map(([side, item]) => (
+            <tr><td class="nw">{side}</td><th scope="row">{item}</th><td>{Number(val(PREV, side, item)).toLocaleString('ja-JP')}</td><td>{Number(val(FY, side, item)).toLocaleString('ja-JP')}</td></tr>
+          ))}
+          <tr><td class="nw">合計</td><th scope="row">（財務省の表の合計）</th><td>1,151,978</td><td>{OFFICIAL_TOTAL.toLocaleString('ja-JP')}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note">各項目は四捨五入のため、和が合計と一致しないことがあります（財務省の表の注）。</p>
+  </details>
+  <div class="source">
+    {sources.map((d) => <p>出典：<a href={d.url}>{d.name}</a>（{d.publisher}、取得日 {fmtDate(d.accessed)}）</p>)}
+    <p>加工：{chart.processing}</p>
+    <DataFiles files={chart.data_files} />
+  </div>
+  <h2 id="supplementary">補正予算で、予算はどれだけ増えたか</h2>
+  <p>年度の途中で組む補正予算で、一般会計の予算は毎年のように増えています。緊急性のないものまで入り、規模ありきの編成が常態化しているとの指摘もあります（事例「<a href={u('/spending/cases/supplementary-budget/')}>補正予算の規模の推移と、常態化の指摘</a>」）。</p>
+  <Chart id="budget-initial-vs-supplementary" title="一般会計の歳出：当初予算と補正後の予算" unit="兆円"
+    desc="一般会計の当初予算と、補正予算を足した後の予算の推移"
+    series={[
+      { name: '当初予算', slot: 1, points: suppRows.map((r) => ({ x: toYear(r.fy), y: toCho(r.init), date: r.fy })) },
+      { name: '補正後の予算', slot: 2, points: suppRows.map((r) => ({ x: toYear(r.fy), y: toCho(r.init + r.add), date: r.fy, dashed: r.fy === 'FY2026' })) },
+    ]} />
+  <h3>補正予算で増えた額（年度ごと）</h3>
+  <ul class="hbars" aria-label="2010年度からの補正予算額">
+    {suppRows.filter((r) => toYear(r.fy) >= 2010).map((r) => (
+      <li><span>{fmtDate(r.fy)}</span><span class="bar-wrap"><span class="bar s2" style={`width:${Math.max(0.5, (r.add / suppMax) * 100).toFixed(1)}%`}></span></span>
+        <span class="val">{amt(r.add)}（当初予算の{((r.add / r.init) * 100).toFixed(1)}%）{r.fy === 'FY2026' && '。2026年6月の補正まで'}</span></li>
+    ))}
+  </ul>
+  <details>
+    <summary>1985〜2009年度を見る</summary>
+    <ul class="hbars" aria-label="1985〜2009年度の補正予算額">
+      {suppRows.filter((r) => toYear(r.fy) < 2010).map((r) => (
+      <li><span>{fmtDate(r.fy)}</span><span class="bar-wrap"><span class="bar s2" style={`width:${Math.max(0.5, (r.add / suppMax) * 100).toFixed(1)}%`}></span></span>
+        <span class="val">{amt(r.add)}（当初予算の{((r.add / r.init) * 100).toFixed(1)}%）{r.fy === 'FY2026' && '。2026年6月の補正まで'}</span></li>
+      ))}
+    </ul>
+  </details>
+  <p class="chart-note">補正予算額は、その年度のすべての補正予算で増えた額から減った額を引いた額。2020年度は3回、2016年度は3回、2018・2022年度は2回組まれた（会計検査院）。2026年12月25日に閣議決定された2026年度の第2次補正予算案（14.1兆円。国会で成立する前）は、図に入れていない（<a href={hosei2.url}>{hosei2.name}</a>）。</p>
+
+  <h2 id="reserve">予備費は、いくら積んで、いくら使ったか</h2>
+  <p>予備費は、予算を決めるときに細かい使い道を決めずに積んでおくお金です。使うときは国会の議決を待たずに内閣が決め、あとで国会の承諾を受けます。2020年度からは、コロナや物価高などに使い道をしぼった大きな予備費が積まれるようになりました（事例「<a href={u('/spending/cases/contingency-reserve/')}>予備費の規模の変化（新型コロナ以降）</a>」）。</p>
+  <figure class="chart-fig">
+    <figcaption><strong>{resSrc.chart.title}</strong><br /><span class="chart-note">{resSrc.chart.headline}</span></figcaption>
+    <ul class="hbars two" aria-label="2020年度からの予備費の予算額と使った額">
+      {resYears.filter((y) => toYear(y.fy) >= 2020).map((y) => (
+        <li><span>{fmtDate(y.fy)}</span>
+          <span class="bar-wrap"><span class="bar other" style={`width:${Math.max(0.5, (y.b / resMax) * 100).toFixed(1)}%`}></span><span class="bar s1" style={`width:${Math.max(y.used ? 0.5 : 0, ((y.used ?? y.partUsed ?? 0) / resMax) * 100).toFixed(1)}%`}></span></span>
+          <span class="val">予算 {amt(y.b)}／{y.used !== null ? `使った額 ${amt(y.used)}（${((y.used / y.b) * 100).toFixed(0)}%）` : y.partUsed !== null ? `一部の予備費で使った額 ${amt(y.partUsed)}（ほかは未確認）` : '使った額は未確認'}</span></li>
+      ))}
+    </ul>
+    <details>
+      <summary>1996〜2019年度を見る（多い年でも予算1.3兆円）</summary>
+      <ul class="hbars two" aria-label="1996〜2019年度の予備費の予算額と使った額">
+        {resYears.filter((y) => toYear(y.fy) < 2020).map((y) => (
+        <li><span>{fmtDate(y.fy)}</span>
+          <span class="bar-wrap"><span class="bar other" style={`width:${Math.max(0.5, (y.b / resMax) * 100).toFixed(1)}%`}></span><span class="bar s1" style={`width:${Math.max(y.used ? 0.5 : 0, ((y.used ?? y.partUsed ?? 0) / resMax) * 100).toFixed(1)}%`}></span></span>
+          <span class="val">予算 {amt(y.b)}／{y.used !== null ? `使った額 ${amt(y.used)}（${((y.used / y.b) * 100).toFixed(0)}%）` : y.partUsed !== null ? `一部の予備費で使った額 ${amt(y.partUsed)}（ほかは未確認）` : '使った額は未確認'}</span></li>
+        ))}
+      </ul>
+    </details>
+    <p class="chart-note"><span class="box other"></span>灰色の棒：予算額（補正後）　<span class="box s1"></span>青い棒：使った額</p>
+  </figure>
+  <details>
+    <summary>予備費ごとの額を見る</summary>
+    {resYears.map((y) => (
+      <div class="res-year">
+        <h4>{fmtDate(y.fy)}</h4>
+        <ul>
+          {y.rs.map((r) => (
+            <li><span class="res-name">{r.name}</span><br />
+              予算 {okuFmt(r.b)} → 使った額 {r.used !== null ? `${okuFmt(r.used)}（${((r.used / r.b) * 100).toFixed(1)}%）` : r.used_rate ? `未確認（会計検査院の使用率 ${r.used_rate}%）` : '未確認'}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </details>
+  <p class="chart-note">予算額は補正予算で増減したあとの額。億円未満は切り捨て。1996〜2021年度の使った額は財務省「財政統計」第15表、2022年度からは財務省の「決算の説明」。補正予算で予算額を0にした予備費（2001・2009・2011年度に1つずつ）は入れていない。2026年度は、6月の補正予算で一般の予備費を1兆円に戻し、「中東情勢等対応予備費」2.5兆円を新しく作った（年度の途中のため、図には入れていない）。2026年12月25日に閣議決定された案（国会で成立する前）では、2026年度の第2次補正で中東情勢等対応予備費に2兆円を足し、2027年度は予備費1.5兆円と、新しい「国際情勢等対応予備費」3兆円を積む（出典は<a href={hosei2.url}>第2次補正予算案</a>と<a href={draft27.url}>2027年度の政府案</a>）。</p>
+  <p class="chart-note">出典：{resSrc.sources.map((x, i) => <>{i > 0 && '、'}<a href={x.url}>{x.name}</a></>)}</p>
+  <DataFiles files={resSrc.chart.data_files} />
+
+  <p>個別の事業の予算と支出先は<a href="https://rssystem.go.jp">行政事業レビュー見える化サイト</a>で、本サイトの事例に関係する事業は<a href={`${import.meta.env.BASE_URL}spending/rs/`}>行政事業レビューのデータ</a>で見られます。</p>
+</Base>
+<style>
+  .flow svg { width: 100%; height: auto; }
+  .flow .other { fill: var(--text-2); }
+  .hbars { list-style: none; padding: 0; margin: 8px 0; }
+  .hbars li { display: grid; grid-template-columns: 7.5em 1fr; gap: 2px 8px; align-items: center; margin-bottom: 8px; font-size: 14px; }
+  .hbars .bar-wrap { display: block; }
+  .hbars .bar { display: block; height: 18px; border-radius: 0 4px 4px 0; }
+  .hbars .bar.s1 { background: var(--s1); } .hbars .bar.s2 { background: var(--s2); } .hbars .bar.other { background: var(--text-2); }
+  .hbars.two .bar-wrap .bar + .bar { margin-top: 2px; }
+  .res-year h4 { margin: 12px 0 4px; }
+  .res-year ul { margin: 0; padding-left: 1.2em; font-size: 14px; }
+  .res-year li { margin-bottom: 6px; }
+  .res-name { font-weight: bold; }
+  .box { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+  .box.s1 { background: var(--s1); } .box.other { background: var(--text-2); }
+  .hbars .val { grid-column: 2; color: var(--text-2); font-size: 13px; }
+  .nw { white-space: nowrap; }
+  .swatch.other { background: var(--text-2); }
+  .chart-note { font-size: 13px; color: var(--text-2); }
+</style>

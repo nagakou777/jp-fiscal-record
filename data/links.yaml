@@ -1,0 +1,78 @@
+# /links に出す外部サイト。
+# 足す・直すときは、確認日もそろえる。checked はリンク先が開けた日。
+- group: 予算・支出を詳しく調べる
+  items:
+    - name: 行政事業レビュー見える化サイト
+      by: 内閣官房 行政改革推進本部事務局（政府公式）
+      url: https://rssystem.go.jp
+      use: すべての予算事業・支出先の検索、レビューシートの CSV
+      checked: "2026-12-07"
+    - name: 政府予算ビュー
+      by: チームみらい（政党）が作成
+      url: https://rs-vis.team-mir.ai
+      use: 歳入から支出先までのサンキー図、委託構造、事業者別の受注
+      checked: "2026-12-07"
+    - name: 税金の使い道マップ（プロトタイプ）
+      by: 破綻国家研究所
+      url: https://inshatancountry-jpn-tax-map.com
+      use: 歳入・歳出・社会保障・地方税・省庁別の整理と検索
+      checked: "2026-12-07"
+    - name: yosan.org 国家予算シミュレータ
+      by: Taniii
+      url: https://yosan.org
+      use: 予算の階層グラフ、予算の配分を自分で組み替える
+      checked: "2026-12-07"
+    - name: nihon-no-yosan（立ち上げ中）
+      by: igomuni
+      url: https://github.com/igomuni/nihon-no-yosan
+      use: 概算要求から決算・事業までをつなぐ（予定）
+      checked: "2026-12-07"
+    - name: ジャパンダッシュボード
+      by: デジタル庁
+      url: https://www.digital.go.jp/resources/japandashboard
+      use: 自治体ごとの財政の比較
+      checked: "2026-12-07"
+- group: 一次資料
+  items:
+    - name: 財務省 予算・決算
+      by: 財務省
+      url: https://www.mof.go.jp/policy/budget/
+      use: 各年度の予算書・予算フレーム・決算
+      checked: "2026-12-07"
+    - name: 財務省 税制
+      by: 財務省
+      url: https://www.mof.go.jp/tax_policy/summary/
+      use: 税目ごとの税率の推移・制度の説明
+      checked: "2026-12-07"
+    - name: e-Gov 法令検索
+      by: デジタル庁
+      url: https://laws.e-gov.go.jp
+      use: 法令の全文と改正履歴
+      checked: "2026-12-07"
+    - name: 国会会議録検索システム
+      by: 国立国会図書館
+      url: https://kokkai.ndl.go.jp
+      use: 国会での答弁・質疑の全文
+      checked: "2026-12-07"
+    - name: 会計検査院
+      by: 会計検査院
+      url: https://www.jbaudit.go.jp
+      use: 検査報告・随時報告・国会からの検査要請への報告
+      checked: "2026-12-07"
+- group: 法令の改正を差分で見る
+  items:
+    - name: houritsu
+      by: Kohei-Wada
+      url: https://github.com/Kohei-Wada/houritsu
+      use: 全法令を改正ごとの commit にしたリポジトリ（おおむね2015年ごろ以降）
+      checked: "2026-12-07"
+    - name: japan-law
+      by: DaisukeHori
+      url: https://github.com/DaisukeHori/japan-law
+      use: 全法令と相互参照、国会の法案の追跡
+      checked: "2026-12-07"
+    - name: elaws-history
+      by: kissge
+      url: https://github.com/kissge/elaws-history
+      use: e-Gov の法令データの定期アーカイブ（過去時点の条文）
+      checked: "2026-12-07"

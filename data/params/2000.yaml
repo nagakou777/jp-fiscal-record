@@ -1,0 +1,156 @@
+# 計算機のパラメータ（2000年）。金額は円、率は小数（0.05 = 5%）。
+# 2000年の法令の版は e-Gov に無いので、2000年7月の税制調査会の答申の本文・資料、国会会議録の政府側の説明、
+# 協会けんぽ・社会保険庁・日本年金機構・厚生労働省の資料から写した。確かめられないところは assumptions に書く。
+# 各ブロックの source は data/SOURCES.yaml の id。「upto」は「その金額以下」、null は上限なし。
+year: 2000
+label: 2000年（平成12年）
+basis:
+  income_tax: 2000年（平成12年）分の所得税（定率減税を含む）
+  resident_tax: 2000年の所得にかかる2001年度（平成13年度）分の住民税（定率減税を含む）。2000年7月の答申の「現行」の仕組み
+  social_insurance: 2000年4月時点の料率を12か月分に当てはめる（賞与は無いものとする）。健康保険の等級表は確かめられていないので、月給に料率を掛ける
+
+income_tax:
+  employment_deduction:
+    source: [ds-zeicho-2000-p098]
+    article: 資料13「給与所得控除の仕組み」（部分ごとの率を、収入全体への式に直した。資料14の例（300万円→108万円、500万円→154万円など）とも合う）
+    min: 650000
+    special_min: null
+    brackets:
+      - { upto: 1800000, rate: 0.40, plus: 0 }
+      - { upto: 3600000, rate: 0.30, plus: 180000 }
+      - { upto: 6600000, rate: 0.20, plus: 540000 }
+      - { upto: 10000000, rate: 0.10, plus: 1200000 }
+      - { upto: null, rate: 0.05, plus: 1700000 }
+  income_adjustment: null
+  basic_deduction:
+    source: [ds-zeicho-2000-honbun]
+    article: 本文「個人所得課税の税額の計算の例」（基礎控除38万円）
+    tiers:
+      - { upto: null, amount: 380000 }
+  spouse:
+    source: [ds-zeicho-2000-p093, ds-zeicho-2000-honbun, ds-kokkai-19911217-063]
+    article: 資料11の図（配偶者の給与収入ごとの額）。所得の段は給与収入から65万円を引いた額。配偶者控除と配偶者特別控除は重ねて受けられる（本文の計算の例：38万円＋38万円）
+    dependent_income_limit: 380000
+    special_income_limit: 759999
+    elderly_age: 70
+    special_overlaps: true
+    deduction_tiers:
+      - { upto: null, general: 380000, elderly: null }
+    special_table:
+      - { upto: 49999, amount: 380000 }
+      - { upto: 99999, amount: 330000 }
+      - { upto: 149999, amount: 280000 }
+      - { upto: 199999, amount: 230000 }
+      - { upto: 249999, amount: 180000 }
+      - { upto: 299999, amount: 130000 }
+      - { upto: 349999, amount: 80000 }
+      - { upto: 380000, amount: 30000 }
+      - { upto: 399999, amount: 380000 }
+      - { upto: 449999, amount: 360000 }
+      - { upto: 499999, amount: 310000 }
+      - { upto: 549999, amount: 260000 }
+      - { upto: 599999, amount: 210000 }
+      - { upto: 649999, amount: 160000 }
+      - { upto: 699999, amount: 110000 }
+      - { upto: 749999, amount: 60000 }
+      - { upto: 759999, amount: 30000 }
+    special_factor:
+      - { upto: 10000000, num: 1, den: 1 }
+  dependents:
+    source: [ds-zeicho-2000-p096, ds-zeicho-2000-honbun]
+    article: 資料12の図（15歳以下も38万円、16〜22歳は特定扶養63万円、70歳以上は老人扶養48万円）
+    income_limit: 380000
+    min_age: 0
+    general: 380000
+    specific: { min_age: 16, max_age: 22, amount: 630000 }
+    elderly: { min_age: 70, amount: 480000 }
+  rates:
+    source: [ds-zeicho-2000-p103a]
+    article: 資料16「所得税の税率」
+    round_taxable_to: 1000
+    brackets:
+      - { upto: 3300000, rate: 0.10 }
+      - { upto: 9000000, rate: 0.20 }
+      - { upto: 18000000, rate: 0.30 }
+      - { upto: null, rate: 0.37 }
+  surtaxes: []
+  credits:
+    - name: 定率減税
+      rate: 0.20
+      cap: 250000
+      source: [ds-zeicho-2000-honbun]
+  assumptions:
+    - 配偶者特別控除が受けられる納税者の所得の上限（合計所得1,000万円以下）は、1991年の国税庁所得税課長の答弁による。2000年も同じかは一次資料で確かめていない
+
+resident_tax:
+  fiscal_year: FY2001
+  source: [ds-zeicho-2000-honbun, ds-zeicho-2000-p096, ds-zeicho-2000-p103b]
+  article: 本文の計算の例（人的控除）と資料16-2（税率）、資料12（扶養控除）。均等割は本文「均等割の税率の推移」
+  assumptions:
+    - 市町村民税の均等割は、人口50万以上の市の3,000円で計算した。人口5万以上50万未満の市は2,500円、そのほかの市町村は2,000円で、最大1,000円少なくなる
+    - 配偶者特別控除は、配偶者に所得が無い場合の33万円だけを確かめた。配偶者に所得があるときの段ごとの額は確かめられていないので、この年の住民税を計算しない
+  employment_deduction_uses_special_min: false
+  income_adjustment: false
+  rate:
+    brackets:
+      - { upto: 2000000, rate: 0.05 }
+      - { upto: 7000000, rate: 0.10 }
+      - { upto: null, rate: 0.13 }
+  per_capita:
+    - { name: 道府県民税均等割, amount: 1000 }
+    - { name: 市町村民税均等割（人口50万以上の市）, amount: 3000 }
+  basic_deduction:
+    tiers:
+      - { upto: null, amount: 330000 }
+  spouse:
+    dependent_income_limit: 380000
+    special_income_limit: 759999
+    special_overlaps: true
+    deduction_tiers:
+      - { upto: null, general: 330000, elderly: null }
+    special_table:
+      - { upto: 0, amount: 330000 }
+      - { upto: null, amount: null }
+    special_factor:
+      - { upto: 10000000, num: 1, den: 1 }
+  dependents:
+    income_limit: 380000
+    general: 330000
+    specific: 450000
+    elderly: 380000
+  adjustment_credit: null
+  credits:
+    - name: 定率減税
+      rate: 0.15
+      cap: 40000
+      source: [ds-zeicho-2000-honbun]
+
+social_insurance:
+  employee:
+    health:
+      source: [ds-kyokai-kenpo-rate-history-2024, ds-kokkai-19970523-005, ds-kokkai-20020625-003, ds-sia-2001-hyojun-hoshu]
+      national_rate: 8.5
+      no_grades: true
+      max_monthly: 980000
+      note: 政府管掌健康保険は全国一律の8.5%（1997年9月〜2003年の改定まで）。等級表は確かめられていないので、月給に料率を掛ける。月給が98万円（2001年2月時点の上限の等級）を超えるときは計算しない
+    care:
+      rate: 0.006
+      min_age: 40
+      max_age: 64
+      source: [ds-kyokai-kenpo-rate-history-2024]
+    pension:
+      rate: 0.1735
+      source: [ds-kokkai-20000203-068, ds-nenkin-kosei-grade-history]
+      article: 等級は年金機構「標準報酬月額等級の変遷」の平成6年11月〜平成12年9月の列（9.2万〜59万円の30等級）
+    employment:
+      rate: 0.004
+      source: [ds-mhlw-koyo-genjo-20250123]
+      article: 失業等給付の料率0.8%の2分の1（労働者負担）
+  self_employed:
+    national_pension_monthly:
+      amount: 13300
+      source: [ds-nenkin-kokunen-premium-history]
+      article: 平成12年4月〜平成13年3月
+
+# 消費税の概算：2000年の家計調査の年間収入五分位の表をまだ取り込んでいないので、出さない
+consumption_tax: null

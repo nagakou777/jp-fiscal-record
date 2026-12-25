@@ -1,0 +1,8 @@
+---
+// 図の元データの CSV へのリンク（data/charts.yaml の data_files）。CSV は src/pages/data/[...file].ts が書き出す。
+import { u } from '../lib/url.mjs';
+const { files = [] } = Astro.props;
+---
+{files.length > 0 && (
+  <p class="data-files">データ（CSV）：{files.map((f: string, i: number) => <>{i > 0 && '、'}<a href={u(`/data/${f}`)} download>{f.split('/').pop()}</a></>)}（Excel で開けます。各行に出典の名前と URL の列があります。# で始まる行は注）</p>
+)}

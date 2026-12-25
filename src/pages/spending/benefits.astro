@@ -1,0 +1,78 @@
+---
+// 給付金の比較表（給付金ページの比較表の列）。数字は data/cases/<id>.yaml の benefit から出す。
+// 事務費率の計算は lib/data.mjs の adminCostRatio() だけ。
+import Base from '../../layouts/Base.astro';
+import { load, fmtDate, fmtYen, fmtAboutOku, adminCostRatio, benefitsOf, sortKey, lastChecked } from '../../lib/data.mjs';
+import { u } from '../../lib/url.mjs';
+// 1回ずつ並べる（同じ事例で何回も給付したもの＝benefit_rounds も1行ずつ）。c は事例、benefit はその回
+const cases = load().cases;
+const list = cases.flatMap((c) => benefitsOf(c).map((benefit) => ({ ...c, benefit }))).sort((a, b) => sortKey(a.benefit.fiscal_year) - sortKey(b.benefit.fiscal_year));
+// 横棒（表の上）：給付額は一番大きい給付を、事務費率は一番高い率を棒の長さ100%にする。予算と執行は種類が違うので、ラベルに必ず書く
+const maxPay = Math.max(...list.map((c) => c.benefit.budget.payment_yen ?? 0));
+const maxRatio = Math.max(...list.map((c) => adminCostRatio(c.benefit) ?? 0));
+---
+<Base title="給付金の比較表" checkedLabel="載せている事例のうち、いちばん新しい確認日" lastChecked={lastChecked(list.map((c) => c.last_checked))}>
+  <p><a href={u('/spending/cases/')}>← 支出の事例</a></p>
+  <h1>給付金の比較表</h1>
+  <p class="lead">国が行った現金給付を、同じ列で並べます（{list.length}件）。目的（政府の説明）・根拠資料・指摘されている問題点は、名称から各事例のページへ。</p>
+  <h2>給付額と事務費率</h2>
+  <ul class="bars" aria-label="給付額と事務費率の横棒">
+    {list.map((c) => {
+      const b = c.benefit; const r = adminCostRatio(b); const pay = b.budget.payment_yen;
+      return (
+        <li>
+          <a href={u(`/spending/cases/${c.id}/`)}>{b.name}</a>（{fmtDate(b.fiscal_year)}、{b.budget.kind}）
+          <div class="row"><span class="k">給付額</span><span class="track"><span class="bar pay" style={`width:${pay && maxPay ? (pay / maxPay) * 100 : 0}%`}></span></span><span class="v">{fmtYen(pay)}</span></div>
+          <div class="row"><span class="k">事務費率</span><span class="track"><span class="bar ratio" style={`width:${r != null && maxRatio ? (r / maxRatio) * 100 : 0}%`}></span></span><span class="v">{r == null ? '—' : `${r.toFixed(1)}%`}</span></div>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="note">棒の長さは、給付額は一番大きい給付を、事務費率は一番高い率を全体の長さにしています。</p>
+
+  <h2>一覧の表</h2>
+  <p class="note">表は横にスクロールできます。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>名称</th><th>年度</th><th>対象</th><th>金額</th><th>給付額</th><th>事務費</th><th>事務費率</th><th>実際に使った事務費（執行）</th><th>支給開始までの期間</th></tr>
+      </thead>
+      <tbody>
+        {list.map((c) => {
+          const b = c.benefit; const r = adminCostRatio(b);
+          return (
+            <tr>
+              <th scope="row"><a href={u(`/spending/cases/${c.id}/`)}>{b.name}</a></th>
+              <td>{fmtDate(b.fiscal_year)}</td>
+              <td>{b.target}</td>
+              <td>{b.amount_per}</td>
+              <td>{fmtYen(b.budget.payment_yen)}（{b.budget.kind}）</td>
+              <td>{fmtYen(b.budget.admin_cost_yen)}（{b.budget.kind}）</td>
+              <td>{r == null ? '—' : `${r.toFixed(1)}%`}</td>
+              <td>{b.paid?.admin_cost_yen != null ? `${fmtAboutOku(b.paid.admin_cost_yen)}（給付済みの額の${((b.paid.admin_cost_yen / b.paid.amount_yen) * 100).toFixed(1)}%）` : '未確認'}</td>
+              <td>{b.lead_time.text ?? '未確認'}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">事務費率は、本サイトが「事務費 ÷ 給付額」で計算した値です（同じ種類の数字どうし）。予算の額と、実際に使った額（執行額）は違います。「実際に使った事務費」の割合は、実際に給付した額に対する割合です。数字の出典は各事例のページの「給付の数字」にあります。</p>
+</Base>
+<style>
+  .bars { list-style: none; padding: 0; }
+  .bars li { margin: 0 0 14px; font-size: 14px; }
+  .row { display: grid; grid-template-columns: 4.5em 1fr 6.5em; align-items: center; gap: 8px; margin-top: 4px; }
+  .k { color: var(--text-2); font-size: 13px; }
+  .track { background: var(--surface); height: 14px; border-radius: 2px; }
+  .bar { display: block; height: 100%; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar.pay { background: var(--s2); }
+  .bar.ratio { background: var(--text-2); }
+  .v { text-align: right; white-space: nowrap; }
+  .table-wrap table { min-width: 1400px; }
+  .table-wrap td:nth-child(8) { min-width: 14em; }
+  .table-wrap td:nth-child(9) { min-width: 24em; }
+  .table-wrap th[scope="row"] { min-width: 8em; }
+  .table-wrap td:nth-child(3) { min-width: 12em; }
+  .table-wrap td:nth-child(4), .table-wrap td:nth-child(5), .table-wrap td:nth-child(6) { min-width: 8em; }
+</style>

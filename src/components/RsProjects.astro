@@ -1,0 +1,125 @@
+---
+// 行政事業レビューのデータ。事例ページと /spending/rs が使う。
+// 事業が多いとき（departure-tax など）は一覧表だけ、少ないときは事業ごとに予算の推移・支出先・資金の流れを出す。
+// 注意書きと出典は必ず出す（14章）。表示を変えたいときはこのファイル。
+import { load, fmtRsYen } from '../lib/data.mjs';
+import BudgetBars from './BudgetBars.astro';
+// note：事例ごとの注意（指摘を受けた会社と、下の支出先が別のときなど。事例の rs_note）
+// bare：注意書きと出典を出さない（/spending/rs のように、ページで1回だけ出すとき）
+const { ids, heading = '行政事業レビューのデータ', bare = false, note = null } = Astro.props;
+const { rs, datasets } = load();
+const projects = ids.map((i) => rs.get(String(i))).filter(Boolean);
+const ds = datasets.get('ds-rssystem');
+const latest = (p) => [...p.budgets].reverse().find((b) => b.executed != null) ?? p.budgets.at(-1);
+const many = projects.length > 5;
+// 資金の流れの「A」はブロックの記号。支出先の「A社」と紛れないように「ブロックA」と書く
+const blk = (s) => (s === '国' ? s : `ブロック${s}`);
+// 事業が多いときは、予算年度ごとの合計を先に出す（執行額は、年度が終わった分だけ）
+const byYear = new Map();
+for (const p of projects) for (const b of p.budgets) {
+  const t = byYear.get(b.budget_year) ?? { n: 0, total: 0, executed: 0, hasExec: false };
+  t.n += 1; t.total += b.total ?? 0;
+  if (b.executed != null) { t.executed += b.executed; t.hasExec = true; }
+  byYear.set(b.budget_year, t);
+}
+// 取り込んだシートの最も古い年度の前年度より前は、その後に廃止された事業が入っていないので合計に使わない
+const oldestSheet = Math.min(...projects.map((p) => p.review_year));
+const yearRows = [...byYear].filter(([y]) => y >= oldestSheet - 1).sort((a, b) => a[0] - b[0]);
+const sorted = [...projects].sort((a, b) => (latest(b)?.total ?? 0) - (latest(a)?.total ?? 0));
+---
+{projects.length > 0 && (
+  <section class="rs">
+    <h2>{heading}</h2>
+    {note && <p class="note rs-warn">{note}</p>}
+    {!bare && <div class="note">
+      <p>行政事業レビューシートの数字です。次の点に注意してください。</p>
+      <ul>
+        <li>支出先は、各支出ブロックの上位10者だけで、すべての支出先ではありません。</li>
+        <li>法人番号のない支出先（個人など）は、検索・集計できません。</li>
+        <li>2023年度以前のデータは参考情報です。正式なシートは各府省庁のホームページのものです。</li>
+        <li>レビューの対象の事業は、国の予算の一部で、全体ではありません。</li>
+        <li>本サイトは、特定の税が特定の事業に使われたと断定しません（税は、法律で使途が決まっているものを除き、国の収入全体に入ります）。</li>
+        <li>レビューシートの年度（シート年度）と、予算・執行の年度は違います（例：2026年度シートの執行額は2025年度の分）。</li>
+      </ul>
+    </div>}
+
+    {many ? (
+      <>
+        <p>{projects.length}件の事業があります。予算年度ごとの合計は次のとおりです（取り込んだシートは{oldestSheet}年度以降なので、{oldestSheet - 1}年度より前は出していません）。</p>
+        <BudgetBars rows={yearRows.map(([y, t]) => ({ label: `${y}年度`, budget: t.total, executed: t.hasExec ? t.executed : null }))} caption={`${projects.length}件の事業の合計`} />
+        <details>
+          <summary>合計を表で見る</summary>
+          <div class="table-wrap">
+            <table class="rs-sum">
+              <thead><tr><th scope="col">予算年度</th><th scope="col">事業の数</th><th scope="col">予算現額の合計</th><th scope="col">執行額の合計</th></tr></thead>
+              <tbody>{yearRows.map(([y, t]) => <tr><th scope="row">{y}年度</th><td>{t.n}</td><td>{fmtRsYen(t.total)}</td><td>{t.hasExec ? fmtRsYen(t.executed) : '—'}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+        <p>事業ごとの数字は、下の一覧で見られます（最新の執行額がある年度の予算現額の大きい順）。</p>
+        <details>
+          <summary>事業の一覧を開く</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>予算事業ID</th><th>事業名</th><th>府省庁</th><th>予算年度</th><th>予算現額</th><th>執行額</th></tr></thead>
+              <tbody>
+                {sorted.map((p) => { const b = latest(p); return (
+                  <tr><td>{p.id}</td><td>{p.name}</td><td>{p.ministry}</td><td>{b ? `${b.budget_year}年度` : '—'}</td><td>{fmtRsYen(b?.total)}</td><td>{fmtRsYen(b?.executed)}</td></tr>
+                ); })}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </>
+    ) : projects.map((p) => (
+      <article class="rs-project">
+        <h3>{p.name}<span class="badge">予算事業ID {p.id}</span></h3>
+        <p>{p.ministry}{p.bureau && `・${p.bureau}`}。{p.start_year && `${p.start_year}年度から`}{p.end_year ? `${p.end_year}年度まで（予定）` : ''}（{p.review_year}年度シート）</p>
+        {p.purpose && <p class="purpose">事業の目的（シートの記載）：{p.purpose}</p>}
+        <BudgetBars rows={p.budgets.map((b) => ({ label: `${b.budget_year}年度`, budget: b.total, executed: b.executed }))} />
+        <details>
+          <summary>予算の内訳を表で見る（当初・補正・繰越し・予備費等）</summary>
+        <div class="table-wrap">
+          <table class="rs-budget">
+            <thead><tr><th>予算年度</th><th>当初予算</th><th>補正予算</th><th>前年度から繰越し</th><th>予備費等</th><th>予算現額</th><th>執行額</th><th>執行率</th></tr></thead>
+            <tbody>
+              {p.budgets.map((b) => (
+                <tr><th scope="row">{b.budget_year}年度</th><td>{fmtRsYen(b.initial)}</td><td>{fmtRsYen(b.supplementary)}</td><td>{fmtRsYen(b.carried_over)}</td><td>{fmtRsYen(b.reserve_etc)}</td><td>{fmtRsYen(b.total)}</td><td>{fmtRsYen(b.executed)}</td><td>{b.execution_rate == null ? '—' : `${b.execution_rate}%`}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        </details>
+        {p.blocks.length > 0 && (
+          <>
+            <details class="rs-pay">
+            <summary>支出先を見る（{p.blocks.length}ブロック、{p.review_year}年度シート。一番大きい先：{[...p.blocks].sort((x, y) => (y.total ?? 0) - (x.total ?? 0))[0].name}）</summary>
+            <ul class="rs-blocks">
+              {p.blocks.map((b) => (
+                <li>
+                  <strong>ブロック{b.block}：{b.name}</strong>（{fmtRsYen(b.total)}{b.count ? `、${b.count}者` : ''}）
+                  {b.role && <span class="role">役割：{b.role}</span>}
+                  {b.payees.length > 0 && <span class="payees">上位：{b.payees.slice(0, 3).map((x) => `${x.name}（${fmtRsYen(x.amount)}）`).join('、')}</span>}
+                </li>
+              ))}
+            </ul>
+            <p class="note">会社名は本サイトで伏せた。元の名前は出典の資料にある（同じ記号は、サイトの中で同じ会社・団体。国の機関と地方公共団体の名前はそのまま）。</p>
+            {p.links.length > 0 && <p>資金の流れ：{p.links.map((l) => `${blk(l.from)} → ${blk(l.to)}`).join('、')}（「国」は担当組織からの支出）</p>}
+            </details>
+          </>
+        )}
+      </article>
+    ))}
+    {!bare && <p class="source">{ds.attribution}（{ds.publisher}、<a href={ds.url}>{ds.url}</a>、取得日 {ds.accessed}）。加工：{ds.processing} 事業の詳細は<a href="https://rssystem.go.jp/project">見える化サイトの事業検索</a>で予算事業IDから探せます。</p>}
+  </section>
+)}
+<style>
+  .rs-project { border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 12px; }
+  .rs-budget { min-width: 720px; font-size: 14px; }
+  .rs-budget th, .rs-budget td, .rs-sum th, .rs-sum td { white-space: nowrap; }
+  .rs-blocks li { margin-bottom: 6px; }
+  .rs-pay { margin-top: 8px; }
+  .rs-blocks .role, .rs-blocks .payees { display: block; font-size: 14px; }
+  .purpose { font-size: 14px; }
+  .source { font-size: 13px; }
+</style>

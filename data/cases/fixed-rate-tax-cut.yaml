@@ -1,0 +1,173 @@
+id: fixed-rate-tax-cut
+title: 定率減税
+summary: 1999年に「恒久的な減税」の一部として、所得税額の20%（25万円まで）を差し引く減税として導入された。2005年の改正で2分の1に縮減され、2006年の改正で廃止された（減税の側が先に終わった例）
+summary_source_ids: [s1, s3, s4]
+side: tax
+category: [p4-deduction-insurance, p7-claim-vs-result]
+tax_type: 国税・地方税 / 所得税・個人住民税
+status: 廃止
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    1999年、大蔵大臣は、個人と法人の所得課税のあり方について「将来抜本的な見直しを行うまでの間」に早く行うべき負担軽減の措置だとしたうえで、いわゆる恒久的な減税の具体的な内容として、所得税の最高税率を50%から37%に下げ、平成11年以後の各年分の所得税額から25万円を限度に20%相当額を差し引く定率減税を行うと説明した。
+    同じ法律で、法人税の基本税率も34.5%から30%に下げるとした。
+  source_ids: [s1]
+current_state:
+  text: |-
+    根拠の法律は「経済社会の変化等に対応して早急に講ずべき所得税及び法人税の負担軽減措置に関する法律」（いわゆる恒久的減税法、平成11年法律第8号、1999年3月31日公布）。
+    所得税は2006年分から半分に縮め、2007年分から廃止した（財務省主税局長の答弁）。個人住民税は2006年度分から半分に縮め、2007年度分から廃止した（総務大臣の説明）。
+    同じ法律で行われた法人税の基本税率の引き下げについて、財務大臣は戻さない考えを示した（その後の税率は「税率の推移」のページ）。
+    縮減は平成17年法律第21号（20%・25万円までを、10%・12万5千円までに）、廃止は平成18年法律第10号（恒久的減税法そのものを廃止）による。
+  as_of: "2026-12-08"
+  source_ids: [s9, s10, s11, s3, s4, s5, s12, s13, s14]
+government_rationale:
+  text: |-
+    2005年、財務大臣は、定率減税は個人所得課税の抜本的見直しまでの特例措置として導入されたもので、三位一体の改革に伴う見直しに向けて元に戻していく必要がある、民間に過度の負担が生じないよう段階的に行う、と説明した。
+    2006年には、平成11年以降、景気対策のための暫定的な軽減措置として続けてきたもので、経済状況の改善等を踏まえて廃止するとした。
+    法人税の引き下げを戻さないことについては、国際的な競争力の観点から整理されたものだと説明した。
+  source_ids: [s2, s4, s5]
+criticisms:
+  - text: |-
+      2006年の予算案への反対討論で、定率減税は恒久的措置として実施されたもので、同じ法律による法人税率や所得税の最高税率の引き下げはそのままに定率減税だけ廃止するのは道理に合わない、との意見が述べられた。
+    source_ids: [s6]
+timeline:
+  - date: "1999-02-05"
+    event: 大蔵大臣が国会で、恒久的な減税の内容として定率減税などを説明
+    source_ids: [s1]
+  - date: "1999-03-31"
+    event: 恒久的減税法（平成11年法律第8号）が公布された
+    source_ids: [s12]
+  - date: "2005-03-11"
+    event: 財務大臣が国会で、定率減税は抜本的見直しまでの特例措置で、段階的に元に戻すと説明
+    source_ids: [s2]
+  - date: "2005-03-15"
+    event: 総務大臣が国会で、個人住民税の定率減税を平成18年度分から2分の1に縮減すると説明
+    source_ids: [s3]
+  - date: "2005-03-31"
+    event: 2006年分から半分に縮める法律（平成17年法律第21号）が公布された
+    source_ids: [s13]
+  - date: "2006-03-10"
+    event: 財務大臣が国会で、経済状況の改善等を踏まえて定率減税を廃止すると説明
+    source_ids: [s4]
+  - date: "2006-03-31"
+    event: 恒久的減税法を廃止する法律（平成18年法律第10号）が公布された
+    source_ids: [s14]
+legal_basis: []
+rs_project_ids: []
+periods:
+  title: 定率減税（所得税）の期間
+  note: 年は年分。個人住民税の分も、2006年度分は半分、2007年度分から廃止
+  rows:
+    - label: 1999年の説明
+      bars:
+        - { from: 1999, to: null, kind: 説明, text: "いわゆる恒久的な減税（将来の抜本的な見直しまでの間）" }
+    - label: 実際
+      bars:
+        - { from: 1999, to: 2005, kind: 実際, text: "所得税額の20%（25万円まで）" }
+        - { from: 2006, to: 2006, kind: 実際, text: "半分に縮減" }
+  source_ids: [s1, s10, s11]
+hook:
+  label: 定率減税（所得税）
+  order: 7
+  before: { heading: "1999年の説明", value: "恒久的な減税", caption: "所得税額の20%（25万円まで）を差し引く。「将来抜本的な見直しを行うまでの間」の措置とも説明された" }
+  after: { heading: "実際", value: "8年分で終了", caption: "1999年分から2006年分まで。2006年分は半分、2007年分から廃止" }
+  source_ids: [s1, s10]
+sources:
+  - id: s1
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 大蔵委員会 1999年2月5日 大蔵大臣の趣旨説明
+    date: "1999-02-05"
+    url: https://kokkai.ndl.go.jp/txt/114504629X00319990205/80
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2005年3月11日 財務大臣の答弁
+    date: "2005-03-11"
+    url: https://kokkai.ndl.go.jp/txt/116215254X00720050311/8
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 総務委員会 2005年3月15日 総務大臣の趣旨説明（地方税法等改正案）
+    date: "2005-03-15"
+    url: https://kokkai.ndl.go.jp/txt/116214601X00520050315/3
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2006年3月10日 財務大臣の趣旨説明と答弁
+    date: "2006-03-10"
+    url: https://kokkai.ndl.go.jp/txt/116415254X00620060310/5
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2005年10月3日 財務大臣の答弁（法人税の扱い）
+    date: "2005-10-03"
+    url: https://kokkai.ndl.go.jp/txt/116305261X00320051003/167
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2006年3月2日 予算案への反対討論
+    date: "2006-03-02"
+    url: https://kokkai.ndl.go.jp/txt/116405254X01120060302/16
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s9
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 総務委員会 2005年3月17日 財務大臣官房審議官の答弁（法律の正式名称）
+    date: "2005-03-17"
+    url: https://kokkai.ndl.go.jp/txt/116214601X00620050317/49
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2007年2月8日 財務省主税局長の答弁（2006年分から半減、2007年分から廃止）
+    date: "2007-02-08"
+    url: https://kokkai.ndl.go.jp/txt/116605261X00520070208/26
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s11
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 総務委員会 2006年2月23日 総務大臣の趣旨説明（個人住民税の定率減税は2007年度分から廃止）
+    date: "2006-02-23"
+    url: https://kokkai.ndl.go.jp/txt/116404601X00620060223/5
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s12
+    type: 法律
+    publisher: 衆議院 制定法律情報
+    title: 経済社会の変化等に対応して早急に講ずべき所得税及び法人税の負担軽減措置に関する法律（平成11年法律第8号）
+    date: "1999-03-31"
+    url: https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/h145008.htm
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s13
+    type: 法律
+    publisher: 衆議院 制定法律情報
+    title: 所得税法等の一部を改正する法律（平成17年法律第21号）第8条・附則第61条
+    date: "2005-03-31"
+    url: https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/16220050331021.htm
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s14
+    type: 法律
+    publisher: 衆議院 制定法律情報
+    title: 所得税法等の一部を改正する等の法律（平成18年法律第10号）第14条
+    date: "2006-03-31"
+    url: https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/16420060331010.htm
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

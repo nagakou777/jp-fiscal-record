@@ -1,0 +1,131 @@
+id: reconstruction-budget-nationwide
+title: 復興予算が被災地以外に使われた問題（全国防災事業）
+summary: 東日本大震災の復興予算のうち、2011年度第3次補正予算と2012年度当初予算を合わせて1兆600億円が、被災地以外の道路・河川などの「全国防災」に使われていると、2012年に参議院の決算委員会で委員が取り上げた（額は委員の発言による）
+summary_source_ids: [s1]
+side: spending
+category: [p18-scope-widened]
+tax_type: 復興予算（東日本大震災復興特別会計など）
+status: 変更済み
+verification: 確認済み
+reviewed_by_human: false
+open_points:
+  - 全国防災事業に使われた総額
+original_claim:
+  text: |-
+    東日本大震災復興基本法（2011年、議員立法）は、被害の影響が広く全国に及んでいることを踏まえ、単なる災害復旧にとどまらない「活力ある日本の再生」を視野に入れて復興を行うとし、災害の防止の効果が高い安全な地域づくりの施策を基本理念に挙げた（第2条）。
+    国会では、内閣が出した法案は対象を被災地に限っていたが、自民・公明・民主の修正協議で全国で使えるようにしたと説明された（2012年10月、参議院決算委員会での発言）。
+  source_ids: [s5, s1]
+current_state:
+  text: |-
+    会計検査院は2013年10月の追加報告で、復興予算の事業を、被災地の復旧・復興に直接つながる「復興直結事業」912件、全国的に緊急に行う防災・減災などを含む「関連事業」353件、両方が混ざった「混在事業」136件に分けて集計した。
+    復旧・復興予算の透明性の確保や効果の発現が十分とは認められないものがあったとしている。
+    2013年度予算からは、全国防災事業を、緊急性の高い学校の耐震化と、津波被害を踏まえた一部の公共事業に絞った（首相・復興大臣の答弁）。2015年6月の復興推進会議の決定で、学校の耐震化は2015年度で終わった（文部科学大臣の答弁）。
+    復興関連予算で作られた全国向けの基金からは、2013年度に1,295億円が国に返された（復興庁）。全国防災事業に使われた総額は、本サイトではまだ確かめていない。
+  as_of: "2026-12-24"
+  source_ids: [s3, s6, s7, s8, s9]
+government_rationale:
+  text: |-
+    首相は2012年10月、全国防災事業を含む復興事業は、与野党協議を経て議員立法で作られた復興基本法と、全閣僚で決めた復興基本方針に沿って行っているもので、官僚任せとの批判は当たらないと答弁した。
+    そのうえで、個別の事業に指摘や批判があるのは事実だとして、被災地が本当に必要とする予算は手当てし、それ以外は厳しく絞り込む方針で2013年度予算を編成するとした。
+  source_ids: [s2]
+criticisms:
+  - text: |-
+      メディアで連日、流用ではないかと指摘されている。2011年度第3次補正と2012年度当初予算を合わせて1兆600億円が被災地以外の道路・河川などに使われている（2012年10月、参議院決算委員会での発言。発言者は見直しが必要なものもあるとしつつ、全国に広げた経緯を説明した）。
+    source_ids: [s1]
+timeline:
+  - date: "2012-10-18"
+    event: 参議院決算委員会で、全国防災対策費1兆600億円が取り上げられた
+    source_ids: [s1]
+  - date: "2012-10-25"
+    event: 会計検査院が、参議院の要請による復興事業の検査結果を報告
+    source_ids: [s4]
+  - date: "2012-10-31"
+    event: 首相が、被災地が必要とする予算以外は厳しく絞り込むと答弁
+    source_ids: [s2]
+  - date: "2013-02-06"
+    event: 首相が、全国防災事業を学校の耐震化と一部の公共事業に限って復興特別会計に計上すると答弁
+    source_ids: [s6]
+  - date: "2013-10-31"
+    event: 会計検査院が追加報告で、復興予算の事業を復興直結・関連・混在に分けて集計
+    source_ids: [s3]
+  - date: "2014-07-31"
+    event: 復興庁が、全国向けの基金から2013年度に1,295億円が返されたと公表
+    source_ids: [s9]
+  - date: "FY2015"
+    event: 全国防災事業としての学校の耐震化が終了
+    source_ids: [s8]
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 決算委員会 2012年10月18日 委員の発言
+    date: "2012-10-18"
+    url: https://kokkai.ndl.go.jp/txt/118014103X00120121018/39
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2012年10月31日 内閣総理大臣の答弁
+    date: "2012-10-31"
+    url: https://kokkai.ndl.go.jp/txt/118105254X00220121031/20
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 会計検査院
+    publisher: 会計検査院
+    title: 東日本大震災からの復興等に対する事業の実施状況等に関する会計検査の結果についての報告書（要旨）（追加報告）
+    date: "2013-10-31"
+    url: https://www.jbaudit.go.jp/pr/kensa/result/25/pdf/251031_youshi_1.pdf
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 会計検査院
+    publisher: 会計検査院
+    title: 東日本大震災からの復興等に対する事業の実施状況等に関する会計検査の結果についての報告書（要旨）
+    date: "2012-10-25"
+    url: https://www.jbaudit.go.jp/pr/kensa/result/24/pdf/241025_youshi_2.pdf
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 東日本大震災復興基本法（平成23年法律第76号）第2条
+    date: "2012-02-10"
+    url: https://laws.e-gov.go.jp/law/423AC1000000076
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2013年2月6日 内閣総理大臣の答弁（全国防災事業の限定）
+    date: "2013-02-06"
+    url: https://kokkai.ndl.go.jp/txt/118315254X00520130206/19
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2013年2月6日 復興大臣の答弁（全国防災事業の限定）
+    date: "2013-02-06"
+    url: https://kokkai.ndl.go.jp/txt/118315254X00520130206/21
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 文教科学委員会 2016年3月10日 文部科学大臣の答弁（学校施設の耐震化事業の終了）
+    date: "2016-03-10"
+    url: https://kokkai.ndl.go.jp/txt/119015104X00220160310/32
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s9
+    type: 政府資料
+    publisher: 復興庁
+    title: 復興関連予算で造成された「全国向け事業に係る基金」の返還状況について（2014年7月31日）
+    date: "2014-07-31"
+    url: https://www.reconstruction.go.jp/topics/main-cat8/sub-cat8-3/H260731_zenkokumukekikinnohennkan.pdf
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

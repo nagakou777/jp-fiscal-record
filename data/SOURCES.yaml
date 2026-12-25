@@ -1,0 +1,1385 @@
+# データセットの出典一覧。グラフ・表・CSV の source_id はここの id（ds- で始まる）を参照する。
+# status: 予定 = 利用条件だけ確認し、データはまだ取得していない（accessed・sha256 は null）
+#         取得済み = データを取得した（accessed・sha256・processing を必ず記入）
+# 事例ごとの文書の出典は、各事例の YAML の sources に書く（ここには書かない）。
+
+- id: ds-rssystem
+  name: 行政事業レビュー見える化サイト レビューシートCSV（年度別ZIP）
+  publisher: 内閣官房 行政改革推進本部事務局
+  url: https://rssystem.go.jp/download-csv
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://rssystem.go.jp/terms
+  attribution: 出典：行政事業レビュー見える化サイト（https://rssystem.go.jp）を加工して作成
+  notes: >-
+    サイト独自の出典記載例は「出典：行政事業レビュー見える化サイト」。
+    法人番号は国税庁法人番号公表サイト、根拠法令名等は e-Gov 法令検索から取得したもので、提供元の利用条件に従う（利用規約の2.）。
+    CSV は 1-1〜6-1 の15ファイル。2026年11月に一部様式変更。ダウンロード元は https://rssystem.go.jp/files/<シート年度>/rs/<ファイル名>.zip。基金シートのCSVはダウンロードのページに見当たらない。
+  sha256: fcb73c084080d9b339a7c7ef22d0001ddce3779e802d20b4d49d79896e713aaa
+  processing: >-
+    2026年度・2025年度シートの 1-1・1-2・1-3・2-1・5-1・5-2・5-3 を scripts/fetch-rs.sh で取得し、
+    scripts/import-rs.py で事例に結びつけた予算事業だけを抜き出して data/rs/projects.json にした（予算年度ごとに新しいシートの値を採用。支出先はブロックごと）。
+    支出先の会社・団体・個人の名前は「A社」「A団体」などの記号に替え、法人番号と契約の件名は除いた（scripts/mask_payees.py。国の機関・地方公共団体などの名前はそのまま）。
+    sha256 は取得した ZIP の一覧 data/rs/MANIFEST.csv のハッシュ。
+
+- id: ds-egov-law-api
+  name: e-Gov 法令検索 法令API Version 2
+  publisher: デジタル庁
+  url: https://laws.e-gov.go.jp/api/2/
+  status: 予定
+  accessed: null
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: 必要な法令・条だけを取得する。全法令の一括取得はしない。
+  sha256: null
+  processing: null
+
+- id: ds-kokkai-api
+  name: 国会会議録検索システム 検索用API
+  publisher: 国立国会図書館
+  url: https://kokkai.ndl.go.jp/api.html
+  status: 予定
+  accessed: null
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用・政治上の演説等の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム（参照用URL https://kokkai.ndl.go.jp/txt/{会議録ID}）
+  notes: 多重リクエストをしない。1件ごとに数秒あける。第1回〜第144回国会の本文は画像から機械で作ったテキストで、誤りがありうる。
+  sha256: null
+  processing: null
+
+# ---- 5-B 税率の推移（2026-12-07 取得。scripts/fetch-raw.sh で raw/ に取り直せる）----
+
+- id: ds-mof-income-tax-rate-structure
+  name: 財務省「所得税の税率構造の推移」（PDF）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/tax_policy/summary/income/b02_2.pdf"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省ホームページ「所得税の税率構造の推移」を加工して作成
+  notes: raw/mof-income-tax-rate-structure.pdf
+  sha256: d38551dd6f68701ab4ebb09ed9c03ae70e8c259c564108fff6c16f4a45b3833c
+  processing: 表の税率と課税所得の区切りを手で書き写した（data/rates/income_tax_brackets.csv、rates.csv の所得税・住民税の最高税率）。年は表の見出し（昭和59年〜平成27年〜）を西暦にした
+
+- id: ds-egov-shohizei-ho-20180410
+  name: 消費税法（昭和63年法律第108号）2018年4月10日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/363AC0000000108/20180410_430AC0000000007"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-shohizei-ho-20180410.json
+  sha256: edbdfaeaf1ae4f5a922e9a685aacf50cff61e6c5e4fac46eff8ed83958cf2161
+  processing: 第29条（税率 百分の六・三）を読んだ
+
+- id: ds-egov-shohizei-ho-20191001
+  name: 消費税法 2019年10月1日施行の版（改正法の附則を含む）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/363AC0000000108/20191001_431AC0000000006"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-shohizei-ho-20191001.json
+  sha256: e03dbe56b9c6e1ca0da4a15548ba840d0cb1e0c3d858eae8f6b7a63a8bf840dd
+  processing: 第29条（百分の七・八）と、改正法の附則の施行期日（制定時の附則第1条、平成6年法律第109号・平成24年法律第68号の附則第1条）、平成28年法律第15号附則第34条（軽減税率 百分の六・二四）を読んだ
+
+- id: ds-egov-shohizei-ho-20261101
+  name: 消費税法 2026年11月1日施行の版（2026年12月7日時点の現行）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/363AC0000000108/20261101_507AC0000000013"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-shohizei-ho-20261101.json
+  sha256: 25dccebffb6690902c117a4ab9c16e4d64db087bba6d184a10ea6aeb58ab4a82
+  processing: 第29条（第1号 百分の七・八、第2号 百分の六・二四）を読んだ
+
+- id: ds-egov-chihozei-ho-20190914
+  name: 地方税法（昭和25年法律第226号）2019年9月14日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/325AC0000000226/20190914_501AC0000000037"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-chihozei-ho-20190914.json
+  sha256: 4eb56066f9ce22e1e81868babf0ac344b1cc30b1ffc7a699d5223337bb9b109a
+  processing: 第72条の83（地方消費税の税率 六十三分の十七）を読んだ
+
+- id: ds-egov-chihozei-ho-20191001
+  name: 地方税法 2019年10月1日施行の版（改正法の附則を含む）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/325AC0000000226/20191001_431AC0000000002"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-chihozei-ho-20191001.json
+  sha256: e08179a9b95c4e0efc8882157e45be3c13d9d604d3175cac63633786531c11c9
+  processing: 第72条の83（七十八分の二十二）と、平成6年法律第111号附則第1条（地方消費税は平成9年4月1日施行）、平成24年法律第69号附則（旧税率 百分の二十五、新税率 六十三分の十七、平成26年4月1日施行）を読んだ
+
+- id: ds-egov-fukko-zaigen-20261201
+  name: 復興財源確保法（平成23年法律第117号）2026年12月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/423AC0000000117/20261201_508AC0000000012"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-fukko-zaigen-20261201.json
+  sha256: aa637d9f944c8af9ce88d1c3036163d8dacb6e06cc16c803abd828f1a850b67a
+  processing: 第9条（平成25年から）・第13条（百分の二・一）を読んだ
+
+- id: ds-egov-fukko-zaigen-20270101
+  name: 復興財源確保法 2027年1月1日施行予定の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/423AC0000000117/20270101_508AC0000000012"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-fukko-zaigen-20270101.json
+  sha256: dec803ff269ae76c4c606254ec1dd80748ec7327783e6f14a08a1202644f58ab
+  processing: 第9条（令和29年まで）・第13条（百分の一・一）を読んだ
+
+- id: ds-egov-boei-zaigen-20270101
+  name: 防衛財源確保法（令和5年法律第69号）2027年1月1日施行予定の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/505AC0000000069/20270101_508AC0000000012"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-boei-zaigen-20270101.json
+  sha256: 0c49eafb4f4958bca6815ee7c95a855c841e16e93fdcf0ec1ce7a2326d38438f
+  processing: 第5条の5（令和9年分以後、当分の間）・第5条の9（百分の一）を読んだ
+
+- id: ds-shugiin-bill-222-1-text
+  name: 第222回国会 閣法第1号 提出時法律案（飲食料品に係る消費税率の臨時的な引下げ等）
+  publisher: 衆議院
+  url: "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/houan/g22209001.htm"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 衆議院ホームページ「リンク・著作権等について」（出所を明示すれば引用・転載・複製ができる。無断の改変は不可）
+  license_url: https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/link.html
+  attribution: 出典：衆議院ホームページ 議案情報
+  notes: raw/shugiin-bill-222-1-text.htm
+  sha256: e31284d963fa41f2404b8da6f1b4dbdb7e21efe680f372b3c49524c538508ffd
+  processing: 第2条（令和9年4月1日〜令和11年3月31日、国の税率 百分の〇・七八）と、読み替えの表（合計 百分の一）を読んだ
+
+- id: ds-shugiin-bill-222-1-keika
+  name: 第222回国会 閣法第1号 審議経過
+  publisher: 衆議院
+  url: "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE342E.htm"
+  status: 取得済み
+  accessed: "2026-12-24"
+  license: 衆議院ホームページ「リンク・著作権等について」（出所を明示すれば引用・転載・複製ができる。無断の改変は不可）
+  license_url: https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/link.html
+  attribution: 出典：衆議院ホームページ 議案情報
+  notes: raw/shugiin-bill-222-1-keika.htm
+  sha256: 0312b9d56c9f52052877667ad7e793e94880fe00f5770a2f8bc84f89d7d22727
+  processing: 衆議院は2026年11月6日に可決、参議院は12月11日に特別委員会で否決・12月14日に本会議で可決、12月18日に公布（法律番号102）、を読んだ
+
+- id: ds-kokkai-19881224-053
+  name: 参議院 本会議 1988年12月24日 税制問題等に関する特別委員長の報告
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/111315254X01619881224/53"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-19881224-053.json
+  sha256: ff792cac74c40742d54af066b8cccdba429386af875a9815a49821b76db225dc
+  processing: 消費税法案の内容（税率を百分の三）を読んだ
+
+- id: ds-kokkai-19941111-013
+  name: 参議院 本会議 1994年11月11日 大蔵大臣の趣旨説明
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/113115254X00719941111/13"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-19941111-013.json
+  sha256: 1809ba9370bcb271f1cd09a0e02579b17ac5cfba5c247ca8963f31dce2f5991b
+  processing: 消費税率を3%から4%、地方消費税と合わせて5%、平成9年4月1日から適用、を読んだ
+
+- id: ds-kokkai-19840330-073
+  name: 参議院 大蔵委員会 1984年3月30日 大蔵省主税局長の答弁
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/110114629X00819840330/73"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-19840330-073.json
+  sha256: 11a01eb87fd3870f783d0d64dd3cb6730a85d7c8fb9df9440cd4e32ca802efbc
+  processing: 所得税の最高税率（現行75%、改正後70%。75%の水準は昭和45年から）を読んだ
+
+# ---- 5-B の2回目（2026-12-07 取得）----
+
+- id: ds-mof-corporate-tax-rate-history
+  name: 財務省「法人税率の推移」（PDF、図）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/tax_policy/summary/corporation/082.pdf"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省ホームページ「法人税率の推移」を加工して作成
+  notes: raw/mof-corporate-tax-rate-history.pdf
+  sha256: 7f8d6350b14131e9c9ac6c94247014c390c386464bca598dd7b590479ec4c900
+  processing: 図の基本税率の数字と年の目盛り（昭56〜平30）を目で読んで書き写した
+
+- id: ds-mof-inheritance-deduction-history
+  name: 財務省「地価公示指数の推移と相続税の改正」（PDF、図）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/tax_policy/summary/property/142.pdf"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省ホームページ「地価公示指数の推移と相続税の改正」を加工して作成
+  notes: raw/mof-inheritance-deduction-history.pdf
+  sha256: eebfa5b917d3361da0b3e1957bd37ea7f632127b81e54a33a78be79ea0891e77
+  processing: 図の下の表（基礎控除、税率の段階数と最高税率）と年の目盛りを目で読んで書き写した
+
+- id: ds-mof-inheritance-rate-structure
+  name: 財務省「最近における相続税の税率構造の推移（詳細）」（PDF、図）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/tax_policy/summary/property/146.pdf"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省ホームページ「最近における相続税の税率構造の推移（詳細）」を加工して作成
+  notes: raw/mof-inheritance-rate-structure.pdf
+  sha256: c92692ee19b5beef9e02e785dad43face211dca158c2f6b92d1a5d9398c55899
+  processing: 改正ごとの適用の始まり（昭和63年1月・平成4年1月・平成6年1月・平成15年1月・平成27年1月）を読んだ
+
+- id: ds-egov-hojinzei-ho-20261001
+  name: 法人税法（昭和40年法律第34号）2026年10月1日施行の版（現行）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/340AC0000000034/20261001_508AC0000000012"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-hojinzei-ho-20261001.json
+  sha256: 3b743c0fb772a2482ed143cbe2611e3b82e929868767514a3e1db16f5c2ef342
+  processing: 第66条（百分の二十三・二）を読んだ。第66条第2項（中小法人の年800万円以下の所得は百分の十九）も読んだ
+
+- id: ds-egov-sozokuzei-ho-20260401
+  name: 相続税法（昭和25年法律第73号）2026年4月1日施行の版（現行）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-sozokuzei-ho-20260401.json
+  sha256: c01bb9be910ce849c82e26f1dd5d262ddf5bb55a1bf042512451460f275043a7
+  processing: 第15条（三千万円と六百万円×相続人の数）・第16条（税率の表、六億円超は百分の五十五）を読んだ
+
+- id: ds-egov-chihozei-ho-20261124
+  name: 地方税法 2026年11月24日施行の版（現行）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-chihozei-ho-20261124.json
+  sha256: cb6c5731868a8d371080e5b435a92a9ef22a8850a2083ea25f6664406d62e85c
+  processing: 第35条（道府県民税の所得割 百分の四、指定都市は百分の二）・第314条の3（市町村民税の所得割 百分の六、指定都市は百分の八）を読んだ
+
+- id: ds-egov-kosei-nenkin-ho-20261201
+  name: 厚生年金保険法（昭和29年法律第115号）2026年12月1日施行の版（現行）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-kosei-nenkin-ho-20261201.json
+  sha256: 44d0303b83c8766ae96bc67a4129e87166922f64448daebf06f6c053757329e3
+  processing: 第81条第4項の保険料率の表（平成16年10月 千分の百三十九・三四 〜 平成29年9月以後 千分の百八十三・〇〇）を書き写した（千分率を百分率にした）
+
+# ---- ③ 国民負担率（2026-12-07 取得）----
+
+- id: ds-mof-national-burden-ratio-fy2026
+  name: 財務省「国民負担率（対国民所得比）の推移」（令和8年度の国民負担率の公表、2026年3月5日）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/topics/futanritsu/sy202603a.pdf"
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省「国民負担率（対国民所得比）の推移」を加工して作成
+  notes: >-
+    raw/mof-national-burden-ratio-fy2026.pdf。令和6年度（2024年度）までは実績、令和7年度は実績見込み、令和8年度は見通し。
+    SNA の基準が途中で変わる（昭和54年度以前は68SNA、昭和55年度以降は93SNA、平成6年度以降は08SNA）。租税負担は租税収入ベース。
+  sha256: 197fdf799e07815ac81d00e18c7469601fa67b5e9d94e35750efcf73700f5cee
+  processing: scripts/import-burden.py で PDF の表を読み取り、data/burden/burden.csv にした（数値は変えていない。内訳の足し算を確かめた）
+- id: ds-mof-budget-fy2026-gaisan
+  name: 令和８年度一般会計歳入歳出概算（令和７年12月26日閣議決定）
+  publisher: 財務省
+  url: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/03.pdf
+  status: 取得済み
+  accessed: "2026-12-07"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.html
+  attribution: 出典：財務省「令和８年度一般会計歳入歳出概算」
+  notes: >-
+    令和８年度は暫定予算を経ている（財務省「令和８年度一般会計歳入歳出暫定予算概算」2026-03-27）。暫定予算概算の表の歳出予算額の合計は概算と同じ1,223,092億円。
+    2026年4月7日に政府案のまま成立した。主要経費別の額も成立した当初予算と同じ（ds-mof-basic-data-202604-initial、2026-12-24 に確かめた）。
+  sha256: 55b21929efb840ab4461b3fc305c6d1a678660a79ae3c4df851ca36a9e866a70
+  processing: 1ページ目（歳入・歳出の区分）と3ページ目（歳出の主要経費別内訳）の「前年度予算額（当初）」「令和８年度概算額」を data/flow/general_account.csv に書き写した。
+- id: ds-mof-basic-data-202604-tax
+  name: 財政関係基礎データ（令和8年4月）「一般会計税収の予算額と決算額の推移」
+  publisher: 財務省
+  url: https://www.mof.go.jp/policy/budget/fiscal_condition/basic_data/202604/sy202604c.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.html
+  attribution: 出典：財務省「財政関係基礎データ（令和8年4月）」
+  notes: 1985年度（昭和60年度）から。2025年度は補正後予算、2026年度は当初予算まで。
+  sha256: 124bc3ec490ffcf0e6c615ece58b2209499c046f593162f6a0db930b53eed50c
+  processing: 表の当初・補正後・決算額を data/revenue/tax_estimate_vs_actual.csv に書き写した（補正額と増減額は書き写さず、画面で計算する）。
+- id: ds-mof-basic-data-202604-bonds
+  name: 財政関係基礎データ（令和8年4月）「一般会計公債発行額の推移」
+  publisher: 財務省
+  url: https://www.mof.go.jp/policy/budget/fiscal_condition/basic_data/202604/sy202604f.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.html
+  attribution: 出典：財務省「財政関係基礎データ（令和8年4月）」
+  notes: 臨時特別公債（1990年度）・減税特例公債（1994〜1996年度）・復興債（2011年度）・年金特例公債（2012・2013年度）は表の外書きで、含まない。
+  sha256: d6283ee199d47845d25ffb8bffe44dddcd3d565b7aff94e563a0ce89cbd8301b
+  processing: 1989年度以降の公債発行額（当初・補正後・実績）を data/revenue/bond_issuance.csv に書き写した。
+- id: ds-mof-tax-revenue-by-item
+  name: 財務省「昭和54年度（1979年度）以降の税収の推移」（Excel）
+  publisher: 財務省
+  url: https://www.mof.go.jp/tax_policy/summary/condition/zeisyu.xls
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.html
+  attribution: 出典：財務省「昭和54年度（1979年度）以降の税収の推移」
+  notes: ページの説明は「昭和54年度から令和７年度までの税収の推移」。2025年度の値は、令和7年度決算の説明の決算額と一致する。
+  sha256: e4e77786bad43ee5ebb27c7b21b36040039e5899b4d63db4e17ca25be638febb
+  processing: 1979〜2024年度の一般会計税収・所得税収・法人税収・消費税収を data/revenue/tax_by_item.csv に書き写した。2024年度までの一般会計税収は、財政関係基礎データの決算額と一致することを確かめた。
+
+- id: ds-egov-shotokuzei-ho-20200101
+  name: 所得税法（昭和40年法律第33号）2020年1月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/340AC0000000033/20200101_430AC0000000007"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-shotokuzei-ho-20200101.json
+  sha256: 67fd1004d3f964beabee548e55a0274db1d32ca19cf99af69e47bb8408d93c03
+  processing: 第2条（定義）・第28条・第83条・第83条の2・第84条・第86条・第89条を読んだ（令和2年分の計算機のパラメータ）
+
+- id: ds-egov-shotokuzei-ho-20261201
+  name: 所得税法 2026年12月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-shotokuzei-ho-20261201.json
+  sha256: bd8d39920b3e3965ba9d75e77ae3fe1914f68416183a0ea44f6d4f1b7d99e6e8
+  processing: 第2条・第28条・第83条・第83条の2・第84条・第84条の2・第86条・第89条と、令和8年法律第12号の附則第2条・第3条・第9条（令和8年分以後に適用）を読んだ
+
+- id: ds-egov-sotokuho-20261201
+  name: 租税特別措置法（昭和32年法律第26号）2026年12月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-sotokuho-20261201.json
+  sha256: d846d94a597f80bb4e362e640257133076450db6ed6e09ada135e65376660218
+  processing: 第29条の4（令和8・9年の給与所得控除の最低額74万円）・第41条の16の2（令和8年分以後の基礎控除の加算）を読んだ。第42条の3の2（中小企業者等の法人税率の特例、百分の十五、所得が年10億円超の事業年度は百分の十七。平成24年4月1日から令和9年3月31日までに開始する事業年度）も読んだ
+
+- id: ds-egov-chihozei-ho-20210401
+  name: 地方税法（昭和25年法律第226号）2021年4月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/325AC0000000226/20210401_503AC1000000019"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-chihozei-ho-20210401.json
+  sha256: b920e3092eae165d7dfbdd4cb3bbfa4108260a3b67ced630701a83a218ee0cea
+  processing: 令和3年度分（令和2年の所得）の個人住民税：第32条第2項・第313条第2項（総所得金額は所得税に関する法令の計算の例による）・第38条・第292条（定義）・第310条・第314条の2・第314条の3・第314条の6を読んだ
+
+- id: ds-egov-chihozei-ho-20270416
+  name: 地方税法 2027年4月16日施行予定の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/325AC0000000226/20270416_508AC0000000059"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-chihozei-ho-20270416.json
+  sha256: 5a47e20f157acc09f1bcfd46d56308ea985877dc5254b13abcc01491200d77b3
+  processing: 令和9年度分（令和8年の所得）の個人住民税：第32条第2項・第313条第2項（総所得金額は所得税に関する法令の計算の例による）・第38条・第292条・第310条・第314条の2・第314条の3・第314条の6を読んだ。e-Gov では未施行の版
+
+- id: ds-egov-fukko-chihozei-tokurei
+  name: 東日本大震災からの復興に関し地方公共団体が実施する防災のための施策に必要な財源の確保に係る地方税の臨時特例に関する法律（平成23年法律第118号）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/423AC0000000118/20111202_000000000000000"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-fukko-chihozei-tokurei.json
+  sha256: 5364e5813ca89ea33d0f43056f5ceade4e351ea8e7403554cd7108a0c0bc7b42
+  processing: 第2条（平成26〜35年度の均等割に各500円を加算）を読んだ
+
+- id: ds-egov-shinrin-kankyozei-ho-20260401
+  name: 森林環境税及び森林環境譲与税に関する法律（平成31年法律第3号）2026年4月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/431AC0000000003/20260401_508AC0000000002"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-shinrin-kankyozei-ho-20260401.json
+  sha256: b854d3c0e79d4141f03d053f2bedce95934c26f32a8508324a742dc384edfcf4
+  processing: 第5条（税率1,000円）を読んだ
+
+- id: ds-egov-kenko-hoken-ho-20200401
+  name: 健康保険法（大正11年法律第70号）2020年4月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/211AC0000000070/20200401_502AC0000000008"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-kenko-hoken-ho-20200401.json
+  sha256: 645806ce5770956a3bbb6069c48f0d68912947fd07385315917871a092ceebaf
+  processing: 第40条の標準報酬月額の表（50等級）を data/params/grades.csv に写した
+
+- id: ds-egov-kenko-hoken-ho-20261001
+  name: 健康保険法 2026年10月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-kenko-hoken-ho-20261001.json
+  sha256: cf30a71b955ff7ce95f73c3f20c0fd1c5458ebcf3cf9825be3f4ab4b4ac42585
+  processing: 第40条の標準報酬月額の表（50等級）を data/params/grades.csv に写した（2020年の版と同じ）
+
+- id: ds-egov-kosei-nenkin-ho-20200401
+  name: 厚生年金保険法（昭和29年法律第115号）2020年4月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/329AC0000000115/20200401_502AC0000000008"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-kosei-nenkin-ho-20200401.json
+  sha256: 112eb1eaa626c86adf3bb7529c06387e2b27fefa20d50bbdb38d05089de8e492
+  processing: 第20条の標準報酬月額の表（31等級、上限62万円）を data/params/grades.csv に写した
+
+- id: ds-kyokai-kenpo-rates-fy2020
+  name: 協会けんぽ 令和2年度 都道府県単位保険料率
+  publisher: 全国健康保険協会
+  url: https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r02/index.html
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 全国健康保険協会ホームページの著作権の定め（出所を明示すれば引用・転載・複製ができる。無断の改変は不可）。料率・金額の数値を表に写して使う
+  license_url: https://www.kyoukaikenpo.or.jp/disclosure/website/
+  attribution: 出典：全国健康保険協会「協会けんぽ 令和2年度 都道府県単位保険料率」を加工して作成
+  notes: raw/kyokai-kenpo-rates-fy2020.htm
+  sha256: 0cb65d71e737d8a1d30abe7b213ea32a597af71a12ce41ef7795d2724b6103f9
+  processing: 都道府県ごとの健康保険料率（令和2年3月分から）と介護保険料率1.79%を data/params/kyokai_kenpo_rates.csv・2020.yaml に写した
+
+- id: ds-kyokai-kenpo-rates-fy2026
+  name: 協会けんぽ 令和8年度 都道府県単位保険料率
+  publisher: 全国健康保険協会
+  url: https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 全国健康保険協会ホームページの著作権の定め（出所を明示すれば引用・転載・複製ができる。無断の改変は不可）。料率・金額の数値を表に写して使う
+  license_url: https://www.kyoukaikenpo.or.jp/disclosure/website/
+  attribution: 出典：全国健康保険協会「協会けんぽ 令和8年度 都道府県単位保険料率」を加工して作成
+  notes: raw/kyokai-kenpo-rates-fy2026.htm
+  sha256: 1e0f424546fb844b537f0b80162500886c4587268e51a7b5446116769cc885f4
+  processing: 都道府県ごとの健康保険料率（令和8年3月分から）、介護保険料率1.62%、子ども・子育て支援金率0.23%（令和8年4月分から）を data/params/kyokai_kenpo_rates.csv・2026.yaml に写した
+
+- id: ds-nenkin-kosei-premium-table-fy2026
+  name: 日本年金機構 厚生年金保険料額表（令和2年9月分〜、令和8年度版）
+  publisher: 日本年金機構
+  url: https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.files/R08ryougaku.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 日本年金機構ホームページ「このサイトについて」（原則リンクフリー・転載フリー）
+  license_url: https://www.nenkin.go.jp/info/aboutweb/aboutsite.html
+  attribution: 出典：日本年金機構「日本年金機構 厚生年金保険料額表（令和2年9月分〜、令和8年度版）」を加工して作成
+  notes: raw/nenkin-kosei-premium-table-fy2026.pdf
+  sha256: 17cb4adcce3e25646fd48c73ae6fc79dc25a372276a47e31364ae08e7bfa1d5c
+  processing: 第32級（標準報酬月額65万円、報酬月額63.5万円以上）と保険料率18.3%を data/params/grades.csv・2026.yaml に写した。第32級は法律の表ではなく政令で加えられた等級（厚生年金保険法第20条第2項）
+
+- id: ds-mhlw-koyo-rate-fy2020
+  name: 令和2年度の雇用保険料率について（熊本労働局）
+  publisher: 厚生労働省 熊本労働局
+  url: https://jsite.mhlw.go.jp/kumamoto-roudoukyoku/content/contents/000636186.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。厚生労働省ホームページの利用規約による
+  license_url: https://www.mhlw.go.jp/chosakuken/index.html
+  attribution: 出典：厚生労働省 熊本労働局「令和2年度の雇用保険料率について（熊本労働局）」を加工して作成
+  notes: raw/mhlw-koyo-rate-fy2020.pdf
+  sha256: 0c471b8e8e7d83e3fc6f2332b5c8222abc559c2a0b20ef89e1b1c482b3d5bdd5
+  processing: 一般の事業の労働者負担3/1,000を 2020.yaml に写した
+
+- id: ds-mhlw-koyo-rate-fy2026
+  name: 令和8（2026）年度 雇用保険料率のご案内
+  publisher: 厚生労働省
+  url: https://www.mhlw.go.jp/content/001692566.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。厚生労働省ホームページの利用規約による
+  license_url: https://www.mhlw.go.jp/chosakuken/index.html
+  attribution: 出典：厚生労働省「令和8（2026）年度 雇用保険料率のご案内」を加工して作成
+  notes: raw/mhlw-koyo-rate-fy2026.pdf
+  sha256: 69ca914736d051ffa067464756500c2a8cf597186e9cf091b54512a68d3b1be9
+  processing: 一般の事業の労働者負担5/1,000を 2026.yaml に写した
+
+- id: ds-nenkin-kokunen-premium-history
+  name: 日本年金機構 国民年金保険料の変遷
+  publisher: 日本年金機構
+  url: https://www.nenkin.go.jp/service/kokunen/hokenryo/hensen.html
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 日本年金機構ホームページ「このサイトについて」（原則リンクフリー・転載フリー）
+  license_url: https://www.nenkin.go.jp/info/aboutweb/aboutsite.html
+  attribution: 出典：日本年金機構「日本年金機構 国民年金保険料の変遷」を加工して作成
+  notes: raw/nenkin-kokunen-premium-history.htm
+  sha256: 6deced0d75933a01db1dd78e3ec58065faf778894810f2fec55008bd13eb8ca4
+  processing: 令和2年度16,540円・令和8年度17,920円（月額）を写した
+
+- id: ds-egov-sotokuho-20200101
+  name: 租税特別措置法 2020年1月1日施行の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/332AC0000000026/20200101_501AC0000000016"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-sotokuho-20200101.json
+  sha256: ef18cbb4a83fa342fd42f0bb0b17ee2bbb61a5b7fe5f9171eeec33b7663c2309
+  processing: 第41条の3の3（所得金額調整控除）を読んだ
+
+- id: ds-zeicho-20101109-income-tax-1
+  name: 税制調査会（2010年11月9日）資料「個人所得課税（所得税）［資料］」分割版1
+  publisher: 内閣府 税制調査会
+  url: https://www.cao.go.jp/zei-cho/history/2009-2012/gijiroku/zeicho/2010/__icsFiles/afieldfile/2010/11/24/22zen8kai3-1.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：内閣府 税制調査会「税制調査会（2010年11月9日）資料「個人所得課税（所得税）［資料］」分割版1」を加工して作成
+  notes: raw/zeicho-20101109-income-tax-1.pdf
+  sha256: 0597ec3edb214798820b3d783457717e69dec64fc94e9ddecc5589c5a78147ba
+  processing: 7ページ「給与所得控除制度の概要」（平成22年の現行：180万円以下の部分40%、360万円以下30%、660万円以下20%、1,000万円以下10%、1,000万円超5%、最低65万円、上限なし）を 2010.yaml に写した。PDF は文字の読み取りが不正確なので、ページを画像にして読んだ
+
+- id: ds-zeicho-20101109-income-tax-2
+  name: 税制調査会（2010年11月9日）資料「個人所得課税（所得税）［資料］」分割版2
+  publisher: 内閣府 税制調査会
+  url: https://www.cao.go.jp/zei-cho/history/2009-2012/gijiroku/zeicho/2010/__icsFiles/afieldfile/2010/11/24/22zen8kai3-2.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：内閣府 税制調査会「税制調査会（2010年11月9日）資料「個人所得課税（所得税）［資料］」分割版2」を加工して作成
+  notes: raw/zeicho-20101109-income-tax-2.pdf
+  sha256: 744dcd8f9d277b3a5897a0befeb035db7a280782ad1c2a009328546d0ea9507b
+  processing: 22ページ「成年を控除対象とする扶養控除の概要」（年少38万円、16〜22歳の特定扶養63万円、23〜69歳38万円）と26ページ「配偶者控除・配偶者特別控除制度の仕組み」（配偶者控除38万円、配偶者特別控除は配偶者の給与収入103万円超141万円未満で38万円から3万円、納税者の所得1,000万円以下）を 2010.yaml に写した。ページを画像にして読んだ
+
+- id: ds-zeicho-20101109-resident-tax
+  name: 税制調査会（2010年11月9日）資料「個人所得課税（個人住民税）［資料］」
+  publisher: 内閣府 税制調査会
+  url: https://www.cao.go.jp/zei-cho/history/2009-2012/gijiroku/zeicho/2010/__icsFiles/afieldfile/2010/11/24/22zen8kai4.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：内閣府 税制調査会「税制調査会（2010年11月9日）資料「個人所得課税（個人住民税）［資料］」」を加工して作成
+  notes: raw/zeicho-20101109-resident-tax.pdf
+  sha256: 8401b0ff1fb9fed9689ea148d8f1a5138d03d3eaa286845aea3cb91b5f8215d1
+  processing: 4ページ（所得割の税率は一律10%、県4%・市6%）と5ページ「人的控除の概要（個人住民税）」の【現行】欄（基礎・配偶者・一般の扶養33万円、16〜22歳の特定扶養45万円、配偶者特別控除は最高33万円）を 2010.yaml に写した。配偶者特別控除の段ごとの額はこの資料に無い
+
+- id: ds-zeicho-2000-kintowari
+  name: 税制調査会（2000年）「わが国税制の現状と課題」資料26 均等割の税率改正と収入額等の推移
+  publisher: 内閣府 税制調査会
+  url: https://www.cao.go.jp/zei-cho/history/1996-2009/etc/2000/p151.html
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：内閣府 税制調査会「税制調査会（2000年）「わが国税制の現状と課題」資料26 均等割の税率改正と収入額等の推移」を加工して作成
+  notes: raw/zeicho-2000-kintowari.html
+  sha256: 19ce0e113eccc01579356522bdebf80424930838e2472c785573f733c93c818a
+  processing: 平成8年度の均等割の標準税率（道府県民税1,000円、市町村民税は人口50万以上の市3,000円・5万以上50万未満の市2,500円・その他2,000円）を写した
+
+- id: ds-soumu-h16-chihozei-kaisei
+  name: 総務省 平成16年度地方税制改正要旨
+  publisher: 総務省
+  url: https://www.soumu.go.jp/news/031224b.html
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。総務省ホームページの著作権の定めによる
+  license_url: https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html
+  attribution: 出典：総務省「総務省 平成16年度地方税制改正要旨」を加工して作成
+  notes: raw/soumu-h16-chihozei-kaisei.html
+  sha256: de09f2972cd6e6b6fce85ee3e4ae89bfabfa42115361130e49b7a15b9efdef14
+  processing: 市町村民税の均等割を人口段階別から3,000円に統一（平成17年度分以後）を写した
+
+- id: ds-kyokai-kenpo-premium-fy2010
+  name: 協会けんぽ 平成22年度保険料額表（都道府県別、平成22年3月分〜）
+  publisher: 全国健康保険協会
+  url: https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/premium_prefectures/h22/index.html
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 全国健康保険協会ホームページの著作権の定め（出所を明示すれば引用・転載・複製ができる。無断の改変は不可）。料率・金額の数値を表に写して使う
+  license_url: https://www.kyoukaikenpo.or.jp/disclosure/website/
+  attribution: 出典：全国健康保険協会「協会けんぽ 平成22年度保険料額表（都道府県別、平成22年3月分〜）」を加工して作成
+  notes: raw/kyokai-kenpo-premium-fy2010.htm
+  sha256: adb16b8f4ed871b0873e983844d9cd40b707cf92840b4cee368c13f22e0c3f5e
+  processing: このページから都道府県ごとの保険料額表（PDF、47件）を取り、健康保険料率と介護保険料率1.50%を kyokai_kenpo_rates.csv・2010.yaml に、東京都の表（/assets/20100209-182814.pdf、sha256 4069c946…）から標準報酬月額の47等級を grades.csv に写した
+
+- id: ds-mhlw-koyo-rate-fy2010
+  name: 平成22年度の雇用保険料率について
+  publisher: 厚生労働省
+  url: https://www.mhlw.go.jp/bunya/koyou/koyouhoken11/dl/05.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。厚生労働省ホームページの利用規約による
+  license_url: https://www.mhlw.go.jp/chosakuken/index.html
+  attribution: 出典：厚生労働省「平成22年度の雇用保険料率について」を加工して作成
+  notes: raw/mhlw-koyo-rate-fy2010.pdf
+  sha256: a20426fb349ca2a4287bce8c5c02da00dbcd7a706fde8e7326e1b4374c55bc66
+  processing: 一般の事業の労働者負担6/1,000を 2010.yaml に写した
+
+- id: ds-nenkin-kosei-grade-history
+  name: 日本年金機構 厚生年金保険 標準報酬月額等級の変遷
+  publisher: 日本年金機構
+  url: https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/standard_insurance_2.pdf
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 日本年金機構ホームページ「このサイトについて」（原則リンクフリー・転載フリー）
+  license_url: https://www.nenkin.go.jp/info/aboutweb/aboutsite.html
+  attribution: 出典：日本年金機構「日本年金機構 厚生年金保険 標準報酬月額等級の変遷」を加工して作成
+  notes: raw/nenkin-kosei-grade-history.pdf
+  sha256: 68a833817ed4e4bcc1543b2e88d81d5d915c7dfdc80b00d3fd49c543a8e201c5
+  processing: 平成12年10月〜平成28年9月の等級（9.8万円〜62万円の30等級）を grades.csv の2010年の行に写した。報酬月額の境目は同じ表の右の欄による
+
+- id: ds-mhlw-maikin-long-term-t7
+  name: 毎月勤労統計調査 全国調査 長期時系列表 表7 現金給与総額 指数及び増減率－就業形態計（5人以上）
+  publisher: 厚生労働省（e-Stat）
+  url: "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00450071&tstat=000001011791&cycle=0&tclass1=000001035519&tclass2=000001144287&tclass3val=0&stat_infid=000032189720"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 政府統計の総合窓口（e-Stat）の利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）
+  license_url: https://www.e-stat.go.jp/terms-of-use
+  attribution: 出典：厚生労働省「毎月勤労統計調査」（e-Stat）を加工して作成
+  notes: raw/mhlw-maikin-long-term-t7.xls（2026年11月25日公開の版。2026年9月分まで）
+  sha256: d0210817db0046b41f32ba82e5003265d5e7bb2c8cb2bbd8248c3d04703ce5c9
+  processing: シート TL（調査産業計）の前年比の表から、1991〜2025年の年平均の前年比を data/params/wage_growth.csv に写した
+
+- id: ds-stat-kakei-2010-t2
+  name: 家計調査 家計収支編 年報 2010年 第2表 世帯主の年齢階級・年間収入五分位階級別 二人以上の世帯
+  publisher: 総務省統計局（e-Stat）
+  url: "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000009797166&fileKind=0"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 政府統計の総合窓口（e-Stat）の利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）
+  license_url: https://www.e-stat.go.jp/terms-of-use
+  attribution: 出典：総務省統計局「家計調査」（e-Stat）を加工して作成
+  notes: raw/stat-kakei-2010-t2.xls
+  sha256: a7d3ac65749c9bc5cbe99c3fae281c90d9d4660d35b7ffb0448b8f942e5d8679
+  processing: 二人以上の世帯の年間収入五分位Ⅰ〜Ⅴの、消費支出と消費税の概算に使う費目の月額を data/params/household_spending.csv に写した
+
+- id: ds-stat-kakei-2020-t2
+  name: 家計調査 家計収支編 年報 2020年 第2表 年間収入五分位・十分位階級別 二人以上の世帯・勤労者世帯
+  publisher: 総務省統計局（e-Stat）
+  url: "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032106558&fileKind=4"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 政府統計の総合窓口（e-Stat）の利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）
+  license_url: https://www.e-stat.go.jp/terms-of-use
+  attribution: 出典：総務省統計局「家計調査」（e-Stat）を加工して作成
+  notes: raw/stat-kakei-2020-t2.xls
+  sha256: 64277c113179d6cd777ff29d93f4a73aeb267e7d4da402087b47767f018aaeab
+  processing: 二人以上の世帯の年間収入五分位Ⅰ〜Ⅴの、消費支出と消費税の概算に使う費目の月額を data/params/household_spending.csv に写した
+
+- id: ds-stat-kakei-2025-t2
+  name: 家計調査 家計収支編 年報 2025年 第2表 年間収入五分位階級別1世帯当たり1か月間の収入と支出 二人以上の世帯・勤労者世帯
+  publisher: 総務省統計局（e-Stat）
+  url: "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040424627&fileKind=4"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 政府統計の総合窓口（e-Stat）の利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）
+  license_url: https://www.e-stat.go.jp/terms-of-use
+  attribution: 出典：総務省統計局「家計調査」（e-Stat）を加工して作成
+  notes: raw/stat-kakei-2025-t2.xlsx
+  sha256: 9885792d85b68f95c99c3d39e1197ab0a847200892847cbbe279dcb0f0b44581
+  processing: 二人以上の世帯の年間収入五分位Ⅰ〜Ⅴの、消費支出と消費税の概算に使う費目の月額を data/params/household_spending.csv に写した
+
+- id: ds-stat-kakei-2025-bounds
+  name: 家計調査 家計収支編 年報 2025年 二人以上の世帯（第2表、第8表）における年間収入五分位・十分位の境界値
+  publisher: 総務省統計局（e-Stat）
+  url: "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040424641&fileKind=4"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 政府統計の総合窓口（e-Stat）の利用規約（政府標準利用規約（第2.0版）に準拠、CC BY 4.0 と互換）
+  license_url: https://www.e-stat.go.jp/terms-of-use
+  attribution: 出典：総務省統計局「家計調査」（e-Stat）を加工して作成
+  notes: raw/stat-kakei-2025-bounds.xlsx
+  sha256: 0c82219f2bb15603dd0eddc4e2b16cd9494840bcba30c9fc99f6193b63a53ed3
+  processing: 二人以上の世帯の年間収入五分位Ⅰ〜Ⅴの、消費支出と消費税の概算に使う費目の月額を data/params/household_spending.csv に写した
+
+- id: ds-zeicho-2000-honbun
+  name: 税制調査会「わが国税制の現状と課題－21世紀に向けた国民の参加と選択－」（2000年7月）本文
+  publisher: 内閣府（税制調査会）
+  url: "https://www.cao.go.jp/zei-cho/history/1996-2009/etc/2000/zeicho.html"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：税制調査会（内閣府ウェブサイト）
+  notes: raw/zeicho-2000-honbun.html
+  sha256: df48a91a1001e2bf85387e3b091dd5468de33418bb51c4fc8eb7d675bdcd5d86
+  processing: 個人所得課税の計算の例（給与収入700万円・1,000万円）から、所得税・住民税の人的控除、定率減税（所得税20%・25万円まで、住民税15%）を読んだ。住民税の定率減税の上限4万円は、1,000万円の例（算出40.9万円→36.9万円）から確かめた。均等割の税率（道府県民税1,000円、市町村民税3,000・2,500・2,000円）も本文から
+
+- id: ds-zeicho-2000-p093
+  name: 税制調査会（2000年）資料11 所得税の配偶者控除及び配偶者特別控除の仕組み（図）
+  publisher: 内閣府（税制調査会）
+  url: "https://www.cao.go.jp/zei-cho/history/1996-2009/etc/2000/p093.html"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：税制調査会（内閣府ウェブサイト）
+  notes: raw/zeicho-2000-p093.gif
+  sha256: f61c7e751fbba279e3693ba7aec93d9eed433720e50421bd01234f7d32cb123d
+  processing: 図の階段から、配偶者の給与収入ごとの配偶者特別控除の額を読んだ（拡大して確認）
+
+- id: ds-zeicho-2000-p096
+  name: 税制調査会（2000年）資料12 扶養控除の概要（図）
+  publisher: 内閣府（税制調査会）
+  url: "https://www.cao.go.jp/zei-cho/history/1996-2009/etc/2000/p096.html"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：税制調査会（内閣府ウェブサイト）
+  notes: raw/zeicho-2000-p096.gif
+  sha256: b99aaee1fb9b7fb14a62b7eb8e013ad24edb073111286c5aa520bf1ddef1957c
+  processing: 所得税・住民税の扶養控除の額と年齢区分を読んだ
+
+- id: ds-zeicho-2000-p098
+  name: 税制調査会（2000年）資料13 給与所得控除の仕組み（図）
+  publisher: 内閣府（税制調査会）
+  url: "https://www.cao.go.jp/zei-cho/history/1996-2009/etc/2000/p098.html"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：税制調査会（内閣府ウェブサイト）
+  notes: raw/zeicho-2000-p098.gif
+  sha256: a642c52717d47a6e6fd8b534bf9f80a11ce1542475a596db28ad6086e684b41e
+  processing: 最低保障額65万円と、各段の控除率・折れ点（180・360・660・1,000万円）を読み、収入全体への式に直した
+
+- id: ds-zeicho-2000-p103a
+  name: 税制調査会（2000年）資料16 所得税の税率
+  publisher: 内閣府（税制調査会）
+  url: "https://www.cao.go.jp/zei-cho/history/1996-2009/etc/2000/p103a.html"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：税制調査会（内閣府ウェブサイト）
+  notes: raw/zeicho-2000-p103a.html
+  sha256: a4bfb0559e7bec9dd26d6be70e7dfc945b4aa11f1f8a07a1796579ed85a47b1a
+  processing: 税率10・20・30・37%と課税所得の区分を写した
+
+- id: ds-zeicho-2000-p103b
+  name: 税制調査会（2000年）資料16-2 個人住民税所得割の税率
+  publisher: 内閣府（税制調査会）
+  url: "https://www.cao.go.jp/zei-cho/history/1996-2009/etc/2000/p103b.html"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。内閣府ホームページ利用規約（令和7年3月25日現在）による
+  license_url: https://www.cao.go.jp/notice/rule.html
+  attribution: 出典：税制調査会（内閣府ウェブサイト）
+  notes: raw/zeicho-2000-p103b.html
+  sha256: 2b8f9b5e0412106cd2ba9b7d672c45dafcf82b1d574e227ab2faa909238ddac7
+  processing: 税率5・10・13%と課税所得の区分を写した
+
+- id: ds-kokkai-19911217-063
+  name: 参議院 内閣委員会 1991年12月17日 国税庁課税部所得税課長の答弁
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/112214889X00219911217/63"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-19911217-063.json
+  sha256: d28ce07366b01071161b475c4b7d343f91e63cc218f506bc54e28c97b8350147
+  processing: 配偶者特別控除は納税者の所得が1,000万円以下の場合に受けられる、を読んだ（2000年も同じかは確かめていない）
+
+- id: ds-kokkai-19970523-005
+  name: 参議院 本会議 1997年5月23日 厚生大臣の趣旨説明（健康保険法等の一部を改正する法律案）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/114015254X02719970523/5"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-19970523-005.json
+  sha256: 1a69ce691bf03288037ce13df429a3cf334deb28ef28dcc84ea091d6274ebc30
+  processing: 政府管掌健康保険の保険料率を千分の85とする（平成9年9月1日施行）、を読んだ
+
+- id: ds-kokkai-20020625-003
+  name: 参議院 厚生労働委員会 2002年6月25日 厚生労働大臣の趣旨説明（健康保険法等の一部を改正する法律案）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/115414260X01420020625/3"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20020625-003.json
+  sha256: 9034d98f83fcdd379306367e7f9ac85970678845885319d845e3f407a4692f2d
+  processing: 政府管掌健康保険の保険料率を千分の82とする、を読んだ
+
+- id: ds-kokkai-20000203-068
+  name: 参議院 国民福祉委員会 2000年2月3日 厚生省年金局長の答弁
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/114714333X00120000203/68"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20000203-068.json
+  sha256: a5b85dbe6e8a4181bfe28ce79c5a9d2fb6e6c46281142c094f98322d7340741e
+  processing: 現在の厚生年金の保険料率は17.35%、を読んだ
+
+- id: ds-kyokai-kenpo-rate-history-2024
+  name: 協会けんぽ「保険料率の変遷」（協会けんぽ（政府管掌健康保険）の健康保険料率等の推移）。2024年7月3日に保存された版
+  publisher: 全国健康保険協会（Internet Archive に保存された版）
+  url: "https://web.archive.org/web/20240703034313/https://www.kyoukaikenpo.or.jp/g7/cat330/hokenryouritunohennsenn/"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 全国健康保険協会ホームページの著作権の定め（出所を明示すれば引用・転載・複製ができる。無断の改変は不可）。料率・金額の数値を表に写して使う
+  license_url: https://www.kyoukaikenpo.or.jp/disclosure/website/
+  attribution: 出典：全国健康保険協会「保険料率の変遷」（Internet Archive）
+  notes: raw/kyokai-kenpo-rate-history-2024.html
+  sha256: f0a1795e02434e4d01703f0d77cf0782120736040ec9b36b9cd2f9e577364495
+  processing: >-
+    健康保険料率8.50%（平成9年10月〜平成15年5月の前まで）、介護保険料率0.60%（平成12年5月〜）を読んだ。協会けんぽのサイトの作り直し（2026年3月）で元のページは無くなった。
+    2026-12-08：表の全部（健康保険料率1947〜2012年度、介護保険料率2000〜2024年度）を、和暦の年月を西暦にして data/rates/rates.csv に写した（率は変えていない）。
+    取り直した版の sha256 は 3db22544f42120baeb4c2ed0cf622afdd152994c4f9ee5ddc19a270cd9392dc8（Internet Archive が足す部分で値が変わる。表の中身は同じ）
+
+- id: ds-sia-2001-hyojun-hoshu
+  name: 社会保険庁「医療保険給付の基礎知識 標準報酬」。2001年2月21日に保存された版
+  publisher: 社会保険庁（Internet Archive に保存された版）
+  url: "https://web.archive.org/web/20010221231852/http://www.sia.go.jp:80/outline/iryo/kiso/ki08.htm"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 社会保険庁（2009年に廃止）の当時の利用条件は確かめられない。1文の引用の範囲で使い、出所を書く
+  license_url: https://web.archive.org/web/20010221231852/http://www.sia.go.jp:80/outline/iryo/kiso/ki08.htm
+  attribution: 出典：社会保険庁（Internet Archive）
+  notes: raw/sia-2001-ki08.htm
+  sha256: 1a7f9398da174cf6f8e3967aba13c594c3c000ba72fce66eb9dabebfb38d6c76
+  processing: 健康保険の標準報酬月額は第1級9万8千円から第39級98万円まで、を読んだ（2001年2月時点。2000年4月時点の等級の幅は確かめていない）
+
+- id: ds-mhlw-koyo-genjo-20250123
+  name: 厚生労働省 第210回職業安定分科会 参考資料1「雇用保険制度の現状について」（2025年1月23日）
+  publisher: 厚生労働省
+  url: "https://www.mhlw.go.jp/content/11601000/001381942.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。厚生労働省ホームページの利用規約による
+  license_url: https://www.mhlw.go.jp/chosakuken/index.html
+  attribution: 出典：厚生労働省「雇用保険制度の現状について」
+  notes: raw/mhlw-koyo-genjo-20250123.pdf
+  sha256: 6aef6a4a8968965c6e72a2488a9c40880c6c41a26048747f27d0faf2d2b53ace
+  processing: 4ページの図「失業等給付に係る雇用保険料率…の推移」から、平成5〜12年度の失業等給付の料率0.8%（13年度から1.2%）を読んだ。労働者負担はその2分の1
+
+- id: ds-egov-chihozei-ho-20180101
+  name: 地方税法 2018年1月1日施行の版（平成29年法律第2号による改正）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/325AC0000000226/20180101_429AC0000000002"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-chihozei-ho-20180101.json
+  sha256: c6c374d369c893e894bfa99029c4e9e088e9b923a112de201ef45d35bf74e7a7
+  processing: 第35条に「指定都市の区域内に住所を有する場合には、百分の二」が入った版。1つ前の版（2017年12月15日施行）の第35条は百分の四だけだった
+
+- id: ds-nenkin-kosei-rate-history
+  name: 日本年金機構「厚生年金保険料率の変遷」（厚生年金保険料率表）
+  publisher: 日本年金機構
+  url: "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.files/kouseinennkinnhokennryourituhyou.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 日本年金機構ホームページ「このサイトについて」（原則リンクフリー・転載フリー）
+  license_url: https://www.nenkin.go.jp/info/aboutweb/aboutsite.html
+  attribution: 出典：日本年金機構「厚生年金保険料率の変遷」
+  notes: raw/nenkin-kosei-rate-history.pdf
+  sha256: 3d17e69737fb4a22b312e26a2fc6316cf449b794f2e980055ae3ada024268548
+  processing: 第1種（男子の一般の被保険者。1986年からは男子・女子の区別がない一般の被保険者は第1種と同じ率）の列の千分率を百分率に直した。2004年10月より前の率だけを使う
+
+- id: ds-kyokai-kenpo-care-rate-2026
+  name: 協会けんぽ「協会けんぽの介護保険料率について」
+  publisher: 全国健康保険協会
+  url: "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/002"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 出所を明示すれば引用・転載・複製ができる。無断の改変は不可
+  license_url: https://www.kyoukaikenpo.or.jp/disclosure/website/
+  attribution: 出典：全国健康保険協会「協会けんぽの介護保険料率について」
+  notes: raw/kyokai-kenpo-care-rate-2026.htm。平成21年度から令和8年度までの介護保険料率（一般被保険者は3月分から、任意継続被保険者などは4月分から）
+  sha256: 4522e1196016f2a41511f9cfd5d0fab8cb53d6ca27dfeeaafd71215ff8e3b258
+  processing: 令和7年度（1.59%）と令和8年度（1.62%）を data/rates/rates.csv に写した。始まりの月は、ほかの行に合わせて納付の月（4月）にした
+
+- id: ds-kokkai-20260514-333
+  name: 参議院 厚生労働委員会 2026年5月14日 厚生労働省保険局長の答弁（協会けんぽの平均保険料率の引き下げ）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/122114260X00520260514/333"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20260514-333.json
+  sha256: 8b6807ca7b75c0c67d1357ae6f4e8b6f486aff331f375cee8175ac9a6188d48a
+  processing: 「今年度から三十四年ぶりに平均保険料率を〇・一％引き下げました。一〇％から九・九％に引き下げます」を読んだ
+
+- id: ds-jbaudit-r05-supplementary-budget
+  name: 会計検査院「令和5年度決算検査報告」第4章第2節第1「一般会計の補正予算の執行状況等について」
+  publisher: 会計検査院
+  url: "https://report.jbaudit.go.jp/org/r05/2023-r05-0546-0.htm"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.jbaudit.go.jp/site_policy.html
+  attribution: 出典：会計検査院「令和5年度決算検査報告」を加工して作成
+  notes: raw/jbaudit-r05-supplementary-budget.htm。図表2（補正予算の歳出追加額等の推移）、図表5（当初予算額と歳出追加額）
+  sha256: a9baf2ec19bc8eabec0d70595631bdf53e8d13f21af61e5d3a25ee6dd3694927
+  processing: 2016〜2023年度の当初予算額（図表5）と差引額（補正予算額、図表2）を、兆・億の書き方から億円の数にして data/revenue/supplementary_budget.csv に写した（「余円」は切り捨て）
+
+- id: ds-mof-basic-data-202604-initial
+  name: 財務省「財政関係基礎データ（令和8年4月）」一般会計歳出等の推移（当初ベース）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/fiscal_condition/basic_data/202604/sy202604d.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省「財政関係基礎データ」を加工して作成
+  notes: raw/mof-basic-data-202604-initial.pdf
+  sha256: 2bd33c4025a95ce6cd09d892cf102b33473624c189b217997f1c021c6756ae45
+  processing: 2024〜2026年度の歳出総額（当初）を写した。2022・2023年度は会計検査院の図表5と同じ値であることを確かめた。2026-12-24：令和8年度の主要経費別の額（当初予算（決定）ベース）が、概算（政府案）の表と全項目で同じことを確かめた
+
+- id: ds-kokkai-20241212-010
+  name: 衆議院 本会議 2024年12月12日 予算委員長の報告（令和6年度補正予算）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/121605254X00620241212/10"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20241212-010.json
+  sha256: df7bac98027321232af37f48497a6bc42eaa1007f3ad09ea90e1333c33082a42
+  processing: 「令和六年度一般会計予算の総額は、歳入歳出共に当初予算から十三兆九千四百三十三億円増加し、百二十六兆五千百五十億円」を読んだ
+
+- id: ds-kokkai-20251211-006
+  name: 衆議院 本会議 2025年12月11日 予算委員長の報告（令和7年度補正予算）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/121905254X00820251211/6"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20251211-006.json
+  sha256: dcd7fbbe5150921d4420757b07ab6d21be60d1d0e122995339b56f630df405a6
+  processing: 「令和七年度一般会計予算の総額は、歳入歳出共に当初予算から十八兆三千三十四億円増加し、百三十三兆五千十二億円」を読んだ
+
+- id: ds-kokkai-20260604-006
+  name: 衆議院 本会議 2026年6月4日 予算委員長の報告（令和8年度補正予算）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/122105254X02320260604/6"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20260604-006.json
+  sha256: 96326fa68594895447b88d7c6371b2a066d1cafc63856ff2a555490942ddfd94
+  processing: 「令和八年度一般会計予算の総額は、歳入歳出共に当初予算から三兆千百三十五億円増加し、百二十五兆四千二百二十八億円」を読んだ。予備費（一般予備費・中東情勢等対応予備費）の追加と重点支援地方交付金
+
+- id: ds-jbaudit-20230915-reserve
+  name: 会計検査院「予備費の使用等の状況に関する会計検査の結果について」（2023年9月15日、全文）
+  publisher: 会計検査院
+  url: "https://report.jbaudit.go.jp/org/pdf/050915_zenbun.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.jbaudit.go.jp/site_policy.html
+  attribution: 出典：会計検査院「予備費の使用等の状況に関する会計検査の結果について」を加工して作成
+  notes: raw/jbaudit-20230915-reserve-zenbun.pdf
+  sha256: a7c4e740df6e4fc3f9479e8fa42dd0d95114bb1f1857647012c969a122da9f57
+  processing: 2020・2021年度の予備費の予算額（本文11〜13頁）と、コロナ対策予備費の使用決定額（2020年度は本文13頁「38事項9兆1420億余円」、2021年度は本文17頁「16事項…4兆6185億余円」。図表0-3-1の使用率94.7%・92.3%と合う）を data/revenue/reserve_funds.csv に写した。一般会計予備費の2020・2021年度の使用率は本文に数がないので空にした
+
+- id: ds-mof-kessan-setsumei-r04
+  name: 財務省主計局「令和4年度決算の説明」
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2022/kessan_04_zenntaibann.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省「令和4年度決算の説明」を加工して作成
+  notes: raw/mof-kessan-setsumei-r04.pdf
+  sha256: 03abc31547469b053985973665f48aa9325c6d3964bf3792b6925f3170e82644
+  processing: 総説の一般会計の決算の節にある「予備費の予算額…に対して使用した額は…」の文から、予備費ごとの予算額と使った額（億円）を data/revenue/reserve_funds.csv に写した
+
+- id: ds-mof-kessan-setsumei-r05
+  name: 財務省主計局「令和5年度決算の説明」
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2023/kessan_05_zenntaibann.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省「令和5年度決算の説明」を加工して作成
+  notes: raw/mof-kessan-setsumei-r05.pdf
+  sha256: 442c5705ac8e9af80ebfa15988b2c2388282f785f64d249a62a84bb730a9ede7
+  processing: 総説の一般会計の決算の節にある「予備費の予算額…に対して使用した額は…」の文から、予備費ごとの予算額と使った額（億円）を data/revenue/reserve_funds.csv に写した
+
+- id: ds-mof-kessan-setsumei-r06
+  name: 財務省主計局「令和6年度決算の説明」
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2024/kessan_06_zenntaibann.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省「令和6年度決算の説明」を加工して作成
+  notes: raw/mof-kessan-setsumei-r06.pdf
+  sha256: 4ebb3e5161445f9532a59160a6522324367ba48e05ad5f0a9b079847df0e0095
+  processing: 総説の一般会計の決算の節にある「予備費の予算額…に対して使用した額は…」の文から、予備費ごとの予算額と使った額（億円）を data/revenue/reserve_funds.csv に写した
+
+- id: ds-mof-kessan-setsumei-r07
+  name: 財務省主計局「令和7年度決算の説明」
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2025/kessan_07_zenntaibann.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省「令和7年度決算の説明」を加工して作成
+  notes: raw/mof-kessan-setsumei-r07.pdf
+  sha256: b4b5e1601f144cbec0dd38e78a625830c815e8b091fed823d6e067ce9b638f5e
+  processing: 総説の一般会計の決算の節にある「予備費の予算額…に対して使用した額は…」の文から、予備費ごとの予算額と使った額（億円）を data/revenue/reserve_funds.csv に写した。租税及印紙収入の決算（842,226億円。所得税252,565、法人税217,449、消費税260,277）と公債金の決算（373,430億円）を data/revenue/ の2025年度の行に写した
+
+- id: ds-mof-zaiseishi-h1-12-4-2-7
+  name: 財務省財務総合政策研究所『平成財政史―平成元〜12年度』第4巻 第2章第7節「間接税（消費税以外）」（図2-7-1 道路整備5か年計画と揮発油税等の税率の推移）
+  publisher: 財務省財務総合政策研究所
+  url: "https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/4_2_7.pdf"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省財務総合政策研究所『平成財政史』を加工して作成
+  notes: raw/mof-zaiseishi-h1-12-4-2-7.pdf
+  sha256: 97b4b774e0fb5238a2c2d0c4b597b7ed0ef91dbb95123d3a58054d325044b93f
+  processing: 図2-7-1（422ページ）から揮発油税・地方道路税の税率と改正の年月（1954〜1993年）を読み、本文（424ページ）で1993年の改正（揮発油税45.6円→48.6円、地方道路税8.2円→5.2円、1リットルあたり）を確かめた。図の1974年の揮発油税「29,000」は、国会の大蔵大臣の説明（29,200円）と食い違うため使っていない
+
+- id: ds-kokkai-19740306-005
+  name: 衆議院 本会議 1974年3月6日 大蔵大臣の説明（揮発油税・地方道路税の二年間の暫定措置）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/107215254X01219740306/5"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-19740306-005.json
+  sha256: 260f4739eb665a8cc51c139f6f695f4492cd8a1759f94ea09dd8c506c8dd623e
+  processing: 「揮発油税につきましてはその税率を一キロリットルにつき現行の二万四千三百円から二万九千二百円に、地方道路税につきましては同じく四千四百円から五千三百円に」を読んだ
+
+- id: ds-kokkai-19760329-009
+  name: 衆議院 大蔵委員会 1976年3月29日 大蔵大臣の提案理由説明（租税特別措置法の一部を改正する法律案）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/107704629X00419760329/9"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-19760329-009.json
+  sha256: 6ad75f0e67719f9cbf66f38e6fa14a85fe6d9207071cd2e28baa34124f01b064
+  processing: 「揮発油税について、その税率を一キロリットルにつき二万九千二百円を三万六千五百円に、地方道路税について、同じく五千三百円を六千六百円に」を読んだ
+
+- id: ds-kokkai-19790221-002
+  name: 衆議院 大蔵委員会 1979年2月21日 大蔵大臣の提案理由説明（租税特別措置法の一部を改正する法律案）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/108704629X00519790221/2"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-19790221-002.json
+  sha256: dc250240a88ef9504a80fdaee76861764be1f361196908d041960590bfdcffc7
+  processing: 「揮発油税について、その税率を一キロリットルにつき三万六千五百円を四万五千六百円に、地方道路税について、同じく六千六百円を八千二百円に」を読んだ
+
+- id: ds-kokkai-20080516-112
+  name: 参議院 決算委員会 2008年5月16日 財務副大臣の答弁（暫定税率の1か月の失効）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/116914103X00720080516/112"
+  status: 取得済み
+  accessed: "2026-12-09"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20080516-112.json
+  sha256: db0e12027cd9540ecdd95f6c60410663f5760da8e654344fc0893b470d426643
+  processing: 「四月三十日に採決をいたしまして、ちょうど一か月間、この暫定税率は失効した」「約千八百億の減収」を読んだ。2008年4月は本則の税率（今の揮発油税法第9条・地方揮発油税法第4条と同じ額）、5月1日からは元の暫定税率に戻ったとして rates.csv に2行を足した
+
+- id: ds-egov-sochi-20251205
+  name: 租税特別措置法 2025年12月5日施行の版（第88条の8）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/332AC0000000026/20251205_507AC1000000081"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-sochi-20251205.json
+  sha256: 6b710418ed75945f7eb2b0dbb6c748d223d9dc82c1008439584dd421e5800622
+  processing: 第88条の8（平成22年4月1日以後の揮発油に、当分の間、揮発油税48,600円・地方揮発油税5,200円）を読んだ
+
+- id: ds-egov-sochi-20251231
+  name: 租税特別措置法 2025年12月31日施行の版（第88条の8がない）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/332AC0000000026/20251231_507AC1000000081"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-sochi-20251231.json
+  sha256: ef95d90f7bf57e182e674201fcc0ac27799d8e2ba2947db8043358aef02df9e7
+  processing: 本則に第88条の8が無いことを確かめた
+
+- id: ds-egov-kihatsuyu-zei-20260525
+  name: 揮発油税法 2026年5月25日施行の版（第9条）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/332AC0000000055/20260525_506AC0000000052"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-kihatsuyu-zei-20260525.json
+  sha256: e5e7d4286963a6424652cc86c75341a6c64d972e4e3e7ef22670ddcf2801de9a
+  processing: 第9条（揮発油1キロリットルにつき24,300円）を読んだ
+
+- id: ds-egov-chiho-kihatsuyu-20260401
+  name: 地方揮発油税法 2026年4月1日施行の版（第4条）
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/330AC0000000104/20260401_508AC0000000012"
+  status: 取得済み
+  accessed: "2026-12-08"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-chiho-kihatsuyu-20260401.json
+  sha256: c37f8a705911e90745b865522b1040e3ede192c0a3fee7bbb95727320bc9900a
+  processing: 第4条（揮発油1キロリットルにつき4,400円）を読んだ
+
+- id: ds-mof-zaisei-stat-19b
+  name: 財務省「財政統計」第19表(2)　主要経費別分類による一般会計歳出当初予算及び補正予算（昭和60年度～）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/reference/statistics/19b.xlsx"
+  status: 取得済み
+  accessed: "2026-12-10"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省「財政統計」を加工して作成
+  notes: raw/mof-zaisei-stat-19b.xlsx。年度ごとのシートの「合計」の行（当初予算・補正予算・計、千円）と「予備費」の行。一覧のページは https://www.mof.go.jp/policy/budget/reference/statistics/data.htm
+  sha256: 103a95cf8fd31239bf10164c4d4432c96f2c705ac7ec0a070e31aab3f856d94b
+  processing: 1985〜2015年度の当初予算と補正予算（合計の行）を千円から億円にして（切り捨て）data/revenue/supplementary_budget.csv に写した。1996〜2019年度の予備費の予算額（補正後の「計」）を reserve_funds.csv に写した。2016〜2026年度は、会計検査院の報告・予算委員長の報告の値と合うことを確かめた（2024・2025年度は端数の処理で1億円ずれる）
+
+- id: ds-mof-zaisei-stat-15
+  name: 財務省「財政統計」第15表　平成８年度以降一般会計予備費使用状況
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/reference/statistics/15.xlsx"
+  status: 取得済み
+  accessed: "2026-12-10"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.htm
+  attribution: 出典：財務省「財政統計」を加工して作成
+  notes: raw/mof-zaisei-stat-15.xlsx。「合計」の行（百万円、四捨五入）
+  sha256: 7af04dfeca9b2c40dbb08e841dd989be789c6db485dc45c31310c6cdb3758204
+  processing: 1996〜2021年度の予備費ごとの使用額を百万円から億円にして（切り捨て）data/revenue/reserve_funds.csv に写した。2020〜2024年度のコロナ・物価などの予備費と2022〜2024年度の一般の予備費は、会計検査院の報告・財務省の決算の説明の値と合うことを確かめた
+
+- id: ds-egov-shohizei-shien-20270401
+  name: 租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律（令和8年法律第102号）2027年4月1日施行予定の版
+  publisher: デジタル庁（e-Gov 法令検索）
+  url: "https://laws.e-gov.go.jp/law/508AC0000000102/20270401_000000000000000"
+  status: 取得済み
+  accessed: "2026-12-24"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）。法令の条文は著作権の対象外（著作権法13条）
+  license_url: https://www.e-gov.go.jp/terms
+  attribution: 出典：e-Gov 法令検索（https://laws.e-gov.go.jp）
+  notes: raw/egov-shohizei-shien-20270401.json
+  sha256: 83f499eb76729754f0f465a9cdde07b7ae882da14186281e97f30c729c75c86f
+  processing: 第2条第1項（2027年4月1日〜2029年3月31日、国の税率 百分の〇・七八）、第9条・第10条（支援金の要件と額は政令）、附則第1条（施行期日）を読んだ
+
+- id: ds-sangiin-bill-222-1
+  name: 第222回国会 閣法第1号 議案審議情報
+  publisher: 参議院
+  url: "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222080222001.htm"
+  status: 取得済み
+  accessed: "2026-12-24"
+  license: 参議院ホームページの著作権の定め（出所を書けば文章を引用・転載できる。無断の改変は不可）
+  license_url: https://www.sangiin.go.jp/jpn/footer/chosaku.html
+  attribution: 出典：参議院ホームページ 議案情報
+  notes: raw/sangiin-bill-222-1.htm
+  sha256: 1e38faf3456b0801abbfa58a7bd3dd4ce9b1299401d0b32c46d02f4f6b2c6ba3
+  processing: 委員会の否決（2026年12月11日）、本会議の可決（12月14日）、公布（12月18日、法律番号102）と、議案要旨の「地方消費税と合わせて一％」を読んだ
+
+- id: ds-kokkai-20260313-026
+  name: 衆議院 本会議 2026年3月13日 予算委員長の報告（令和8年度予算）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/122105254X00620260313/26"
+  status: 取得済み
+  accessed: "2026-12-24"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20260313-026.json
+  sha256: 076107529fe989f9bc6159abfee03ceabc5428a9175527cfa350879110e7de5b
+  processing: 一般会計予算の規模122兆3,092億円、公債金29兆5,840億円、原案のとおり可決すべきもの、を読んだ
+
+- id: ds-kokkai-20260407-005
+  name: 参議院 本会議 2026年4月7日 予算委員長の報告（令和8年度予算）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/122115254X00820260407/5"
+  status: 取得済み
+  accessed: "2026-12-24"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20260407-005.json
+  sha256: c3fc573e625bca1adda289964c44d691998f3540663746128c334a661761e011
+  processing: 修正案は否決、原案どおり可決すべきもの、を読んだ
+
+- id: ds-kokkai-20260407-020
+  name: 参議院 本会議 2026年4月7日 議長の投票結果の報告（令和8年度予算の可決）
+  publisher: 国立国会図書館（国会会議録検索システム）
+  url: "https://kokkai.ndl.go.jp/txt/122115254X00820260407/20"
+  status: 取得済み
+  accessed: "2026-12-24"
+  license: 国立国会図書館ウェブサイトのコンテンツ利用規約。発言の著作権は発言者にあり、引用の範囲で利用
+  license_url: https://kokkai.ndl.go.jp/help.html
+  attribution: 出典：国会会議録検索システム
+  notes: raw/kokkai-20260407-020.json
+  sha256: ef40d7cc9502ffecbdb1e27d1a7d92046fbd92657eb5e6a4a73fce3d20f9d879
+  processing: 予算三案が可決された（白色票126、青色票119）、を読んだ
+
+- id: ds-mof-budget-fy2027-gaisan
+  name: 令和９年度一般会計歳入歳出概算（令和８年12月25日閣議決定）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/03.pdf"
+  status: 取得済み
+  accessed: "2026-12-25"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.html
+  attribution: 出典：財務省「令和９年度一般会計歳入歳出概算」
+  notes: 政府案（国会で成立する前）。資料に、計数整理の結果、異同を生ずることがあるとの注がある
+  sha256: 55c6f52404d004bb24ae3b858ebdb6f3818a11dbcb03529ff2aedf2a300a8a96
+  processing: 総額、税収、公債金、予備費の額を文章に書いた。図と表の元データ（data/flow、data/revenue）には入れていない
+
+- id: ds-mof-budget-fy2027-point
+  name: 令和９年度予算のポイント（政府案）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/01.pdf"
+  status: 取得済み
+  accessed: "2026-12-25"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.html
+  attribution: 出典：財務省「令和９年度予算のポイント」
+  notes: 政府案（国会で成立する前）
+  sha256: 4d6dc8aeaf254bb1d9ca900f233670e9fcf75c1a22dcd206888d58015709eb8b
+  processing: 投資枠・新しい特別会計・補正予算の当初化・国債発行額の説明を読んだ
+
+- id: ds-mof-budget-fy2026-hosei2
+  name: 令和８年度一般会計補正予算（第２号）等について（補正予算案、令和８年12月25日）
+  publisher: 財務省
+  url: "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/hosei261225b.pdf"
+  status: 取得済み
+  accessed: "2026-12-25"
+  license: 公共データ利用規約（第1.0版）（PDL1.0）
+  license_url: https://www.mof.go.jp/siteinfo/index.html
+  attribution: 出典：財務省「令和８年度一般会計補正予算（第２号）等について」
+  notes: 補正予算案（国会で成立する前）
+  sha256: df340c6244dc558d2e7c1280214f716b4751c4dd5a4b1121ae55bf982e7b306f
+  processing: 補正の額、補正後の総額、中東情勢等対応予備費、燃料油価格等激変緩和対策の額を文章に書いた

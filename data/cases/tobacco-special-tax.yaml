@@ -1,0 +1,107 @@
+id: tobacco-special-tax
+title: たばこ特別税
+summary: 旧国鉄と国有林野の債務を一般会計が引き継いだ財源として、1998年12月1日から「当分の間」課されている国税（1,000本につき820円）。政府は60年を念頭に置くと答弁した
+summary_source_ids: [s1, s2]
+side: tax
+category: [p7-claim-vs-result]
+tax_type: 国税 / たばこ特別税
+status: 継続中
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    1998年、大蔵大臣は、一般会計が引き継ぐ債務の償還期間が国債と同じ60年であることを前提に、たばこ特別税の適用期間も60年を頭に置いているが、償還の状況や財政状況に応じて不断の検討を要するため、60年と規定せずに「当分の間」と規定したと答弁した。
+    一般会計の財源の補完を図るもので、目的税ではないとも説明した。
+  source_ids: [s2, s3]
+current_state:
+  text: |-
+    2026年12月6日時点で継続中。製造たばこに「当分の間」課され（第4条）、税率は1,000本につき820円（第8条）。
+    税収は国債整理基金特別会計の歳入とされている（第1条）。
+  as_of: "2026-12-06"
+  source_ids: [s1]
+government_rationale:
+  text: |-
+    大蔵大臣は、一般会計の債務償還能力には限りがあり、所得税・法人税の引き上げで賄う状況にはないとの判断から、たばこに負担を求めたと説明した。
+    たばこを選んだ理由として、比較的嗜好的な品物であること、価格に占める税の割合が下がっていたことを挙げた。
+  source_ids: [s4]
+criticisms:
+  - text: |-
+      法案の採決の際、長期債務と喫煙者の負担の間に関係がないこと、地方の財源でもあるたばこの税が国債整理基金特別会計に入る形が長く固定されること、「当分の間」が実質的に長期を想定していることが指摘された。
+    source_ids: [s5]
+timeline:
+  - date: "1998-10-05"
+    event: 大蔵大臣が国会で、60年を頭に置きつつ「当分の間」と規定したと答弁
+    source_ids: [s2]
+  - date: "1998-10-19"
+    event: 一般会計における債務の承継等に伴い必要な財源の確保に係る特別措置に関する法律（平成10年法律第137号）が公布された
+    source_ids: [s1]
+  - date: "1998-12-01"
+    event: たばこ特別税の課税が始まった（1,000本につき820円）
+    source_ids: [s1]
+legal_basis:
+  - law_id: 410AC0000000137
+    law_title: 一般会計における債務の承継等に伴い必要な財源の確保に係る特別措置に関する法律
+    law_number: 平成十年法律第百三十七号
+    article: 第4条、第8条
+    role: 創設
+    revisions: []
+rs_project_ids: []
+periods:
+  title: たばこ特別税の期間
+  note: 法律は期間を書かず「当分の間」とした。60年は、債務の償還期間に合わせて大蔵大臣が答弁で示した目安
+  rows:
+    - label: 1998年の答弁で頭に置いた期間
+      bars:
+        - { from: 1998, to: 2057, kind: 説明, text: "60年" }
+    - label: 実際
+      bars:
+        - { from: 1998, to: null, kind: 実際, text: "1,000本につき820円（当分の間、続いている）" }
+  source_ids: [s2, s1]
+hook:
+  label: たばこ特別税
+  order: 6
+  before: { heading: "1998年の答弁", value: "60年", caption: "債務の償還期間に合わせて60年を頭に置くが、法律は「当分の間」とした" }
+  after: { heading: "2026年12月", value: "継続中", caption: "課税は29年目。1,000本につき820円" }
+  source_ids: [s2, s1]
+sources:
+  - id: s1
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 一般会計における債務の承継等に伴い必要な財源の確保に係る特別措置に関する法律（平成10年法律第137号）第1条・第4条・第8条・附則第1条
+    date: "2026-05-25"
+    url: https://laws.e-gov.go.jp/law/410AC0000000137
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 日本国有鉄道清算事業団の債務処理及び国有林野事業の改革等に関する特別委員会 1998年10月5日 大蔵大臣の答弁
+    date: "1998-10-05"
+    url: https://kokkai.ndl.go.jp/txt/114304973X00719981005/151
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 日本国有鉄道清算事業団の債務処理及び国有林野事業の改革等に関する特別委員会 1998年10月12日 大蔵大臣の答弁
+    date: "1998-10-12"
+    url: https://kokkai.ndl.go.jp/txt/114314973X00319981012/40
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 日本国有鉄道清算事業団の債務処理及び国有林野事業の改革等に関する特別委員会 1998年10月14日 大蔵大臣の答弁
+    date: "1998-10-14"
+    url: https://kokkai.ndl.go.jp/txt/114314973X00519981014/43
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 1998年10月15日 反対討論
+    date: "1998-10-15"
+    url: https://kokkai.ndl.go.jp/txt/114315254X01819981015/8
+    accessed: "2026-12-06"
+    archive_url: null
+last_checked: "2026-12-24"

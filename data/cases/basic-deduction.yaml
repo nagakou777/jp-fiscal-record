@@ -1,0 +1,194 @@
+id: basic-deduction
+title: 基礎控除の長い据え置きと、物価に合わせた見直しの仕組み
+summary: 所得税の基礎控除は1995年分から2019年分まで38万円のままだった。2020年分から48万円になり、2025年分から58万円、2026年分から62万円に上がり、2026年度の改正で2年ごとに物価に合わせて見直すルールが定められた
+summary_source_ids: [s1, s2, s3, s4, s5, s6, s7]
+side: tax
+category: [p4-deduction-insurance, p7-claim-vs-result]
+tax_type: 国税 / 所得税（基礎控除）
+status: 変更済み
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    1994年の税制改革で、基礎控除・配偶者控除などは3万円ずつ引き上げられ、38万円になるとされた（大蔵省主税局長）。所得税の改正は1995年分から適用するとされた（大蔵大臣）。
+    その後、2019年分まで基礎控除は38万円で変わらなかった。
+  source_ids: [s1, s2, s3]
+current_state:
+  text: |-
+    基礎控除は、2020年分から合計所得金額2,400万円以下の人で48万円になった（所得税法第86条）。
+    合計所得金額2,350万円以下の人は、2025年分から58万円、2026年分から62万円（施行はどちらもその年の12月1日で、その年の1月からの1年分に当てはまる）。
+    このほか、上乗せの特例がある。2025年分は、合計所得金額132万円以下の人に37万円、336万円以下に30万円、489万円以下に10万円、655万円以下に5万円。2026・2027年分は、合計所得金額489万円以下の人に42万円、489万円を超え655万円以下の人に5万円。2028年分からは、132万円以下の人に37万円の上乗せになる（租税特別措置法第41条の16の2）。
+  as_of: "2026-12-24"
+  source_ids: [s4, s5, s6, s11, s12, s13]
+government_rationale:
+  text: |-
+    財務大臣は、基礎控除などが定額のため、物価が上がると控除の実質的な価値が下がり、実質的な税負担が増える課題が以前からあったと答弁した。
+    そこで2026年度の税制改正で、基礎控除と給与所得控除の最低保障額を、2年ごとに物価の上昇率に連動して見直すことを基本とするルールを定め、直近2年間の物価上昇を踏まえて4万円ずつ引き上げたと説明した。
+    財務省主税局長は、物価連動の部分の引き上げは前年が10万円、今回が4万円と説明した。
+  source_ids: [s7, s8, s9]
+criticisms:
+  - text: |-
+      2025年の改正で、所得に応じて基礎控除の上乗せを4段階に分けたことについて、税制を複雑にし、年収による分断を起こす、税の原則の公平・中立・簡素に反する、との反対意見が述べられた（2025年3月、参議院本会議の反対討論）。
+    source_ids: [s14]
+timeline:
+  - date: "1995"
+    event: 基礎控除が35万円から38万円に（1994年の税制改革。1995年分から）
+    source_ids: [s1, s2]
+  - date: "2020-01-01"
+    event: 基礎控除が48万円に（給与所得控除を10万円下げ、基礎控除を10万円上げた）
+    source_ids: [s4]
+  - date: "2025-03-31"
+    event: 2025年の改正の採決。賛成の討論では、30年間動かなかった「103万円の壁」を引き上げるべきという声に応えたものだ、と述べられた
+    source_ids: [s10]
+  - date: "2025-12-01"
+    event: 基礎控除を58万円にする改正が施行された（令和7年法律第13号。2025年分から）
+    source_ids: [s5, s13]
+  - date: "2026-12-01"
+    event: 基礎控除を62万円にする改正が施行された（令和8年法律第12号。2026年分から）。2年ごとに物価に合わせて見直すルールも定められた
+    source_ids: [s6, s7, s13]
+legal_basis:
+  - law_id: 340AC0000000033
+    law_title: 所得税法
+    law_number: 昭和四十年法律第三十三号
+    article: 第86条第1項
+    role: その他
+    revisions:
+      - amending_law: 所得税法等の一部を改正する法律
+        amending_law_number: 平成三十年法律第七号
+        promulgated: "2018-03-31"
+        effective: "2020-01-01"
+        before: 居住者については、その者のその年分の総所得金額、退職所得金額又は山林所得金額から三十八万円を控除する。
+        after: 合計所得金額が二千五百万円以下である居住者については、その者のその年分の総所得金額、退職所得金額又は山林所得金額から次の各号に掲げる場合の区分に応じ当該各号に定める金額を控除する。一その居住者の合計所得金額が二千四百万円以下である場合四十八万円（第2号以下は略）
+        summary: 38万円から48万円に。合計所得金額が2,400万円を超えると減り、2,500万円を超えるとなくなる
+        diff_url: null
+        source_ids: [s3, s4]
+      - amending_law: 所得税法等の一部を改正する法律
+        amending_law_number: 令和八年法律第十二号
+        promulgated: "2026-03-31"
+        effective: "2026-12-01"
+        before: 一その居住者の合計所得金額が二千三百五十万円以下である場合五十八万円
+        after: 一その居住者の合計所得金額が二千三百五十万円以下である場合六十二万円
+        summary: 58万円から62万円に（物価連動の部分の引き上げ）
+        diff_url: null
+        source_ids: [s5, s6]
+rs_project_ids: []
+hook:
+  label: 所得税の基礎控除
+  order: 3
+  before: { heading: 1995〜2019年分, value: 38万円, caption: 25年間変わらなかった }
+  after: { heading: 2026年分, value: 62万円, caption: 所得489万円以下の人は、2026・2027年分は上乗せを合わせて104万円。今後は2年ごとに物価に合わせて見直す }
+  source_ids: [s1, s3, s6, s7, s11]
+sources:
+  - id: s1
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 大蔵委員会 1994年11月18日 大蔵省主税局長の答弁
+    date: "1994-11-18"
+    url: https://kokkai.ndl.go.jp/txt/113114629X00319941118/163
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 1994年11月11日 大蔵大臣の趣旨説明
+    date: "1994-11-11"
+    url: https://kokkai.ndl.go.jp/txt/113115254X00719941111/13
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 所得税法 2019年1月1日施行の版（第86条）
+    date: "2019-01-01"
+    url: https://laws.e-gov.go.jp/law/340AC0000000033/20190101_430AC0000000007
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 所得税法 2020年1月1日施行の版（第86条）
+    date: "2020-01-01"
+    url: https://laws.e-gov.go.jp/law/340AC0000000033/20200101_430AC0000000007
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 所得税法 2025年12月1日施行の版（第86条）
+    date: "2025-12-01"
+    url: https://laws.e-gov.go.jp/law/340AC0000000033/20251201_507AC0000000013
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 所得税法 2026年12月1日施行の版（第86条）
+    date: "2026-12-01"
+    url: https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年3月5日 財務大臣の答弁
+    date: "2026-03-05"
+    url: https://kokkai.ndl.go.jp/txt/122105254X00520260305/6
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 財務金融委員会 2026年3月6日 財務省主税局長の答弁
+    date: "2026-03-06"
+    url: https://kokkai.ndl.go.jp/txt/122104376X00320260306/50
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s9
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 財務金融委員会 2026年3月6日 財務大臣の答弁
+    date: "2026-03-06"
+    url: https://kokkai.ndl.go.jp/txt/122104376X00320260306/92
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2025年3月31日 賛成討論
+    date: "2025-03-31"
+    url: https://kokkai.ndl.go.jp/txt/121715254X00920250331/40
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s11
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 租税特別措置法（昭和32年法律第26号）2026年12月1日施行の版（第41条の16の2）
+    date: "2026-12-01"
+    url: https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s12
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 租税特別措置法 2025年12月1日施行の版（第41条の16の2。2025年分の上乗せ）
+    date: "2025-12-01"
+    url: https://laws.e-gov.go.jp/law/332AC0000000026/20251201_507AC0000000013
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s13
+    type: 政府資料
+    publisher: 国税庁
+    title: 令和8年分 年末調整のしかた「昨年と比べて変わった点（基礎控除の引上げ等）」
+    date: "2026"
+    url: https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s14
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2025年3月31日 反対討論（基礎控除の上乗せの段階）
+    date: "2025-03-31"
+    url: https://kokkai.ndl.go.jp/txt/121715254X00920250331/42
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

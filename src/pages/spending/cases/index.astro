@@ -1,0 +1,8 @@
+---
+// 支出の事例一覧。中身は components/CaseList.astro
+import CaseList from '../../../components/CaseList.astro';
+import { u } from '../../../lib/url.mjs';
+---
+<CaseList side="spending" title="支出の事例" lead="給付金・補助金などについて、始めたときの説明と、その後の規模・経緯を事例ごとにまとめています。">
+  <p>給付金どうしの比較は<a href={u('/spending/benefits/')}>給付金の比較表</a>へ。予算事業の網羅的な検索は<a href="https://rssystem.go.jp">行政事業レビュー見える化サイト</a>をご覧ください。</p>
+</CaseList>

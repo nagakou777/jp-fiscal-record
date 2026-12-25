@@ -1,0 +1,157 @@
+id: special-fixed-benefit-2020
+title: 特別定額給付金（2020年、1人10万円）
+summary: 新型コロナの緊急経済対策として、全員に1人10万円を配った給付金。予算は給付額12兆7,344億円・事務費1,458億円で、2021年3月31日時点の給付済み額は12.67兆円。実際に使った事務費は約934億円だった
+summary_source_ids: [s1, s9]
+side: spending
+category: [p13-benefits]
+tax_type: 給付金（補正予算の事業。市区町村が実施し、国が全額を補助）
+status: 終了
+verification: 確認済み
+reviewed_by_human: false
+open_points:
+  - 最初に給付された日
+original_claim:
+  text: |-
+    当初（2020年4月）の緊急経済対策では、感染症の影響で収入が減り、生活に困っている世帯に1世帯30万円を配る「生活支援臨時給付金」とされていた（財務大臣政務官・経済財政政策担当大臣の答弁）。
+    首相は、大きな被害を受けた人に絞って多く給付する考えで30万円としていたが、全国に広がり長期化する中で、国民みんなで連帯して乗り越えるため、すべての人に10万円を給付することにしたと説明した（2020年4月28日）。
+  source_ids: [s8, s4, s10]
+current_state:
+  text: |-
+    基準日（2020年4月27日）に住民基本台帳に記録されている人に、1人10万円を給付した。受け取るのは世帯主。
+    予算（2020年度第1次補正予算）は12兆8,802億円で、給付額12兆7,344億円、事務費1,458億円。
+    給付済み額は2021年3月31日時点で12.67兆円（総務省）。申請の受付はすべての市区町村で終わっている。
+  as_of: "2026-12-07"
+  source_ids: [s1]
+government_rationale:
+  text: |-
+    総務省は、緊急事態宣言の下で人々が連帯して国難を克服しなければならないとした緊急経済対策（2020年4月20日閣議決定）を踏まえ、感染拡大防止に留意しつつ、簡素な仕組みで迅速かつ的確に家計への支援を行うことが目的だと説明している。
+  source_ids: [s1]
+criticisms:
+  - text: |-
+      当初の30万円の給付は、対象になる世帯が2割ほどしかなかった（2020年4月、衆議院の委員会での質疑）。
+    source_ids: [s2]
+  - text: |-
+      世帯主が受給権者とされたため、女性を中心に10万円が手元に届かなかった人がいる。支援を世帯単位から個人単位へ転換すべきだ（2020年10月、衆議院本会議の代表質問）。
+    source_ids: [s3]
+timeline:
+  - date: "2020-04-20"
+    event: 緊急経済対策を閣議決定（1人10万円の特別定額給付金）
+    source_ids: [s1]
+  - date: "2020-06-05"
+    event: 給付済み額 3.85兆円（総務省の推移の最初の値）
+    source_ids: [s1]
+  - date: "2020-07-31"
+    event: 給付済み額 12.32兆円
+    source_ids: [s1]
+  - date: "2021-03-31"
+    event: 給付済み額 12.67兆円
+    source_ids: [s1]
+benefit:
+  name: 特別定額給付金
+  fiscal_year: FY2020
+  target: 住民基本台帳に記録されている人（基準日 2020年4月27日）。受け取るのは世帯主
+  amount_per: 1人10万円
+  budget:
+    kind: 予算
+    payment_yen: 12734414000000
+    admin_cost_yen: 145879000000
+    source_ids: [s1]
+  paid:
+    amount_yen: 12670000000000
+    as_of: "2021-03-31"
+    source_ids: [s1]
+    admin_cost_yen: 93360000000
+    admin_note: 市区町村・都道府県への事務費の補助912億1,600万円と、国が契約したオンライン申請のシステム・広報・コールセンターなど21億4,400万円の合計で、933億6,000万円（2020年度の執行。総務省の行政事業レビュー）。予算の事務費1,458億円より少ない
+    admin_source_ids: [s9]
+  lead_time:
+    text: 閣議決定（2020年4月20日）、補正予算の成立（4月30日）のあと、早い市区町村では5月1日からオンラインの申請を受け付けた。6月4日までに、ほぼすべての市区町村（1,740団体）で給付が始まった。6月5日時点の給付済み額は3.85兆円（予算の給付額の約3割）。最初に給付された日は確かめていない
+    source_ids: [s1, s5, s6, s7]
+rs_project_ids: []
+hook:
+  label: コロナの給付金（2020年）
+  order: 4
+  before: { heading: 当初の案（対象）, value: 収入が減った世帯だけ, caption: 当初の案は、収入が減って生活に困っている世帯に、1世帯30万円 }
+  after: { heading: 実際（対象）, value: 全員, caption: 全員に1人10万円。給付済み12.67兆円（2021年3月末） }
+  source_ids: [s8, s4, s1, s10]
+sources:
+  - id: s1
+    type: 政府資料
+    publisher: 総務省
+    title: 特別定額給付金（新型コロナウイルス感染症緊急経済対策関連）
+    date: "2021-04"
+    url: https://www.soumu.go.jp/menu_seisaku/gyoumukanri_sonota/covid-19/kyufukin.html
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 財務金融委員会 2020年4月28日 委員の質疑
+    date: "2020-04-28"
+    url: https://kokkai.ndl.go.jp/txt/120104376X01320200428/7
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2020年10月28日 代表質問
+    date: "2020-10-28"
+    url: https://kokkai.ndl.go.jp/txt/120305254X00220201028/11
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2020年4月28日 内閣総理大臣の答弁（30万円から10万円への切り替え）
+    date: "2020-04-28"
+    url: https://kokkai.ndl.go.jp/txt/120105261X02020200428/50
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 内閣委員会 2020年6月4日 内閣府大臣官房審議官の答弁（給付の開始の状況）
+    date: "2020-06-04"
+    url: https://kokkai.ndl.go.jp/txt/120114889X01320200604/93
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 予算委員会 2020年6月11日 総務大臣の答弁（5月1日のオンライン申請の開始）
+    date: "2020-06-11"
+    url: https://kokkai.ndl.go.jp/txt/120115261X02120200611/133
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2020年5月12日 内閣総理大臣の答弁（補正予算成立の翌日が5月1日）
+    date: "2020-05-12"
+    url: https://kokkai.ndl.go.jp/txt/120105254X02320200512/21
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 議院運営委員会 2020年4月16日 経済財政政策担当大臣の答弁（1世帯30万円の生活支援臨時給付金）
+    date: "2020-04-16"
+    url: https://kokkai.ndl.go.jp/txt/120104024X02220200416/5
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s9
+    type: 政府資料
+    publisher: 総務省
+    title: 第12回総務省行政事業レビュー外部有識者会合（2022年3月24日）資料「特別定額給付金給付に必要な経費」行政事業レビューシート（2020年度の予算額・執行額と資金の流れ）
+    date: "2022-03-24"
+    url: https://www.soumu.go.jp/main_content/000813536.pdf
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 厚生労働委員会 2020年4月10日 財務大臣政務官の答弁（生活支援臨時給付金の対象）
+    date: "2020-04-10"
+    url: https://kokkai.ndl.go.jp/txt/120104260X00720200410/192
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

@@ -1,0 +1,202 @@
+id: food-consumption-tax-2027
+title: 飲食料品の消費税率を1%に下げる法律（2027年4月から2年間）と就業者負担軽減支援金
+summary: 酒類・外食を除く飲食料品の消費税率を、2027年4月から2029年3月まで1%（国0.78%＋地方0.22%）に下げる法律。参議院の委員会で否決されたあと、2026年12月14日に参議院本会議で可決されて成立し、12月18日に公布された
+summary_source_ids: [s2, s11, s12, s15]
+side: tax
+category: [p3-base-rate, p6-tax-and-benefit]
+tax_type: 国税・地方税 / 消費税・地方消費税
+status: 予定(成立済み・未施行)
+bill_status: 公布
+verification: 確認済み
+reviewed_by_human: false
+open_points:
+  - 支援金の対象の所得と額（政令）
+original_claim:
+  text: |-
+    2026年、首相は、物価高や税・社会保険料の負担に苦しんできた中所得・低所得の現役勤労者の負担軽減が最重要課題だとして、就業者負担軽減支援金を2029年度に本格導入するまでのつなぎとして、飲食料品の消費税率を2027年4月から2年間1%に下げると説明した。
+    消費税は社会保障の財源で、財政の持続可能性と市場の信認の観点から、2年後には確実に税率を戻すとした。
+  source_ids: [s4, s5]
+current_state:
+  text: |-
+    法律（令和8年法律第102号。第222回国会 閣法第1号）は、2026年11月6日に衆議院で可決された。参議院では12月11日に特別委員会で否決されたが、12月14日の本会議で可決されて成立し（賛成126、反対117）、12月18日に公布された。
+    2027年4月1日から2029年3月31日までの飲食料品の譲渡などの消費税率を、消費税法第29条第2号（6.24%）にかかわらず0.78%とする（第2条第1項）。地方消費税は国の税額の78分の22（地方税法第72条の83）なので0.22%にあたり、合わせると1%。施行は2027年4月1日で、2026年12月24日時点ではまだ始まっていない。
+    就業者負担軽減支援金は、2027年度分から支給する定めになっている。対象になる所得の範囲と金額は政令で定める（第9条・第10条）。その政令は、本サイトではまだ確かめていない。内閣官房の2026年12月9日の資料では、2027・2028年度は1人2万5千円程度、子ども1人5千円程度の加算、給与収入480万円程度まで（子ども2人なら560万円程度）を基本に検討するとしている（決まった額ではない）。
+  as_of: "2026-12-24"
+  source_ids: [s2, s3, s11, s12, s13, s14, s15]
+government_rationale:
+  text: |-
+    首相は、近年の食料品を中心とする物価上昇は、安い品への切り替えなど節約の余地が小さい低所得世帯ほど負担が大きいこと、税率を0%にするより1%のほうが事業者のシステム改修の期間が短く2027年4月から実施できることを理由に挙げた。
+    給付については、公金受取口座を使っても時間がかかり、過去の一律給付は6〜8か月かかり自治体の事務負担も大きかったと説明した。
+  source_ids: [s6, s7]
+criticisms:
+  - text: |-
+      国会で、つなぎの税率引き下げは社会保障国民会議の中間とりまとめで合意に至らなかったのに、その1週間後に閣議決定されたのは結論ありきではないか、との質疑があった。
+    source_ids: [s8]
+  - text: |-
+      国会で、就業者負担軽減支援金の対象年収と金額が政令に委ねられていて、2年後に税率を戻すときに誰が実質的に増税になるかが分からない、との質疑があった。
+      首相は、支給要件や支援額は政令で定めるが、考慮する要素や考え方は法案などで明らかにすると答弁した。
+    source_ids: [s9, s10]
+timeline:
+  - date: "2026-09-15"
+    event: 法案の大綱を閣議決定（国会の質疑による）
+    source_ids: [s8]
+  - date: "2026-10-09"
+    event: 法案を衆議院が受理（内閣提出）
+    source_ids: [s1, s2]
+  - date: "2026-11-06"
+    event: 衆議院で可決
+    source_ids: [s2]
+  - date: "2026-11-11"
+    event: 参議院の「消費税・支援金法案に関する特別委員会」に付託
+    source_ids: [s2]
+  - date: "2026-12-11"
+    event: 参議院の特別委員会で否決
+    source_ids: [s2, s12]
+  - date: "2026-12-14"
+    event: 参議院本会議で可決され、成立（投票総数243、賛成126、反対117）
+    source_ids: [s2, s13]
+  - date: "2026-12-18"
+    event: 公布（令和8年法律第102号）
+    source_ids: [s2, s12]
+  - date: "2027-04-01"
+    event: 施行予定。飲食料品の税率が1%に（2029年3月31日まで）
+    source_ids: [s11]
+legal_basis:
+  - law_id: 363AC0000000108
+    law_title: 消費税法
+    law_number: 昭和六十三年法律第百八号
+    article: 第29条第2号
+    role: 税率
+    revisions:
+      - amending_law: 租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律
+        amending_law_number: 令和八年法律第百二号
+        promulgated: "2026-12-18"
+        effective: "2027-04-01"
+        before: 軽減対象課税資産の譲渡等及び保税地域から引き取られる軽減対象課税貨物百分の六・二四
+        after: （同法第2条第1項。括弧書きと各号は略）特例対象課税資産の譲渡及び保税地域から引き取られる特例対象課税貨物に係る消費税の税率は、同法第二十九条第二号の規定にかかわらず、百分の〇・七八とする。
+        summary: 消費税法は書き換えず、別の法律（第2条第1項）で2027年4月〜2029年3月の飲食料品の税率を0.78%とする
+        diff_url: null
+        source_ids: [s3, s11]
+rs_project_ids: ["23132"]
+sources:
+  - id: s1
+    type: 政府資料
+    publisher: 衆議院 議案情報（内閣提出）
+    title: 第222回国会 閣法第1号 提出時法律案
+    date: "2026-10-09"
+    url: https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/houan/g22209001.htm
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 政府資料
+    publisher: 衆議院 議案情報
+    title: 第222回国会 閣法第1号 審議経過（参議院の結果・公布まで）
+    date: "2026-12-18"
+    url: https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE342E.htm
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s3
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 消費税法 2026年11月1日施行の版（第29条）
+    date: "2026-11-01"
+    url: https://laws.e-gov.go.jp/law/363AC0000000108/20261101_507AC0000000013
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2026年10月14日 内閣総理大臣の答弁
+    date: "2026-10-14"
+    url: https://kokkai.ndl.go.jp/txt/122205261X00320261014/84
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 予算委員会 2026年10月19日 内閣総理大臣の答弁
+    date: "2026-10-19"
+    url: https://kokkai.ndl.go.jp/txt/122215261X00220261019/343
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年10月20日 内閣総理大臣の答弁（税率1%の理由）
+    date: "2026-10-20"
+    url: https://kokkai.ndl.go.jp/txt/122205254X00420261020/21
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年10月20日 内閣総理大臣の答弁（給付との比較）
+    date: "2026-10-20"
+    url: https://kokkai.ndl.go.jp/txt/122205254X00420261020/11
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2026年10月9日 代表質問
+    date: "2026-10-09"
+    url: https://kokkai.ndl.go.jp/txt/122215254X00320261009/2
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s9
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年10月8日 代表質問
+    date: "2026-10-08"
+    url: https://kokkai.ndl.go.jp/txt/122205254X00320261008/3
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年10月8日 内閣総理大臣の答弁
+    date: "2026-10-08"
+    url: https://kokkai.ndl.go.jp/txt/122205254X00320261008/4
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s11
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律（令和8年法律第102号）2027年4月1日施行予定の版（第2条・第9条・第10条）
+    date: "2027-04-01"
+    url: https://laws.e-gov.go.jp/law/508AC0000000102/20270401_000000000000000
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s12
+    type: 政府資料
+    publisher: 参議院 議案情報
+    title: 第222回国会 閣法第1号 議案審議情報（委員会の否決・本会議の可決・公布）
+    date: "2026-12-18"
+    url: https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222080222001.htm
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s13
+    type: 政府資料
+    publisher: 参議院
+    title: 本会議投票結果 2026年12月14日（投票総数243、賛成126、反対117）
+    date: "2026-12-14"
+    url: https://www.sangiin.go.jp/japanese/joho1/kousei/vote/222/222-1214-v001.htm
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s14
+    type: 政府資料
+    publisher: 内閣官房 人口戦略本部・全世代型社会保障構築本部事務局
+    title: 就業者負担軽減支援金に関する国会審議の状況等（2026年12月9日）2頁
+    date: "2026-12-09"
+    url: https://www.cas.go.jp/jp/seisaku/kokuminkaigi/contents/20261209/01_siryou1.pdf
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s15
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 地方税法 2026年11月24日施行の版（第72条の83。地方消費税の税率）
+    date: "2026-11-24"
+    url: https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

@@ -1,0 +1,88 @@
+---
+// 価格補助金の期間と累計額（視点15）。行政事業レビューの予算・執行から作る。
+// 補助金を足すときは PROGRAMS に1つ足す（事例の id と予算事業ID）。
+import Base from '../../layouts/Base.astro';
+import { load, chartSources, fmtRsYen, fmtDate } from '../../lib/data.mjs';
+import { u } from '../../lib/url.mjs';
+const { rs, cases, datasets } = load();
+const hosei2 = datasets.get('ds-mof-budget-fy2026-hosei2'); // 2026年度の第2次補正予算案（成立前）
+const { chart, sources } = chartSources('subsidies-by-year');
+const PROGRAMS = [
+  { id: '3730', caseId: 'fuel-subsidy', short: '燃料油（ガソリンなど）', note: '国の支出は、全国石油協会の基金（燃料油価格激変緩和基金）に入れた額です。元売りなどへの実際の支払いは基金から行われるので、執行額は支払額とは一致しません。2021年度の分（2022年1月に開始）は、取り込んだシートに無いので含みません。' },
+  { id: '7259', caseId: 'electricity-gas-subsidy', short: '電気・都市ガス', note: '電気・ガスの小売事業者などに、値引きの原資と事務の費用を支払った額です。2022年度の分（2023年1月使用分から開始）は、取り込んだシートに無いので含みません（2023年度の予算現額のうち2兆5,346億円は2022年度からの繰越し）。' },
+];
+const progs = PROGRAMS.map((p) => {
+  const pr = rs.get(p.id);
+  const done = pr.budgets.filter((b) => b.executed != null);
+  const cum = done.reduce((s, b) => s + b.executed, 0);
+  const c = cases.find((x) => x.id === p.caseId);
+  return { ...p, pr, done, cum, from: done[0]?.budget_year, to: done.at(-1)?.budget_year, title: c?.title };
+});
+const max = Math.max(...progs.flatMap((p) => p.pr.budgets.map((b) => b.total ?? 0)));
+const w = (v) => `${(((v ?? 0) / max) * 100).toFixed(1)}%`;
+---
+<Base title="価格補助金（燃料油・電気・ガス）" lastChecked={sources[0].accessed}>
+  <h1>価格補助金：燃料油・電気・ガス</h1>
+  <p class="lead">ガソリンや電気・ガスの値上がりを抑えるため、国は2022年から補助を続けています。年度ごとに、使える予算（予算現額）と実際に使った額（執行額）を並べました。</p>
+  <ul class="cards">
+    {progs.map((p) => (
+      <li>
+        <strong>{p.short}</strong>
+        <p class="big">{p.from}〜{p.to}年度の執行額の合計：{fmtRsYen(p.cum)}</p>
+        <p><a href={u(`/spending/cases/${p.caseId}/`)}>事例「{p.title}」</a>で、始まった経緯と政府の説明・指摘を見られます。</p>
+      </li>
+    ))}
+  </ul>
+  {progs.map((p) => (
+    <figure class="chart sub" aria-labelledby={`sub-${p.id}`}>
+      <figcaption id={`sub-${p.id}`} class="chart-title">{p.short}：年度ごとの予算現額と執行額<span class="chart-unit">（予算事業ID {p.id}）</span></figcaption>
+      <ul class="legend"><li><span class="swatch s1"></span>予算現額（補正予算・予備費・繰越しを含む）</li><li><span class="swatch s2"></span>執行額</li></ul>
+      <ul class="pairs">
+        {p.pr.budgets.map((b) => (
+          <li>
+            <span class="yr">{b.budget_year}年度</span>
+            <span class="bars">
+              <span class="bar s1" style={`width:${w(b.total)}`} title={`予算現額 ${fmtRsYen(b.total)}`}></span>
+              <span class="v">予算現額 {fmtRsYen(b.total)}</span>
+              {b.executed != null
+                ? <><span class="bar s2" style={`width:${w(b.executed)}`} title={`執行額 ${fmtRsYen(b.executed)}`}></span><span class="v">執行額 {fmtRsYen(b.executed)}{b.execution_rate != null && `（執行率 ${b.execution_rate}%）`}</span></>
+                : <span class="v">執行額 —（年度が終わっていない）</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="chart-note">{p.note}</p>
+      <details class="chart-table">
+        <summary>表で見る</summary>
+        <div class="table-wrap">
+          <table class="nw-table">
+            <thead><tr><th scope="col">予算年度</th><th scope="col">当初予算</th><th scope="col">補正予算</th><th scope="col">前年度から繰越し</th><th scope="col">予備費等</th><th scope="col">予算現額</th><th scope="col">執行額</th></tr></thead>
+            <tbody>{p.pr.budgets.map((b) => <tr><th scope="row">{b.budget_year}年度</th><td>{fmtRsYen(b.initial)}</td><td>{fmtRsYen(b.supplementary)}</td><td>{fmtRsYen(b.carried_over)}</td><td>{fmtRsYen(b.reserve_etc)}</td><td>{fmtRsYen(b.total)}</td><td>{fmtRsYen(b.executed)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  ))}
+  <h2>読むときの注意</h2>
+  <ul>
+    <li>どちらの補助も、当初予算には計上されず、補正予算と予備費で賄われてきました（表の「当初予算」が空欄）。</li>
+    <li>2026年12月25日に閣議決定された2026年度の第2次補正予算案（国会で成立する前）には、「燃料油価格等激変緩和対策」として1兆6,564億円が入っています（<a href={hosei2.url}>{hosei2.name}</a>）。上の表には入れていません。</li>
+    <li>予算現額には前年度からの繰越しを含むので、年度をまたいで足すと二重に数えます。合計は執行額だけで出しています。</li>
+    <li>金額は名目で、物価の調整はしていません。</li>
+  </ul>
+  <div class="source">
+    {sources.map((d) => <p>出典：<a href={d.url}>{d.name}</a>（{d.publisher}、取得日 {fmtDate(d.accessed)}）。{d.attribution}</p>)}
+    <p>加工：{chart.processing}</p>
+  </div>
+</Base>
+<style>
+  .big { font-size: 1.15rem; font-weight: bold; margin: 4px 0; }
+  .pairs { list-style: none; padding: 0; }
+  .pairs li { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; margin-bottom: 12px; font-size: 14px; }
+  .pairs .bars { display: grid; gap: 2px; }
+  .pairs .bar { display: block; height: 14px; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .pairs .bar.s1 { background: var(--s1); } .pairs .bar.s2 { background: var(--s2); }
+  .pairs .v { color: var(--text-2); font-size: 13px; }
+  .nw-table th, .nw-table td { white-space: nowrap; }
+  .chart-note { font-size: 13px; color: var(--text-2); }
+</style>

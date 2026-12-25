@@ -1,0 +1,120 @@
+---
+// 折れ線・階段のグラフ（ビルドのときに SVG を作る）。同じ数値の表と、出典を必ず下に付ける。
+// data/charts.yaml に登録していない id ではビルドが止まる（chartSources）。
+// charts.yaml に headline（図から分かることの一文）があれば、それを見出しにし、title・期間・単位を副題にする（英国政府の図の指針）。
+// 見た目を変えたいときはこのファイルと src/styles/site.css の .chart の節。
+import { chartSources, fmtDate } from '../lib/data.mjs';
+import DataFiles from './DataFiles.astro';
+
+interface Point { x: number; y: number; date: string; dashed?: boolean; note?: string }
+interface Series { name: string; slot: 1 | 2 | 3; step?: boolean; points: Point[] }
+interface Props {
+  id: string;
+  title: string;
+  series: Series[];
+  unit: string;          // 縦軸の単位（例：%）
+  xMax?: number;         // 階段の最後の線をどこまで伸ばすか（既定：今年）
+  yMax?: number;
+  desc?: string;         // グラフの説明（読み上げ用）
+}
+const { id, title, series, unit, desc } = Astro.props;
+const { chart, sources } = chartSources(id);
+
+// 幅 520 の座標で描き、画面では最大 620px に広げる（スマホで文字が小さくなりすぎないように）
+const W = 520, H = 260, L = 34, R = 10, T = 12, B = 26;
+const all = series.flatMap((s) => s.points);
+const xMin = Math.floor(Math.min(...all.map((p) => p.x)));
+const xMax = Astro.props.xMax ?? Math.max(new Date().getFullYear() + 1, Math.ceil(Math.max(...all.map((p) => p.x))));
+const rawMax = Astro.props.yMax ?? Math.max(...all.map((p) => p.y));
+const stepY = rawMax > 50 ? 20 : rawMax > 20 ? 10 : rawMax > 8 ? 5 : 2;
+const yMax = Math.ceil(rawMax / stepY) * stepY || stepY;
+const sx = (x: number) => L + ((x - xMin) / (xMax - xMin)) * (W - L - R);
+const sy = (y: number) => T + (1 - y / yMax) * (H - T - B);
+const yTicks = Array.from({ length: Math.round(yMax / stepY) + 1 }, (_, i) => i * stepY);
+const decade = xMax - xMin > 30 ? 10 : 5;
+const xTicks = [];
+for (let x = Math.ceil(xMin / decade) * decade; x <= xMax; x += decade) xTicks.push(x);
+const fmt = (y: number) => (Number.isInteger(y) ? String(y) : String(y));
+
+// 線を「実線の部分」と「点線の部分（見込み・見通しなど）」に分けて path にする
+function paths(s: Series) {
+  const pts = [...s.points].sort((a, b) => a.x - b.x);
+  const segs: { d: string; dashed: boolean }[] = [];
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i], n = pts[i + 1];
+    const dashed = Boolean(n ? n.dashed : p.dashed);
+    let d = '';
+    if (s.step) {
+      const xEnd = n ? n.x : xMax;
+      d = `M${sx(p.x)},${sy(p.y)}H${sx(xEnd)}${n ? `V${sy(n.y)}` : ''}`;
+    } else if (n) {
+      d = `M${sx(p.x)},${sy(p.y)}L${sx(n.x)},${sy(n.y)}`;
+    }
+    if (d) segs.push({ d, dashed });
+  }
+  return segs;
+}
+const tableDates = [...new Set(all.map((p) => p.date))].sort((a, b) => all.find((p) => p.date === a)!.x - all.find((p) => p.date === b)!.x);
+const valueAt = (s: Series, date: string) => s.points.find((p) => p.date === date);
+---
+<figure class="chart" aria-labelledby={`${id}-title`}>
+  {chart.headline
+    ? <figcaption id={`${id}-title`}><span class="chart-headline">{chart.headline}</span><span class="chart-sub">図：{title}（{fmtDate(tableDates[0])}〜{fmtDate(tableDates[tableDates.length - 1])}、単位：{unit}）</span></figcaption>
+    : <figcaption id={`${id}-title`} class="chart-title">{title}<span class="chart-unit">（単位：{unit}）</span></figcaption>}
+  {series.length > 1 && (
+    <ul class="legend">
+      {series.map((s) => <li><span class={`swatch s${s.slot}`}></span>{s.name}</li>)}
+    </ul>
+  )}
+  <div class="chart-plot">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={desc ?? title}>
+      {yTicks.map((y) => (
+        <g class="grid">
+          <line x1={L} x2={W - R} y1={sy(y)} y2={sy(y)} />
+          <text x={L - 5} y={sy(y) + 4} text-anchor="end">{fmt(y)}</text>
+        </g>
+      ))}
+      {xTicks.map((x) => (
+        <g class="axis-x">
+          <line x1={sx(x)} x2={sx(x)} y1={H - B} y2={H - B + 4} />
+          <text x={sx(x)} y={H - 6} text-anchor="middle">{x}</text>
+        </g>
+      ))}
+      <line class="baseline" x1={L} x2={W - R} y1={sy(0)} y2={sy(0)} />
+      {series.map((s) => paths(s).map((seg) => (
+        <path class={`line s${s.slot}${seg.dashed ? ' dashed' : ''}`} d={seg.d} />
+      )))}
+      {series.map((s) => s.points.map((p) => (
+        <g class="pt">
+          {s.step && <circle class={`dot s${s.slot}`} cx={sx(p.x)} cy={sy(p.y)} r="4" />}
+          <circle class="hit" cx={sx(p.x)} cy={sy(p.y)} r="10" tabindex="0"
+            data-tip={`${s.name}｜${fmtDate(p.date)}：${p.y}${unit}${p.note ? `（${p.note}）` : ''}`} />
+        </g>
+      )))}
+    </svg>
+    <div class="tip" hidden></div>
+  </div>
+  <details class="chart-table">
+    <summary>表で見る</summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">時点</th>{series.map((s) => <th scope="col">{s.name}（{unit}）</th>)}</tr></thead>
+        <tbody>
+          {tableDates.map((d) => (
+            <tr>
+              <th scope="row">{fmtDate(d)}</th>
+              {series.map((s) => { const p = valueAt(s, d); return <td>{p ? `${p.y}${p.note ? `（${p.note}）` : ''}` : ''}</td>; })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <div class="source">
+    {sources.map((d) => (
+      <p>出典：<a href={d.url}>{d.name}</a>（{d.publisher}、取得日 {fmtDate(d.accessed)}）</p>
+    ))}
+    <p>加工：{chart.processing}</p>
+    <DataFiles files={chart.data_files} />
+  </div>
+</figure>

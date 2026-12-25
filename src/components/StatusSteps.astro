@@ -1,0 +1,49 @@
+---
+// 事例の「今の状態」を段階の帯で示す（参考：Texas Tribune の法案の段階）。今の段階は色だけでなく「今ここ」の文字と太字でも示す。
+// 段階の並びや、状態（status）と段階の対応を変えたいときは、このファイルの STEPS と posOf。
+// 法案（bill_status があるもの）は、国会での段階も2段目に出す。
+const { c } = Astro.props;
+
+const STEPS = ['法案', '成立（施行前）', '実施中', '終了・廃止・変更'];
+// 状態 → 何番目の段階か。最後の段階の名前は、状態そのものに置き換える（例：「廃止」）
+const posOf: Record<string, number> = {
+  '予定(法案)': 0, '廃案': 0, '予定(成立済み・未施行)': 1, '継続中': 2, '終了': 3, '廃止': 3, '変更済み': 3,
+};
+const pos = posOf[c.status] ?? 2;
+const steps = STEPS.map((s, i) => (i === 3 && pos === 3 ? c.status : i === 0 && c.status === '廃案' ? '法案（廃案）' : s));
+
+const BILL = ['提出', '衆院可決', '参院可決', '成立', '公布', '施行'];
+const billPos = c.bill_status ? BILL.indexOf(c.bill_status) : -1;
+---
+<div class="steps-wrap">
+  <ol class="steps" aria-label="状態の段階">
+    {steps.map((s, i) => (
+      <li class={i < pos ? 'done' : i === pos ? 'now' : 'todo'} aria-current={i === pos ? 'step' : undefined}>
+        <span class="dot" aria-hidden="true"></span><span class="lbl">{s}</span>{i === pos && <span class="here">今ここ</span>}
+      </li>
+    ))}
+  </ol>
+  {c.bill_status && (
+    <p class="bill">国会での段階：
+      {billPos >= 0
+        ? BILL.map((s, i) => <span class={i <= billPos ? 'b-done' : 'b-todo'}>{i === billPos ? <strong>{s}（今ここ）</strong> : s}{i < BILL.length - 1 && ' → '}</span>)
+        : <strong>{c.bill_status}</strong>}
+    </p>
+  )}
+</div>
+<style>
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 8px 0 4px; gap: 0; }
+  .steps li { position: relative; text-align: center; font-size: 13px; color: var(--text-2); padding-top: 18px; line-height: 1.35; }
+  .steps li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--rule); }
+  .steps li:first-child::before { left: 50%; } .steps li:last-child::before { right: 50%; }
+  .steps li.done::before, .steps li.now::before { background: var(--text-2); }
+  .steps li.now:not(:last-child)::before { right: 50%; }
+  .dot { position: absolute; top: 1px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--rule); box-sizing: border-box; }
+  .done .dot { background: var(--text-2); border-color: var(--text-2); }
+  .now .dot { background: var(--s1); border-color: var(--s1); width: 16px; height: 16px; top: -1px; left: calc(50% - 8px); }
+  .now .lbl { color: var(--text); font-weight: 700; }
+  .here { display: block; font-size: 12px; color: var(--text); }
+  .bill { font-size: 13px; color: var(--text-2); margin: 6px 0 0; }
+  .bill strong { color: var(--text); }
+  .b-todo { opacity: 0.7; }
+</style>

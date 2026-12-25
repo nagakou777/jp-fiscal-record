@@ -1,0 +1,41 @@
+---
+// 用語集。説明はそれぞれ根拠（条文・資料）に当たれるものだけ書く。
+// 用語を足すときは TERMS に1つ足す（ref は出典のリンク）。
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url.mjs';
+const EGOV = (id, art) => ({ label: `e-Gov 法令検索（${art}）`, url: `https://laws.e-gov.go.jp/law/${id}` });
+const ZAISEI = '322AC0000000034';
+const TERMS = [
+  { term: '会計年度（年度）', body: '国の会計年度は、毎年4月1日に始まり、翌年3月31日に終わります。本サイトで「2026年度」と書くときはこの期間で、「2026年」と書くときは1月〜12月（暦年）です。', refs: [EGOV(ZAISEI, '財政法第11条')] },
+  { term: '当初予算・補正予算', body: '年度の始まる前に国会で議決される予算を、本サイトでは当初予算と呼びます。補正予算は、予算を作った後に生じた事由で特に緊要になった経費などのために、内閣が作って国会に出す予算です。', refs: [EGOV(ZAISEI, '財政法第29条')], see: ['/spending/cases/supplementary-budget/', '補正予算の規模の推移'] },
+  { term: '暫定予算', body: '年度の予算が年度の初めまでに成立しないとき、一定の期間の分だけ作る予算です。年度の予算が成立すると失効し、それまでの支出は年度の予算によるものとみなされます。', refs: [EGOV(ZAISEI, '財政法第30条')] },
+  { term: '予備費', body: '予見しにくい予算の不足に充てるため、内閣が相当と認める額を予算に計上できるお金です。使い道は、使うときに内閣が決め、あとで国会の承諾を受けます。', refs: [EGOV(ZAISEI, '財政法第24条・第35条・第36条'), { label: 'e-Gov 法令検索（日本国憲法第87条）', url: 'https://laws.e-gov.go.jp/law/321CONSTITUTION' }], see: ['/spending/cases/contingency-reserve/', '予備費'] },
+  { term: '繰越し', body: 'その年度の歳出予算は、原則として翌年度に使えません。ただし、繰越明許費や、避けがたい事故で年度内に支出を終えられなかった経費などは、翌年度に繰り越して使えます。', refs: [EGOV(ZAISEI, '財政法第42条')] },
+  { term: '公債金（建設公債・特例公債）', body: '国の借金（国債）による収入です。財政法は、国の歳出を公債以外の歳入で賄うことを原則とし、公共事業費・出資金・貸付金の財源に限って公債を認めています（建設公債）。それ以外の不足を埋める特例公債は、別の法律で期間を区切って発行を認めています。', refs: [EGOV(ZAISEI, '財政法第4条'), { label: '財務省「令和８年度予算フレーム」（注4）', url: 'https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/02.pdf' }], see: ['/spending/flow/', '一般会計の歳入と歳出'] },
+  { term: '租税特別措置', body: '「当分の間」、所得税・法人税・消費税などの内国税を軽くしたり、免除したり、計算の仕方などの特例を定めたりするものです。租税特別措置法で定めています。多くは税を軽くするものですが、重くするものもあります。たとえばガソリン税の上乗せ（当分の間税率）は、この法律の第88条の8で定められていました。', refs: [EGOV('332AC0000000026', '租税特別措置法第1条、廃止前の第88条の8')] },
+  { term: '「当分の間」', body: '法律で期限を区切らずに置く措置の書き方です。本サイトでは、「当分の間」とされた税率がその後どれだけ続いたかを、事例ごとに記録しています。', refs: [], see: ['/tax/cases/tobacco-special-tax/', 'たばこ特別税'], see2: ['/tax/cases/gasoline-provisional-rate/', 'ガソリンの暫定税率'] },
+  { term: '国民負担率', body: '租税負担（国税と地方税）と社会保障負担（社会保険料など）の合計を、国民所得で割った割合です。財政赤字を加えたものを「潜在的な国民負担率」と呼びます。', refs: [{ label: '財務省「国民負担率（対国民所得比）の推移」', url: 'https://www.mof.go.jp/policy/budget/topics/futanritsu/sy202603a.pdf' }], see: ['/tax/burden/', '国民負担率のグラフ'] },
+  { term: 'シート年度・予算年度（行政事業レビュー）', body: '行政事業レビューシートの年度（シート年度）と、そこに書かれた予算・執行の年度は違います。たとえば2026年度シートの執行額は、主に2025年度の分です。', refs: [{ label: '行政事業レビュー見える化サイト', url: 'https://rssystem.go.jp' }], see: ['/spending/rs/', '行政事業レビューのデータ'] },
+];
+---
+<Base title="用語集" lastChecked="2026-12-24">
+  <h1>用語集</h1>
+  <p class="lead">本サイトで使う、予算と税の用語です。説明は、根拠の条文・資料に当たれる範囲に限っています。</p>
+  <dl class="glossary">
+    {TERMS.map((t) => (
+      <>
+        <dt id={t.term}>{t.term}</dt>
+        <dd>
+          <p>{t.body}</p>
+          {t.refs.length > 0 && <p class="ref">根拠：{t.refs.map((r, i) => <>{i > 0 && '、'}<a href={r.url}>{r.label}</a></>)}</p>}
+          {(t.see || t.see2) && <p class="ref">関連：{t.see && <a href={u(t.see[0])}>{t.see[1]}</a>}{t.see2 && <>、<a href={u(t.see2[0])}>{t.see2[1]}</a></>}</p>}
+        </dd>
+      </>
+    ))}
+  </dl>
+</Base>
+<style>
+  .glossary dt { font-weight: bold; margin-top: 1.4em; border-bottom: 1px solid var(--rule); }
+  .glossary dd { margin: 0; }
+  .glossary .ref { font-size: 13px; color: var(--text-2); margin: 2px 0; }
+</style>

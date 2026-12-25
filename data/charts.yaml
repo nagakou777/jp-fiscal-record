@@ -1,0 +1,110 @@
+# グラフ・表の登録。ここに無い id のグラフはビルドが止まる。出典は SOURCES.yaml の「取得済み」だけ。
+- id: rates-consumption
+  title: 消費税の税率（国と地方の合計）
+  headline: 1989年の3%から3回上がり、2019年10月から10%（飲食料品などは8%）
+  page: /tax/rates
+  source_ids: [ds-kokkai-19881224-053, ds-kokkai-19941111-013, ds-egov-shohizei-ho-20180410, ds-egov-shohizei-ho-20191001, ds-egov-chihozei-ho-20190914, ds-egov-chihozei-ho-20191001]
+  processing: data/rates/rates.csv の消費税（施行済み）の行の合計税率を、施行日ごとの階段にした。地方分は条文の割合（消費税額の100分の25・63分の17・78分の22）から計算
+  data_files: [rates/rates.csv]
+- id: rates-income-top
+  title: 所得税と住民税の最高税率
+  headline: 所得税の最高税率は1970年の75%から下がり、2015年から45%。住民税は2007年から10%
+  page: /tax/rates
+  source_ids: [ds-mof-income-tax-rate-structure, ds-kokkai-19840330-073]
+  processing: data/rates/rates.csv の所得税・住民税（所得割）の最高税率の行を、改正の年（年分）ごとの階段にした
+  data_files: [rates/rates.csv]
+- id: rates-corporate
+  title: 法人税の基本税率
+  headline: 法人税の基本税率は1984年度の43.3%から下がり、2018年度から23.2%
+  page: /tax/rates
+  source_ids: [ds-mof-corporate-tax-rate-history, ds-egov-hojinzei-ho-20261001]
+  processing: 財務省の図の基本税率を書き写し（data/rates/rates.csv）、年度ごとの階段にした。年は図の目盛り
+  data_files: [rates/rates.csv]
+- id: rates-inheritance-top
+  title: 相続税の最高税率
+  headline: 相続税の最高税率は1983年の75%から2003年に50%まで下がり、2015年に55%へ上がった
+  page: /tax/rates
+  source_ids: [ds-mof-inheritance-deduction-history, ds-mof-inheritance-rate-structure, ds-egov-sozokuzei-ho-20260401]
+  processing: 財務省の図の最高税率を書き写し（data/rates/rates.csv）、適用の始まりごとの階段にした
+  data_files: [rates/rates.csv]
+- id: rates-pension
+  title: 厚生年金の保険料率（労使の合計）
+  headline: 2004年10月から毎年上がり、2017年9月の18.3%で止まった
+  page: /tax/rates
+  source_ids: [ds-nenkin-kosei-rate-history, ds-egov-kosei-nenkin-ho-20261201]
+  processing: 2004年9月までは日本年金機構の変遷表の第1種（男子の一般）の率、2004年10月からは厚生年金保険法第81条第4項の表。千分率を百分率にし、階段にした。2003年4月に率が下がって見えるのは、賞与にもかかる総報酬制に変わったため
+  data_files: [rates/rates.csv]
+- id: rates-health
+  title: 協会けんぽの健康保険料率と介護保険料率（労使の合計）
+  headline: 健康保険料率は1947年の3.60%から上がり、2012年度から10.00%。2026年度は9.9%に下がった
+  page: /tax/rates
+  source_ids: [ds-kyokai-kenpo-rate-history-2024, ds-kokkai-20020625-003, ds-kokkai-20260514-333, ds-kyokai-kenpo-care-rate-2026]
+  processing: 協会けんぽ（2008年9月までは政府管掌健康保険）の「保険料率の変遷」の表の率を、和暦の年月を西暦にして階段にした。始まりは、その率で保険料を集め始めた月。2009年9月からは都道府県ごとの率の全国平均。介護保険料率は40〜64歳の人にかかる分。2026年度は保険局長の答弁と協会けんぽの介護保険料率のページ。2003年5月に8.5%から8.2%へ下がって見えるのは、月給と賞与を合わせた額に保険料をかける総報酬制を入れたのと同じ改正によるもので、前の率とそのまま比べられない
+  data_files: [rates/rates.csv]
+- id: rates-gasoline
+  title: ガソリン税の税率（1リットルあたり、揮発油税と地方道路税・地方揮発油税の合計）
+  headline: 1974年に「二年間の暫定措置」で28.7円から34.5円へ。1979年に53.8円。2025年12月31日に、1964年と同じ28.7円に戻った
+  page: /tax/rates
+  source_ids: [ds-mof-zaiseishi-h1-12-4-2-7, ds-kokkai-19740306-005, ds-kokkai-19760329-009, ds-kokkai-19790221-002, ds-kokkai-20080516-112, ds-egov-sochi-20251205, ds-egov-sochi-20251231, ds-egov-kihatsuyu-zei-20260525, ds-egov-chiho-kihatsuyu-20260401]
+  processing: 1キロリットルあたりの税率を1,000で割って1リットルあたりにし、階段にした。1993年以前の改正の月は財政史の図による。2008年4月の1か月の失効は財務副大臣の答弁により入れた（4月の税率は、今の揮発油税法・地方揮発油税法の本則と同じ額）。1979〜2025年の間の延長の年は本サイトでは確かめていないので、図には入れていない。消費税は含まない
+  data_files: [rates/rates.csv]
+- id: budget-initial-vs-supplementary
+  title: 一般会計の歳出：当初予算と補正後の予算
+  headline: 補正予算で増えた額は2020年度の73.0兆円が最も大きい。1985〜2019年度は多い年でも15.1兆円（2011年度）だったが、2021〜2025年度は毎年13兆円を超えた（2026年度は6月の補正まで）
+  page: /spending/flow
+  source_ids: [ds-mof-zaisei-stat-19b, ds-jbaudit-r05-supplementary-budget, ds-mof-basic-data-202604-initial, ds-kokkai-20241212-010, ds-kokkai-20251211-006, ds-kokkai-20260604-006]
+  processing: 補正後の予算＝当初予算額＋補正予算額（その年度のすべての補正予算の差引額）。億円を兆円にした（小数第1位）
+  data_files: [revenue/supplementary_budget.csv]
+- id: reserve-funds
+  title: 一般会計の予備費：予算額と使った額
+  headline: 1996〜2019年度の予備費は多い年でも1.3兆円（2010年度）だった。2020年度は10兆円を超えて積み、9.4兆円を使った。2022年度も11.8兆円
+  page: /spending/flow
+  source_ids: [ds-mof-zaisei-stat-19b, ds-mof-zaisei-stat-15, ds-jbaudit-20230915-reserve, ds-mof-kessan-setsumei-r04, ds-mof-kessan-setsumei-r05, ds-mof-kessan-setsumei-r06, ds-mof-kessan-setsumei-r07]
+  processing: 年度ごとに、その年度のすべての予備費（一般の予備費と、使い道を決めた予備費）の予算額（補正後）と使った額を足した。使った割合＝使った額÷予算額。1996〜2021年度の使った額は財務省「財政統計」第15表、2022年度からは財務省の決算の説明
+  data_files: [revenue/reserve_funds.csv]
+- id: burden-ratio
+  title: 国民負担率（対国民所得比）
+  headline: 1970年度の24.3%から上がり、最も高いのは2020年度と2022年度の47.3%。2026年度の見通しは45.7%
+  page: /tax/burden
+  source_ids: [ds-mof-national-burden-ratio-fy2026]
+  processing: 財務省の表（scripts/import-burden.py で data/burden/burden.csv にした）の租税負担率・社会保障負担率・国民負担率を年度ごとの折れ線にした。2025年度（実績見込み）と2026年度（見通し）は点線
+  data_files: [burden/burden.csv]
+- id: burden-potential
+  title: 潜在的国民負担率（国民負担率＋財政赤字）
+  headline: 財政赤字を含めると、最も高いのは2020年度の62.6%。2026年度の見通しは48.4%
+  page: /tax/burden
+  source_ids: [ds-mof-national-burden-ratio-fy2026]
+  processing: 同じ表の潜在的国民負担率を年度ごとの折れ線にした。2025年度・2026年度は点線
+  data_files: [burden/burden.csv]
+- id: flow-general-account
+  title: 一般会計の歳入と歳出
+  page: /spending/flow
+  source_ids: [ds-mof-budget-fy2026-gaisan, ds-mof-basic-data-202604-initial, ds-mof-basic-data-202604-tax, ds-kokkai-20260313-026, ds-kokkai-20260407-005, ds-kokkai-20260407-020]
+  processing: 概算（政府案）の表の額。予算は政府案のまま成立し、歳出の主要経費別の額と税収・公債金が成立した当初予算と同じことを、財務省の財政関係基礎データと予算委員長の報告で確かめた。歳出の主要経費のうち小さいもの（恩給・経済協力・中小企業・エネルギー・食料・その他の事項経費・予備費）を「その他」にまとめて描いた。表では全項目を出す。
+  data_files: [flow/general_account.csv]
+- id: subsidies-by-year
+  title: 価格補助金の年度ごとの予算現額と執行額
+  page: /spending/subsidies
+  source_ids: [ds-rssystem]
+  processing: 行政事業レビューシート（2026年度シート）の「予算・執行」から、予算事業ID 3730（燃料油）・7259（電気・ガス）の予算年度ごとの歳出予算現額と執行額を出し、執行額を足して累計にした。
+- id: tax-estimate-vs-actual
+  title: 一般会計税収の当初予算・補正後予算・決算
+  headline: 決算が当初予算の見積もりを上回ったのは、1985〜2025年度の41年度のうち25年度。2021〜2025年度は5年続けて上回った
+  page: /tax/revenue
+  source_ids: [ds-mof-basic-data-202604-tax, ds-mof-kessan-setsumei-r07]
+  processing: 億円を兆円にした（10,000で割り、小数第1位まで）。
+  data_files: [revenue/tax_estimate_vs_actual.csv]
+- id: bond-initial-vs-actual
+  title: 一般会計の公債発行額（当初・補正後・実績）
+  headline: 実績が当初予算を上回ったのは、1989〜2025年度の37年度のうち24年度
+  page: /tax/revenue
+  source_ids: [ds-mof-basic-data-202604-bonds, ds-mof-kessan-setsumei-r07]
+  processing: 億円を兆円にした（10,000で割り、小数第1位まで）。
+  data_files: [revenue/bond_issuance.csv]
+- id: tax-share-by-item
+  title: 一般会計税収に占める所得税・法人税・消費税の割合
+  headline: 2020年度から、3つの税のうち消費税の割合が一番大きい
+  page: /tax/revenue
+  source_ids: [ds-mof-tax-revenue-by-item, ds-mof-kessan-setsumei-r07]
+  processing: 各税目の税収を一般会計税収で割って百分率にした（小数第1位まで）。
+  data_files: [revenue/tax_by_item.csv]

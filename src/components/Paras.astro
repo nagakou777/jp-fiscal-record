@@ -1,0 +1,8 @@
+---
+// 事例の文（YAML の text）を段落に分けて出す。YAML では1〜2文ごとに改行して書き、その改行を段落の区切りにする。
+// 出典の番号（Cite）は最後の段落の終わりに付ける。
+import Cite from './Cite.astro';
+const { text, ids = [], order } = Astro.props;
+const paras = String(text ?? '').split('\n').map((s) => s.trim()).filter(Boolean);
+---
+{paras.map((p, i) => <p>{p}{i === paras.length - 1 && <Cite ids={ids} order={order} />}</p>)}

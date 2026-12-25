@@ -1,0 +1,38 @@
+# 一般会計の歳入・歳出（億円）。財務省「令和８年度一般会計歳入歳出概算」（2025-12-26 閣議決定）の表から書き写した。
+# 令和８年度は、2026年4月7日に政府案のまま成立した。主要経費別の額が成立した当初予算と同じことを、財務省「財政関係基礎データ（令和8年4月）」（当初予算（決定）ベース）で確かめた。
+# kind：当初予算。group は /spending/flow の図でまとめる単位（その他はまとめて描き、表では全項目を出す）。
+fiscal_year,kind,side,item,group,amount_oku,source_id
+FY2025,当初予算,歳入,租税及印紙収入,税収,778190,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳入,その他収入,その他収入,87318,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳入,公債金（建設公債）,公債金（借金）,67910,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳入,特例公債金,公債金（借金）,218561,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,社会保障関係費,社会保障,382938,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,国債費,国債費,282179,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,地方交付税交付金等,地方交付税交付金等,188728,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,防衛関係費,防衛,86691,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,公共事業関係費,公共事業,60858,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,文教及び科学振興費,文教・科学,56560,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,恩給関係費,その他,623,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,経済協力費,その他,5050,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,中小企業対策費,その他,1695,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,エネルギー対策費,その他,8111,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,食料安定供給関係費,その他,12609,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,その他の事項経費,その他,58543,ds-mof-budget-fy2026-gaisan
+FY2025,当初予算,歳出,予備費,その他,7395,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳入,租税及印紙収入,税収,837350,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳入,その他収入,その他収入,89902,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳入,公債金（建設公債）,公債金（借金）,67160,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳入,特例公債金,公債金（借金）,228680,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,社会保障関係費,社会保障,390559,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,国債費,国債費,312758,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,地方交付税交付金等,地方交付税交付金等,208778,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,防衛関係費,防衛,89843,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,公共事業関係費,公共事業,61078,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,文教及び科学振興費,文教・科学,60406,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,恩給関係費,その他,493,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,経済協力費,その他,5108,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,中小企業対策費,その他,1700,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,エネルギー対策費,その他,8001,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,食料安定供給関係費,その他,12729,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,その他の事項経費,その他,61640,ds-mof-budget-fy2026-gaisan
+FY2026,当初予算,歳出,予備費,その他,10000,ds-mof-budget-fy2026-gaisan

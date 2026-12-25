@@ -1,0 +1,31 @@
+---
+// 国民負担率の推移（視点11）。数値は data/burden/burden.csv（財務省の表）から。
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import { load, toYear, fmtDate } from '../../lib/data.mjs';
+const { burden, datasets } = load();
+const src = datasets.get('ds-mof-national-burden-ratio-fy2026');
+const pts = (col: string) => burden.map((r) => ({ x: toYear(r.fiscal_year), y: Number(r[col]), date: r.fiscal_year, dashed: r.kind !== '実績', note: r.kind !== '実績' ? r.kind : undefined }));
+const last = burden.at(-1);
+const lastActual = burden.filter((r) => r.kind === '実績').at(-1);
+---
+<Base title="国民負担率" lastChecked={src.accessed}>
+  <h1>国民負担率の推移</h1>
+  <p class="lead">国民負担率は、税と社会保険料の負担が国民所得に占める割合です（財務省の定義）。{fmtDate(lastActual.fiscal_year)}の実績は{lastActual.national_burden}%（租税{lastActual.tax_burden}%＋社会保障{lastActual.social_security_burden}%）でした。</p>
+  <Chart id="burden-ratio" title="国民負担率（対国民所得比）" unit="%"
+    series={[
+      { name: '国民負担率', slot: 1, points: pts('national_burden') },
+      { name: '租税負担率', slot: 2, points: pts('tax_burden') },
+      { name: '社会保障負担率', slot: 3, points: pts('social_security_burden') },
+    ]} />
+  <Chart id="burden-potential" title="潜在的国民負担率（国民負担率＋財政赤字）" unit="%"
+    series={[{ name: '潜在的国民負担率', slot: 1, points: pts('potential_burden') }]} />
+  <h2>読むときの注意</h2>
+  <ul>
+    <li>2024年度までは実績、2025年度は実績見込み、2026年度は見通しです（点線）。最新の年度の値は {fmtDate(last.fiscal_year)}（{last.kind}）。</li>
+    <li>国民所得の計算の基準（SNA）が途中で変わっています。1979年度以前は68SNA、1980年度以降は93SNA、1994年度以降は08SNA です。</li>
+    <li>租税負担は税収ベースで、SNA ベースとは異なります。</li>
+    <li>財政赤字は国と地方の財政収支の赤字で、一時的な特殊要因（1998年度の国鉄長期債務の承継など）を除いた値です。</li>
+    <li>分母を国内総生産（GDP）にした値は、下の表「表で見る」では出していません。出典の表にあります。</li>
+  </ul>
+</Base>

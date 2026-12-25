@@ -1,0 +1,259 @@
+id: reconstruction-corporate-tax
+title: 復興特別法人税（予定より1年早い廃止）
+summary: 2012年4月から3年間、法人税額の10%として課される予定だった税。2014年3月の法改正で期間が2年に縮まり、予定より1年早く終わった。同じ復興財源の復興特別所得税は続いている
+summary_source_ids:
+- s1
+- s2
+side: tax
+category:
+- p7-claim-vs-result
+tax_type: 国税 / 復興特別法人税（法人税の付加税）
+status: 廃止
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    2011年、政府は復興特別税（復興特別所得税・復興特別法人税など）の収入を、復興費用と復興債の償還費用の財源に充てると説明した。
+    首相は、今を生きる世代全体で連帯して負担を分かち合うとし、復興特別法人税では3年間で約2.4兆円の負担を求めるが、法人税の実効税率の引き下げと同時に行うと答弁した。
+    法律では、2012年4月1日から2015年3月31日までの間に始まる最初の事業年度から3年間、法人税額に10%の税率で課すと定めた。
+  source_ids:
+  - s3
+  - s4
+  - s1
+current_state:
+  text: |-
+    平成26年法律第10号（2014年4月1日施行）で、課税する期間が「3年」から「2年」に変わり、期間の終わりも2015年3月31日から2014年3月31日になった。
+    復興特別会計の決算では、復興特別法人税の収入は2012年度6,494億円、2013年度1兆2,043億円、2014年度4,328億円で、3年度の合計は約2.29兆円（本サイトの計算）。2015年度以降も少額の収入がある（2015年度は49億円）。
+    前倒しの廃止で減ると見込まれた約0.8兆円は、一般会計から復興特別会計に繰り入れた。
+    復興特別所得税は、2013年から続いている（事例「復興特別所得税」）。
+  as_of: '2026-12-24'
+  source_ids:
+  - s2
+  - s5
+  - s6
+  - s7
+  - s8
+  - s9
+government_rationale:
+  text: |-
+    2014年3月、首相は、デフレから脱却するには賃金が上がる好循環を作る必要があり、そのきっかけとして1年前倒しの廃止を決め、企業に収益の改善を賃金に結び付けるよう求めたと答弁した。
+    財務大臣は、個人と法人のどちらを大事にするかという観点ではなく、企業の収益の改善を個人の所得や消費の拡大につなげるためだと答弁した。
+    復興大臣は、前倒しの見合い分の0.8兆円を一般会計から復興特別会計に繰り入れ、25兆円程度の復興財源を確保することを、被災地での説明会で示したと答弁した。
+  source_ids:
+  - s10
+  - s11
+  - s9
+criticisms:
+- text: |-
+    2014年の予算や税制改正の採決の際、復興特別所得税は被災者も負担し続けているのに、黒字の法人だけ負担が軽くなり、復興を国全体で支える精神を損なう、との反対意見が述べられた。
+  source_ids:
+  - s12
+  - s13
+- text: |-
+    廃止が賃上げにつながる保証がない、減った分を一般財源で埋めるのは国民全体で支え合う理念と異なる、との反対意見が述べられた。
+  source_ids:
+  - s12
+  - s14
+- text: |-
+    2014年10月、復興特別法人税の前倒し廃止などが賃上げの判断を後押ししたと答えた企業は7.7%だったとして、首相に説明を求める質疑があった（割合は議員が示した数字で、元の調査は本サイトではまだ確かめていない）。首相は、賃上げは過去15年で最高の水準だと答弁した。
+  source_ids:
+  - s15
+  - s16
+open_points:
+- 賃上げへの影響を調べた調査
+timeline:
+- date: '2011-11-25'
+  event: 財務大臣が参議院本会議で復興財源の法案の趣旨を説明
+  source_ids:
+  - s3
+- date: '2011-12-02'
+  event: 復興財源確保法（平成23年法律第117号）が公布された
+  source_ids:
+  - s1
+- date: '2012-04-01'
+  event: 課税が始まった（この日以後に始まる事業年度から）
+  source_ids:
+  - s1
+- date: '2014-03-31'
+  event: 課税する期間を3年から2年に縮める法律（平成26年法律第10号）が公布された
+  source_ids:
+  - s2
+- date: '2014-04-01'
+  event: 施行。予定より1年早く終わる
+  source_ids:
+  - s2
+legal_basis:
+- law_id: 423AC0000000117
+  law_title: 東日本大震災からの復興のための施策を実施するために必要な財源の確保に関する特別措置法
+  law_number: 平成二十三年法律第百十七号
+  article: 第40条第10号
+  role: 期限
+  revisions:
+  - amending_law: 所得税法等の一部を改正する法律（第14条）
+    amending_law_number: 平成二十六年法律第十号
+    promulgated: '2014-03-31'
+    effective: '2014-04-01'
+    before: 指定期間　平成二十四年四月一日から平成二十七年三月三十一日までの期間をいう。
+    after: 指定期間　平成二十四年四月一日から平成二十六年三月三十一日までの期間をいう。
+    summary: 指定期間の終わりを1年早めた。あわせて、第45条第1項の課税する期間を「三年」から「二年」に変えた
+    diff_url: null
+    source_ids:
+    - s1
+    - s2
+- law_id: 423AC0000000117
+  law_title: 東日本大震災からの復興のための施策を実施するために必要な財源の確保に関する特別措置法
+  law_number: 平成二十三年法律第百十七号
+  article: 第48条
+  role: 税率
+  revisions: []
+rs_project_ids: []
+rs_accounts: []
+periods:
+  title: 復興特別法人税の期間（はじめの予定と実際）
+  note: 年は年度（その年度に始まる事業年度）。会社の決算の時期によって、実際の期間は少しずれる
+  rows:
+  - label: 法人税：はじめの予定
+    bars:
+    - from: 2012
+      to: 2014
+      kind: 説明
+      text: 法人税額の10%（3年間）
+  - label: 法人税：実際
+    bars:
+    - from: 2012
+      to: 2013
+      kind: 実際
+      text: 2年間で終了
+  source_ids:
+  - s1
+  - s2
+sources:
+- id: s1
+  type: 法律
+  publisher: 衆議院（制定法律情報）
+  title: 復興財源確保法（平成23年法律第117号）第40条・第45条・第48条
+  date: '2011-12-02'
+  url: https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/17920111202117.htm
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s2
+  type: 法律
+  publisher: 衆議院（制定法律情報）
+  title: 所得税法等の一部を改正する法律（平成26年法律第10号）第14条・附則第1条
+  date: '2014-03-31'
+  url: https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/18620140331010.htm
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s3
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 参議院 本会議 2011年11月25日 財務大臣の趣旨説明
+  date: '2011-11-25'
+  url: https://kokkai.ndl.go.jp/txt/117915254X00820111125/6
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s4
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 衆議院 本会議 2011年11月7日 内閣総理大臣の答弁
+  date: '2011-11-07'
+  url: https://kokkai.ndl.go.jp/txt/117905254X00620111107/14
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s5
+  type: 政府資料
+  publisher: 復興庁
+  title: 平成24年度東日本大震災復興特別会計決算に関する情報（歳入歳出決算の概要）
+  date: '2013-11-20'
+  url: https://www.reconstruction.go.jp/files/user/topics/main-cat8/sub-cat8-3/20131120_24kessan_hukkou.pdf
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s6
+  type: 政府資料
+  publisher: 復興庁
+  title: 平成25年度東日本大震災復興特別会計決算に関する情報（歳入歳出決算の概要）
+  date: '2014-11-19'
+  url: https://www.reconstruction.go.jp/files/user/topics/main-cat8/sub-cat8-3/20141119_25kessan-hukkou.pdf
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s7
+  type: 政府資料
+  publisher: 復興庁
+  title: 平成26年度東日本大震災復興特別会計決算に関する情報（歳入歳出決算の概要）
+  date: '2016-01-06'
+  url: https://www.reconstruction.go.jp/files/user/topics/main-cat8/sub-cat8-3/20160106_26kessan-hukkou.pdf
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s8
+  type: 政府資料
+  publisher: 復興庁
+  title: 平成27年度東日本大震災復興特別会計決算に関する情報（歳入歳出決算の概要）
+  date: '2016-11-29'
+  url: https://www.reconstruction.go.jp/files/user/topics/main-cat8/sub-cat8-3/20161129_27kessan_fukkou.pdf
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s9
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 衆議院 本会議 2014年2月14日 復興大臣の答弁
+  date: '2014-02-14'
+  url: https://kokkai.ndl.go.jp/txt/118605254X00520140214/28
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s10
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 参議院 予算委員会 2014年3月14日 内閣総理大臣の答弁
+  date: '2014-03-14'
+  url: https://kokkai.ndl.go.jp/txt/118615261X01320140314/203
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s11
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 参議院 予算委員会 2014年3月14日 財務大臣の答弁
+  date: '2014-03-14'
+  url: https://kokkai.ndl.go.jp/txt/118615261X01320140314/312
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s12
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 参議院 本会議 2014年3月20日 反対討論
+  date: '2014-03-20'
+  url: https://kokkai.ndl.go.jp/txt/118615254X00920140320/26
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s13
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 衆議院 本会議 2014年2月28日 反対討論
+  date: '2014-02-28'
+  url: https://kokkai.ndl.go.jp/txt/118605254X00720140228/22
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s14
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 参議院 財政金融委員会 2014年3月20日 反対討論
+  date: '2014-03-20'
+  url: https://kokkai.ndl.go.jp/txt/118614370X00620140320/3
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s15
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 参議院 本会議 2014年10月1日 議員の質疑
+  date: '2014-10-01'
+  url: https://kokkai.ndl.go.jp/txt/118715254X00220141001/2
+  accessed: '2026-12-24'
+  archive_url: null
+- id: s16
+  type: 国会会議録
+  publisher: 国立国会図書館 国会会議録検索システム
+  title: 参議院 本会議 2014年10月1日 内閣総理大臣の答弁
+  date: '2014-10-01'
+  url: https://kokkai.ndl.go.jp/txt/118715254X00220141001/3
+  accessed: '2026-12-24'
+  archive_url: null
+last_checked: '2026-12-24'

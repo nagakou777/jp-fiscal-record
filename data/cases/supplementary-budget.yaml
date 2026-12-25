@@ -1,0 +1,144 @@
+id: supplementary-budget
+title: 補正予算の規模の推移と、常態化の指摘
+summary: 会計検査院によると、2016〜2023年度の一般会計の補正予算の歳出追加額は計185.5兆円で、2020年度が79.4兆円と最も多い。財源の74.5%は国債（公債金）だった
+summary_source_ids: [s1]
+side: spending
+category: [p14-off-budget]
+tax_type: 補正予算（一般会計）
+status: 継続中
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    財政法第29条は、補正予算を作れるのは、義務的な経費の不足を補う場合のほか、予算を作った後に生じた事由で特に緊要となった経費を支出する場合などに限っている（財務副大臣の答弁による）。
+  source_ids: [s2]
+current_state:
+  text: |-
+    会計検査院の検査（2024年11月の決算検査報告）では、2016〜2023年度の8年間の補正予算の歳出追加額は計185兆5,169億円。2022年度の補正予算は32兆7,005億円で、その97.1%が経済対策のためだった。
+    2022年度の補正予算で金額を追加した予算科目のうち、執行を追える85目では、追加額の54.3%が翌年度に繰り越された（歳出全体の繰越率は11.1%）。
+    補正予算は既定の予算と一体で執行されるため、補正で追加した分の執行状況は原則として特定できない、と検査院は指摘している。
+    増えた額から減った額を引いた補正予算額で見ると、2023年度13.2兆円、2024年度13.9兆円、2025年度18.3兆円、2026年度は6月の補正までで3.1兆円だった（上の歳出追加額とは数え方が違う）。年度ごとの表は「一般会計の歳入と歳出」のページにある。
+    政府は2026年12月25日、2026年度の第2次補正予算案（14兆1,055億円）を閣議決定した。国会で成立すれば、2026年度の一般会計の総額は139兆5,283億円になる。
+  as_of: "2026-12-25"
+  source_ids: [s1, s5, s6, s7, s8, s9]
+government_rationale:
+  text: |-
+    財務副大臣は2026年4月、補正予算はその時々の状況を踏まえ、緊要性が認められる事業について必要性を精査して措置してきたと答弁した。
+    一方で、常態化と規模の拡大の指摘があることも承知しており、民間事業者や地方自治体の予見可能性を高めるため、必要な予算は可能な限り当初予算で措置するとした。
+    経済財政担当大臣も2026年2月、毎年補正予算が組まれることを前提とせず、必要な予算は当初予算で措置するよう予算のあり方を議論すると述べた。
+    財務省は、2026年12月25日に閣議決定した2027年度予算の政府案（国会で成立する前）について、「補正予算依存から脱却し、恒常的な施策は当初予算に計上」したと説明している。政府案の総額は151兆6,587億円で、2026年度の当初予算より29兆3,495億円多い。
+  source_ids: [s2, s3, s10, s11]
+criticisms:
+  - text: |-
+      本来は当初予算で措置すべき緊急性のないものが多く含まれ、規模ありきの編成が常態化している。財政民主主義の観点から問題だ（2023年11月、衆議院本会議の代表質問）。
+    source_ids: [s4]
+  - text: |-
+      会計検査院は、2022年度の補正予算のうち全額を2023年度に繰り越した34事業（計1兆4,873億円）について、さらに2024年度へ繰り越したり、2023年度に使い残し（不用）になったりしたものがあると報告した。各府省に、事業の執行状況を国民に分かりやすく示すよう求めた。
+    source_ids: [s1]
+timeline:
+  - date: "FY2020"
+    event: 補正予算の歳出追加額が79.4兆円（2016〜2023年度で最多）
+    source_ids: [s1]
+  - date: "FY2022"
+    event: 補正予算の歳出追加額32兆7,005億円。97.1%が経済対策
+    source_ids: [s1]
+  - date: "2024-11"
+    event: 会計検査院が決算検査報告で、補正予算の執行状況を報告
+    source_ids: [s1]
+  - date: "2026-04-09"
+    event: 財務副大臣が、必要な予算は可能な限り当初予算で措置すると答弁
+    source_ids: [s2]
+  - date: "2026-12-25"
+    event: 2026年度の第2次補正予算案（14兆1,055億円）と、2027年度予算の政府案（151兆6,587億円）を閣議決定（どちらも国会で成立する前）
+    source_ids: [s9, s11]
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 会計検査院
+    publisher: 会計検査院
+    title: 令和5年度決算検査報告 特定検査「一般会計の補正予算の執行状況等」（報告のポイント）
+    date: "2024-11"
+    url: https://www.jbaudit.go.jp/report/new/summary05/pdf/fy05_tokutyou_01.pdf
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2026年4月9日 財務副大臣の答弁
+    date: "2026-04-09"
+    url: https://kokkai.ndl.go.jp/txt/122114370X00620260409/33
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年2月20日 経済財政担当大臣の演説
+    date: "2026-02-20"
+    url: https://kokkai.ndl.go.jp/txt/122105254X00220260220/22
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2023年11月20日 代表質問
+    date: "2023-11-20"
+    url: https://kokkai.ndl.go.jp/txt/121205254X00720231120/46
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 会計検査院
+    publisher: 会計検査院
+    title: 「令和5年度決算検査報告」第4章第2節第1「一般会計の補正予算の執行状況等について」
+    date: "2024-11"
+    url: https://report.jbaudit.go.jp/org/r05/2023-r05-0546-0.htm
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2024年12月12日 予算委員長の報告（令和6年度補正予算）
+    date: "2024-12-12"
+    url: https://kokkai.ndl.go.jp/txt/121605254X00620241212/10
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2025年12月11日 予算委員長の報告（令和7年度補正予算）
+    date: "2025-12-11"
+    url: https://kokkai.ndl.go.jp/txt/121905254X00820251211/6
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年6月4日 予算委員長の報告（令和8年度補正予算）
+    date: "2026-06-04"
+    url: https://kokkai.ndl.go.jp/txt/122105254X02320260604/6
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s9
+    type: 政府資料
+    publisher: 財務省
+    title: 令和８年度一般会計補正予算（第２号）等について（補正予算案、令和８年12月25日）
+    date: "2026-12-25"
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/hosei261225b.pdf
+    accessed: "2026-12-25"
+    archive_url: null
+  - id: s10
+    type: 政府資料
+    publisher: 財務省
+    title: 令和９年度予算のポイント（政府案）2頁
+    date: "2026-12-25"
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/01.pdf
+    accessed: "2026-12-25"
+    archive_url: null
+  - id: s11
+    type: 政府資料
+    publisher: 財務省
+    title: 令和９年度一般会計歳入歳出概算（令和８年12月25日閣議決定）
+    date: "2026-12-25"
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/03.pdf
+    accessed: "2026-12-25"
+    archive_url: null
+last_checked: "2026-12-25"

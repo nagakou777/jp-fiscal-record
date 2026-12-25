@@ -1,0 +1,116 @@
+id: resident-tax-reconstruction-to-forest
+title: 住民税均等割の復興特例から森林環境税へ
+summary: 2014年度から2023年度まで住民税の均等割に年1,000円（道府県・市町村各500円）が上乗せされ、終わった翌年度の2024年度から、国税の森林環境税（年1,000円）が住民税と併せて徴収されている
+summary_source_ids: [s1, s2]
+side: tax
+category: [p1-extended, p2-purpose-changed, p7-claim-vs-result]
+tax_type: 地方税（住民税均等割の特例）→ 国税（森林環境税）
+status: 変更済み
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    2011年の法律は、東日本大震災からの復興のため、2011〜2015年度に全国で緊急に地方公共団体が行う防災のための施策の財源を確保する「臨時の措置」として、2014年度から2023年度まで、個人の道府県民税と市町村民税の均等割をそれぞれ500円引き上げると定めた。
+  source_ids: [s1]
+current_state:
+  text: |-
+    2024年度分から、国が均等の額で森林環境税（年1,000円）を課し、市町村が個人住民税の均等割と併せて徴収している。税収に相当する額は森林環境譲与税として市町村と都道府県に配られ、森林の整備などの財源に充てられる。
+    森林環境譲与税の配分は、課税の始まる前の2019年度から行われている。
+  as_of: "2026-12-06"
+  source_ids: [s2]
+government_rationale:
+  text: |-
+    総務大臣は、温室効果ガス削減目標の達成に必要な森林整備の費用が林野庁の試算で600億円程度、納税者が6,000万人強と見込まれることなどから、税率を年1,000円としたと説明した。
+    総務省は、森林の恩恵は国民一人一人が受けるので広く均等に負担を求めるものであり、負担感に配慮して、防災施策のための均等割の引き上げが終わる時期を考えて課税の開始を2024年度にしたと答弁した。
+  source_ids: [s3, s4]
+criticisms:
+  - text: |-
+      法案の審議で、復興を理由に始めた均等割の上乗せ1,000円を、期限の切れる2024年度以降、名前を変えて取り続けるものだ、との指摘があった。
+      温室効果ガスの主な排出者である企業に負担を求めないのはなぜか、との質問もあった。
+    source_ids: [s5]
+timeline:
+  - date: "2011-12-02"
+    event: 住民税均等割の臨時特例の法律（平成23年法律第118号）が公布された
+    source_ids: [s1]
+  - date: "FY2014"
+    event: 均等割の上乗せが始まった（道府県民税・市町村民税各500円）
+    source_ids: [s1]
+  - date: "2019-03-29"
+    event: 森林環境税及び森林環境譲与税に関する法律（平成31年法律第3号）が公布された
+    source_ids: [s2]
+  - date: "FY2019"
+    event: 森林環境譲与税の配分が始まった
+    source_ids: [s2]
+  - date: "FY2023"
+    event: 均等割の上乗せの最後の年度
+    source_ids: [s1]
+  - date: "FY2024"
+    event: 森林環境税の課税が始まった（年1,000円）
+    source_ids: [s2]
+legal_basis:
+  - law_id: 423AC0000000118
+    law_title: 東日本大震災からの復興に関し地方公共団体が実施する防災のための施策に必要な財源の確保に係る地方税の臨時特例に関する法律
+    law_number: 平成二十三年法律第百十八号
+    article: 第1条、第2条
+    role: 期限
+    revisions: []
+  - law_id: 431AC0000000003
+    law_title: 森林環境税及び森林環境譲与税に関する法律
+    law_number: 平成三十一年法律第三号
+    article: 第3条、第5条、第7条、附則第2条
+    role: 創設
+    revisions: []
+rs_project_ids: []
+periods:
+  title: 住民税と併せて集める年1,000円の中身
+  note: 年は年度
+  rows:
+    - label: 復興の特例（住民税の均等割に上乗せ）
+      bars:
+        - { from: 2014, to: 2023, kind: 実際, text: "年1,000円（道府県・市町村各500円）" }
+    - label: 森林環境税（国税）
+      bars:
+        - { from: 2024, to: null, kind: 実際, text: "年1,000円" }
+  source_ids: [s1, s2]
+sources:
+  - id: s1
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 東日本大震災からの復興に関し地方公共団体が実施する防災のための施策に必要な財源の確保に係る地方税の臨時特例に関する法律（平成23年法律第118号）第1条・第2条
+    date: "2011-12-02"
+    url: https://laws.e-gov.go.jp/law/423AC0000000118
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s2
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 森林環境税及び森林環境譲与税に関する法律（平成31年法律第3号）第1条・第3条・第5条・第7条・附則第2条
+    date: "2026-04-01"
+    url: https://laws.e-gov.go.jp/law/431AC0000000003
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2019年2月15日 総務大臣の答弁
+    date: "2019-02-15"
+    url: https://kokkai.ndl.go.jp/txt/119805254X00620190215/23
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 総務委員会 2019年3月19日 総務省自治税務局長の答弁
+    date: "2019-03-19"
+    url: https://kokkai.ndl.go.jp/txt/119814601X00520190319/156
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2019年2月15日 議員の質問
+    date: "2019-02-15"
+    url: https://kokkai.ndl.go.jp/txt/119805254X00620190215/26
+    accessed: "2026-12-06"
+    archive_url: null
+last_checked: "2026-12-06"

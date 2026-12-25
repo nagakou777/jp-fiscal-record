@@ -1,0 +1,22 @@
+---
+// 1本の帯グラフ（合計を100%として内訳を並べる）。色だけに頼らないよう、下に名前・%・額の一覧を必ず出す。
+// parts：[{ label, value, color }]（value は同じ単位）。fmt：額の書き方。
+const { parts, fmt, label } = Astro.props;
+const total = parts.reduce((a: number, p: any) => a + p.value, 0);
+const rows = parts.map((p: any) => ({ ...p, pct: total ? (p.value / total) * 100 : 0 }));
+---
+<div class="sbar" role="img" aria-label={`${label}：${rows.map((p: any) => `${p.label} ${p.pct.toFixed(1)}%`).join('、')}`}>
+  {rows.map((p: any) => <span style={`width:${p.pct}%;background:${p.color}`}></span>)}
+</div>
+<ul class="sbar-legend">
+  {rows.map((p: any) => <li><span class="sw" style={`background:${p.color}`}></span>{p.label}<strong>{p.pct.toFixed(1)}%</strong><span class="amt">{fmt(p.value)}</span></li>)}
+</ul>
+<style>
+  .sbar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--bg); margin: 8px 0; }
+  .sbar span { display: block; height: 100%; }
+  .sbar-legend { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 4px; }
+  .sbar-legend li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .sbar-legend strong { margin-left: auto; }
+  .sbar-legend .amt { width: 5.5em; text-align: right; color: var(--text-2); font-size: 14px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+</style>

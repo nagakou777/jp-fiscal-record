@@ -1,0 +1,210 @@
+id: non-taxable-household-benefits
+title: 住民税非課税世帯などへの給付の経緯
+summary: 住民税が非課税の世帯などを対象にした給付が、2014年の臨時福祉給付金から2025年の1世帯3万円まで、名前と金額を変えて行われてきた
+summary_source_ids: [s11, s12, s4, s6, s8]
+side: spending
+category: [p13-benefits, p6-tax-and-benefit]
+tax_type: 給付金（その都度の補正予算の事業）
+status: 変更済み
+verification: 確認済み
+reviewed_by_human: false
+open_points:
+  - 2014〜2019年の臨時福祉給付金と、2023年・2024年の回の総額・事務費
+original_claim:
+  text: |-
+    2014年の臨時福祉給付金は、消費税率の引き上げが所得の低い人に与える負担を和らげるためとして、補正予算に計上された。
+    市町村民税が非課税の人に1人1万円、年金を受け取る人などには5千円を加えて1万5千円（厚生労働大臣の答弁）。
+  source_ids: [s11]
+current_state:
+  text: |-
+    その後も、新型コロナや物価高への対策として、住民税非課税世帯などへの給付が繰り返された。本サイトで確かめた回は次のとおり。
+    2021〜2022年に1世帯10万円（家計が急変した世帯も対象）、2022年に1世帯5万円、2023年に1世帯3万円と7万円（計10万円を目安）、2024年11月の経済対策で1世帯3万円を目安に子ども1人2万円を加算（2024年12月から順次給付）。
+    2021〜2022年の10万円は、給付した額1兆5,106億円・事務費634億円、2022年の5万円は、給付した額6,720億円・事務費334億円で、事務費は給付した額の4.2%と5.0%だった（会計検査院が確定した交付額）。2023年の3万円は、2023年度に終わった事業に充てた交付金が4,373億円（内閣府の効果検証。7万円は翌年度に続いたため、この報告だけでは総額にならない）。2024年以降の非課税世帯向けの給付（2023年度予備費の10万円と2024年度補正予算の3万円など）では、回答した市区町村の集計で、交付金のうち事務費に充てた割合は5.5%だった（内閣府の効果検証。総額は公表されていない）。2014〜2019年の臨時福祉給付金と、2023年・2024年の回の総額・事務費の額は、本サイトではまだ確かめていない。
+  as_of: "2026-12-08"
+  source_ids: [s12, s4, s6, s8, s13, s14, s15]
+government_rationale:
+  text: |-
+    2022年の5万円について、経済財政担当大臣は、電力・ガス・食料品などの値上がりによる追加の負担が毎月5千円程度と見込まれ、その半年分を十分に上回る額として決めたと答弁した。
+    2023年に首相は、一律の給付はコロナのような国難のときには必要だが、そうでないときは困っている人に限って行うべきで、物価高に最も苦しむ低所得の人に寄り添うために住民税非課税世帯を対象にすると答弁した。
+    2025年には担当大臣が、物価高の影響を特に受ける低所得の人に迅速に支援を届けるため、住民税非課税世帯を対象にしたと答弁した。
+  source_ids: [s5, s6, s8]
+criticisms:
+  - text: |-
+      住民税非課税世帯の多くは高齢者・年金受給世帯で、金融資産を持つ人も少なくない。住民税を払っているため給付を受けられない世帯との不公平感がある（2024年3月、参議院本会議）。
+    source_ids: [s7]
+  - text: |-
+      対象を住民税非課税世帯に絞ると、資産の多い高齢者に恩恵が及ぶ一方、働いて住民税を納めながら生活が苦しい人には届かない。住民税非課税世帯の4分の3は65歳以上の世帯だ（2025年2月、衆議院の委員会で、議員提出法案の提出者の答弁）。
+    source_ids: [s9]
+  - text: |-
+      会計検査院は2024年11月、2021年度の住民税非課税世帯等への臨時特別給付金（交付額1兆5,741億円のうち事務費634億円、4.0%）などを検査し、非課税の確認や未申告の人への対応が自治体によって異なり、要件を満たす人が受け取れないことがないよう個別に申請を勧めることなどを求めた。
+    source_ids: [s10]
+timeline:
+  - date: "2014-02-06"
+    event: 臨時福祉給付金（消費税率の引き上げに合わせ、1人1万円など）を含む補正予算を参議院で審議
+    source_ids: [s1, s2]
+  - date: "2021-12"
+    event: 住民税非課税世帯などに1世帯10万円の臨時特別給付金
+    source_ids: [s12, s4]
+  - date: "2022-10"
+    event: 電力・ガス・食料品などの値上がりに対し、住民税非課税世帯に1世帯5万円
+    source_ids: [s5]
+  - date: "2023-12-11"
+    event: 1世帯3万円に7万円を追加し、計10万円を目安に年内に支給を始めると首相が答弁
+    source_ids: [s6]
+  - date: "2024-12"
+    event: 1世帯3万円を目安、子ども1人2万円を加算する給付を一部の自治体が開始
+    source_ids: [s8]
+benefit_rounds:
+  - name: 住民税非課税世帯等に対する臨時特別給付金
+    fiscal_year: FY2021
+    target: 世帯の全員が2021年度分か2022年度分の住民税（均等割）が非課税の世帯と、家計が急変した世帯（世帯主が受け取る）
+    amount_per: 1世帯10万円
+    budget:
+      kind: 予算
+      payment_yen: 1544100000000
+      admin_cost_yen: 83700000000
+      source_ids: [s13]
+    paid:
+      amount_yen: 1510600000000
+      as_of: "2024-11-06"
+      source_ids: [s13]
+      admin_cost_yen: 63400000000
+      admin_note: 国が市区町村に交付した額として確定した事務費（会計検査院の2024年11月の報告）。会計検査院は、約1,510万世帯に支給したと試算した
+      admin_source_ids: [s13]
+    lead_time:
+      text: null
+      source_ids: []
+  - name: 電力・ガス・食料品等価格高騰緊急支援給付金
+    fiscal_year: FY2022
+    target: 世帯の全員が2022年度分の住民税（均等割）が非課税の世帯と、家計が急変した世帯（世帯主が受け取る）
+    amount_per: 1世帯5万円
+    budget:
+      kind: 予算
+      payment_yen: 803000000000
+      admin_cost_yen: 50700000000
+      source_ids: [s13]
+    paid:
+      amount_yen: 672000000000
+      as_of: "2024-11-06"
+      source_ids: [s13]
+      admin_cost_yen: 33400000000
+      admin_note: 国が市区町村に交付した額として確定した事務費（会計検査院の2024年11月の報告）。会計検査院は、約1,344万世帯に支給したと試算した
+      admin_source_ids: [s13]
+    lead_time:
+      text: null
+      source_ids: []
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2014年2月6日 議員の討論（補正予算の内容）
+    date: "2014-02-06"
+    url: https://kokkai.ndl.go.jp/txt/118615254X00420140206/4
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2014年2月6日 議員の討論（対象の人数）
+    date: "2014-02-06"
+    url: https://kokkai.ndl.go.jp/txt/118615254X00420140206/6
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2022年1月21日 内閣総理大臣の答弁
+    date: "2022-01-21"
+    url: https://kokkai.ndl.go.jp/txt/120815254X00320220121/14
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 予算委員会 2022年10月20日 経済財政担当大臣の答弁
+    date: "2022-10-20"
+    url: https://kokkai.ndl.go.jp/txt/121015261X00220221020/87
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2023年12月11日 内閣総理大臣の答弁
+    date: "2023-12-11"
+    url: https://kokkai.ndl.go.jp/txt/121215254X01020231211/34
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2024年3月8日 議員の質疑
+    date: "2024-03-08"
+    url: https://kokkai.ndl.go.jp/txt/121315254X00620240308/15
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2025年1月29日 地方創生担当大臣の答弁
+    date: "2025-01-29"
+    url: https://kokkai.ndl.go.jp/txt/121715254X00320250129/28
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s9
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 財務金融委員会 2025年2月25日 議員提出法案の提出者の答弁
+    date: "2025-02-25"
+    url: https://kokkai.ndl.go.jp/txt/121704376X00520250225/151
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s10
+    type: 会計検査院
+    publisher: 会計検査院
+    title: 令和5年度決算検査報告 特定検査「子育て世帯及び低所得世帯向け給付金事業の実施状況」（報告のポイント）
+    date: "2024-11"
+    url: https://www.jbaudit.go.jp/report/new/summary05/pdf/fy05_tokutyou_03.pdf
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s11
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 決算委員会 2014年6月9日 厚生労働大臣の答弁（臨時福祉給付金の対象と額）
+    date: "2014-06-09"
+    url: https://kokkai.ndl.go.jp/txt/118614103X01020140609/141
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s12
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2021年12月9日 内閣総理大臣の答弁（住民税非課税世帯などへの10万円の給付）
+    date: "2021-12-09"
+    url: https://kokkai.ndl.go.jp/txt/120705254X00320211209/7
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s13
+    type: 会計検査院
+    publisher: 会計検査院
+    title: 令和5年度決算検査報告 第4章第2節第3「子育て世帯及び低所得世帯向け給付金事業の実施状況について」図表9（予算額）・図表10（確定した交付額）・図表11（支給世帯数）
+    date: "2024-11-06"
+    url: https://report.jbaudit.go.jp/org/r05/2023-r05-0623-0.htm
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s14
+    type: 政府資料
+    publisher: 内閣府 地方創生推進室
+    title: 新型コロナウイルス感染症対応地方創生臨時交付金及び物価高騰対応重点支援地方創生臨時交付金（令和５年度分）の効果検証に係る報告書（令和7年7月）p.1「令和6年度効果検証の全体像」（3万円給付 交付金充当額4,373億円、7万円給付 1,661億円。令和5年度完了分）
+    date: "2025-07"
+    url: https://www.chisou.go.jp/tiiki/rinjikoufukin/pdf/r6_kensyou_houkoku.pdf
+    accessed: "2026-12-09"
+    archive_url: null
+  - id: s15
+    type: 政府資料
+    publisher: 内閣府 地方創生推進室
+    title: 物価高騰対応重点支援地方創生臨時交付金（令和６年度分）の効果検証に関する調査・分析等業務に係る報告書（令和8年8月）p.116「給付費及び事務費の充当率」（低所得世帯支援枠等 事務費5.5%、n=1,531）
+    date: "2026-08"
+    url: https://www.chisou.go.jp/tiiki/rinjikoufukin/pdf/R7_kensyou_houkoku.pdf
+    accessed: "2026-12-09"
+    archive_url: null
+last_checked: "2026-12-09"

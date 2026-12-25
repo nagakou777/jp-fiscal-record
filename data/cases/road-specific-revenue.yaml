@@ -1,0 +1,118 @@
+id: road-specific-revenue
+title: 道路特定財源の一般財源化
+summary: 1953年に揮発油税の収入に相当する額を道路整備に充てる仕組みが作られ、2009年度から、揮発油税などを道路整備に使う義務がなくなり一般財源になった
+summary_source_ids: [s1, s4]
+side: tax
+category: [p2-purpose-changed, p7-claim-vs-result]
+tax_type: 国税 / 揮発油税など
+status: 変更済み
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    1953年、議員の提出による法律案で、提出者は、道路を利用する者がほとんどを負担している揮発油税の収入額と同じ額以上を、道路整備5か年計画の実施に必要な国の負担金・補助金の財源に充てると説明した。この法律は「道路整備費の財源等に関する臨時措置法」（昭和28年法律第73号、1953年7月23日公布）で、1954年度からの5か年間について定めた。
+    法律案は衆議院の建設委員会の各党一致の提案によるものとされた。
+  source_ids: [s1, s8]
+current_state:
+  text: |-
+    「道路整備事業に係る国の財政上の特別措置に関する法律等の一部を改正する法律」（平成21年法律第28号、2009年4月30日公布、4月1日から適用）により、2009年度から、揮発油税等の収入額に相当する額を原則として道路整備費に充てる措置、地方道路整備臨時交付金、揮発油税の一部を特別会計に入れる措置が廃止された。
+    揮発油税などは一般財源で、特定の事業に使われたとは言えない。暫定税率（当分の間税率）は、一般財源化の後も2025年12月31日まで続いた（事例「ガソリンの暫定税率」）。
+  as_of: "2026-12-06"
+  source_ids: [s4, s9]
+government_rationale:
+  text: |-
+    2008年、首相は、平成21年度から道路特定財源を廃止して一般財源化することは政府・与党の決定だと答弁した。
+    2009年、国土交通大臣は、2008年5月に閣議決定した道路特定財源等に関する基本方針に基づき、道路特定財源制度を廃止して2009年度から一般財源化すると説明した。
+    一般財源化とは、揮発油税等の歳入を道路整備に使う義務付けをやめることだとした。
+  source_ids: [s3, s4, s5]
+criticisms:
+  - text: |-
+      2009年、国会で、一般財源化によって課税の根拠が失われる中で、暫定税率が残る意義は何か、との質疑があった。
+    source_ids: [s6]
+  - text: |-
+      2009年、法案への討論で、道路整備の財源が毎年の財政状況に左右され、地方が求める道路整備が遅れる懸念が述べられた。
+    source_ids: [s7]
+timeline:
+  - date: "1953-07-02"
+    event: 揮発油税の収入額に相当する額を道路整備に充てる法律案の提出者が、参議院の委員会で趣旨を説明
+    source_ids: [s1]
+  - date: "1953-07-23"
+    event: 道路整備費の財源等に関する臨時措置法（昭和28年法律第73号）が公布された
+    source_ids: [s8]
+  - date: "2008-05-09"
+    event: 首相が国会で、平成21年度から一般財源化すると答弁
+    source_ids: [s3]
+  - date: "2009-04-08"
+    event: 国土交通大臣が参議院本会議で、道路特定財源制度を廃止する法律案の趣旨を説明
+    source_ids: [s4]
+  - date: "2009-04-30"
+    event: 道路特定財源制度を廃止する法律（平成21年法律第28号）が公布された（2009年4月1日から適用）
+    source_ids: [s9]
+legal_basis: []
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 建設・大蔵連合委員会 1953年7月2日 提出者の趣旨説明
+    date: "1953-07-02"
+    url: https://kokkai.ndl.go.jp/txt/101614143X00119530702/2
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会、国土交通委員会連合審査会 2008年5月9日 内閣総理大臣の答弁
+    date: "2008-05-09"
+    url: https://kokkai.ndl.go.jp/txt/116914372X00320080509/232
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2009年4月8日 国土交通大臣の趣旨説明
+    date: "2009-04-08"
+    url: https://kokkai.ndl.go.jp/txt/117115254X01520090408/9
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2009年4月8日 国土交通大臣の答弁（一般財源化の意味）
+    date: "2009-04-08"
+    url: https://kokkai.ndl.go.jp/txt/117115254X01520090408/12
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 国土交通委員会 2009年4月16日 委員の質疑
+    date: "2009-04-16"
+    url: https://kokkai.ndl.go.jp/txt/117114319X01020090416/9
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 国土交通委員会 2009年4月21日 討論
+    date: "2009-04-21"
+    url: https://kokkai.ndl.go.jp/txt/117114319X01120090421/119
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s8
+    type: 法律
+    publisher: 衆議院 制定法律情報
+    title: 道路整備費の財源等に関する臨時措置法（昭和28年法律第73号）
+    date: "1953-07-23"
+    url: https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/01619530723073.htm
+    accessed: "2026-12-24"
+    archive_url: null
+  - id: s9
+    type: 法律
+    publisher: 衆議院 制定法律情報
+    title: 道路整備事業に係る国の財政上の特別措置に関する法律等の一部を改正する法律（平成21年法律第28号）
+    date: "2009-04-30"
+    url: https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/17120090430028.htm
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

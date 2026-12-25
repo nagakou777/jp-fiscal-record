@@ -1,0 +1,40 @@
+---
+// 予算年度ごとに「予算現額（灰色）」と「執行額（青）」を2本の横棒で並べる（行政事業レビューのデータ用）。
+// rows: [{ label, budget, executed }]。executed が null の年度は「年度が終わっていない」と書く。
+// 棒の色や文言を変えたいときはこのファイル。数字は同じ値の表（呼び出し側の <details>）でも見られるようにする。
+import { fmtRsYen } from '../lib/data.mjs';
+const { rows, caption = null } = Astro.props;
+const max = Math.max(...rows.map((r) => Math.max(r.budget ?? 0, r.executed ?? 0)), 1);
+const w = (v) => `${(((v ?? 0) / max) * 100).toFixed(1)}%`;
+---
+<figure class="bb">
+  {caption && <figcaption class="bb-cap">{caption}</figcaption>}
+  <ul class="bb-list">
+    {rows.map((r) => (
+      <li>
+        <span class="bb-y">{r.label}</span>
+        <span class="bb-bars">
+          <span class="bb-bar bud" style={`width:${w(r.budget)}`}></span>
+          {r.executed != null && <span class="bb-bar exe" style={`width:${w(r.executed)}`}></span>}
+        </span>
+        <span class="bb-v">予算 {fmtRsYen(r.budget)}／{r.executed == null ? '執行額は年度が終わってから' : <>使った額 <strong>{fmtRsYen(r.executed)}</strong>{r.budget ? `（${Math.round((r.executed / r.budget) * 100)}%）` : ''}</>}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="bb-legend"><span class="bb-box bud"></span>灰色：予算現額　<span class="bb-box exe"></span>青：執行額（使った額）</p>
+</figure>
+<style>
+  .bb { margin: 8px 0 12px; }
+  .bb-cap { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .bb-list { list-style: none; padding: 0; margin: 0; }
+  .bb-list li { display: grid; grid-template-columns: 5.5em 1fr; gap: 2px 8px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  .bb-bars { display: block; }
+  .bb-bar { display: block; height: 14px; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bb-bar + .bb-bar { margin-top: 2px; }
+  .bb-bar.bud, .bb-box.bud { background: var(--text-2); }
+  .bb-bar.exe, .bb-box.exe { background: var(--s1); }
+  .bb-v { grid-column: 2; color: var(--text-2); font-size: 13px; }
+  .bb-v strong { color: var(--text); }
+  .bb-legend { font-size: 13px; color: var(--text-2); margin: 0; }
+  .bb-box { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+</style>

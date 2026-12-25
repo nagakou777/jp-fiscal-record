@@ -1,0 +1,20 @@
+# 本サイトの分類。公式の分類ではない。
+# 事例の YAML の category はここの id から選ぶ。label が画面の表示名。
+- { id: p1-extended,            side: tax,      label: 期限付きで導入され、延長・恒久化された税 }
+- { id: p2-purpose-changed,     side: tax,      label: 目的・使途が変わった税 }
+- { id: p3-base-rate,           side: tax,      label: 基幹税の税率改定 }
+- { id: p4-deduction-insurance, side: tax,      label: 控除・保険料の変化による負担の増減 }
+- { id: p5-revenue-composition, side: tax,      label: 税目別の税収構成比の推移 }
+- { id: p6-tax-and-benefit,     side: tax,      label: 増税・減税と給付を組み合わせた政策 }
+- { id: p7-claim-vs-result,     side: tax,      label: 導入時の政府説明と実施結果の比較 }
+- { id: p8-special-measures,    side: tax,      label: 租税特別措置 }
+- { id: p9-tax-on-tax,          side: tax,      label: 他の税を含む価格にかかる税 }
+- { id: p10-forecast-vs-actual, side: tax,      label: 税収の見積もりと実績 }
+- { id: p11-burden-ratio,       side: tax,      label: 国民負担率の推移 }
+- { id: p12-flow,               side: spending, label: お金の流れ（一般会計） }
+- { id: p13-benefits,           side: spending, label: 給付金の歴史 }
+- { id: p14-off-budget,         side: spending, label: 当初予算の外のお金（補正予算・予備費・基金） }
+- { id: p15-price-subsidy,      side: spending, label: 価格補助金 }
+- { id: p16-outsourcing,        side: spending, label: 公的機関から指摘を受けた委託・再委託 }
+- { id: p17-rs-link,            side: spending, label: 行政事業レビューのデータとの結びつけ }
+- { id: p18-scope-widened,      side: spending, label: 使途・対象が当初の説明より広がった支出 }

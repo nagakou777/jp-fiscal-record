@@ -1,0 +1,131 @@
+id: social-insurance-rise
+title: 厚生年金の保険料率の引き上げと上限の固定
+summary: 2004年の年金改革で、厚生年金の保険料率は2004年10月から毎年0.354%ずつ（最後の2017年は0.118%）引き上げられ、2017年9月に18.3%で固定された。2026年度からは医療保険料に子ども・子育て支援金が加わった
+summary_source_ids: [s1, s2, s5]
+side: tax
+category: [p4-deduction-insurance, p7-claim-vs-result]
+tax_type: 社会保険料 / 厚生年金保険料
+status: 継続中
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    2004年、厚生労働大臣は、改正法で保険料水準の上限を2017年以降18.3%で固定し、マクロ経済スライドで給付水準を調整していくと説明した。
+    給付水準は現役世代の収入の50%を上回る水準を維持するとし、維持できないおそれがある場合は、給付と負担のあり方を改めて検討して法改正で措置するとした。
+  source_ids: [s2]
+current_state:
+  text: |-
+    厚生年金の保険料率は、2017年9月分以後、千分の183.00（18.3%、労使の合計）で、2026年12月時点の厚生年金保険法第81条第4項も同じ。
+    医療保険では、2026年度から子ども・子育て支援金が保険料に上乗せされている（事例「子ども・子育て支援金」）。
+    中小企業の従業員などが入る協会けんぽの健康保険料率（労使の合計、全国平均）は、2012年度から10.00%が続き、2026年度に9.9%へ下がった。同じ年度に子ども・子育て支援金（0.23%）の上乗せが始まったので、合わせると10.13%になる。
+    保険局長は「三十四年ぶり」の引き下げと答弁した（2003年にも8.5%から8.2%へ下がっているが、これは月給と賞与を合わせた額に保険料をかける総報酬制を入れたのと同じ改正で決まった率で、前の率とそのまま比べられない）。40〜64歳の人にかかる介護保険料率は、2000年度の0.60%から、2026年度は1.62%。
+    健康保険料率と介護保険料率の推移は、「税率の推移」のページに図と表で載せている。
+  as_of: "2026-12-08"
+  source_ids: [s1, s5, s7, s8, s9, s10]
+government_rationale:
+  text: |-
+    厚生労働大臣は、上限の18.3%は様々な意見を聞きながら決めたもので、50%を上回る給付水準を維持するには、経済の活性化や次世代の育成支援に全力で取り組む必要があると答弁した。
+  source_ids: [s2]
+criticisms:
+  - text: |-
+      2004年の国会で、保険料の上限を決める一方で給付の下限も保障するのは、確定給付と確定拠出が混在しているとの指摘があった。
+      厚生労働省の試算では、最悪のケースで給付は現役世代の収入の45%にとどまるとも指摘された。
+    source_ids: [s3]
+  - text: |-
+      2015年の国会で、協会けんぽの平均保険料率がリーマン・ショックのあと8.2%から10%に上がり、中小企業の従業員に重い負担になっている、との指摘があった。
+    source_ids: [s4]
+timeline:
+  - date: "2004-06-03"
+    event: 厚生労働大臣が国会で、保険料水準を2017年以降18.3%で固定すると説明
+    source_ids: [s2]
+  - date: "2004-10"
+    event: 厚生年金の保険料率 13.934%（以後毎年9月に0.354%ずつ、最後の2017年は0.118%引き上げ）
+    source_ids: [s1]
+  - date: "2017-09"
+    event: 厚生年金の保険料率が18.3%になり、以後固定
+    source_ids: [s1]
+  - date: "FY2026"
+    event: 医療保険料に子ども・子育て支援金が加わった
+    source_ids: [s5]
+legal_basis:
+  - law_id: 329AC0000000115
+    law_title: 厚生年金保険法
+    law_number: 昭和二十九年法律第百十五号
+    article: 第81条第4項
+    role: 税率
+    revisions: []
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 厚生年金保険法 2026年12月1日施行の版（第81条第4項の保険料率の表）
+    date: "2026-12-01"
+    url: https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 厚生労働委員会 2004年6月3日 厚生労働大臣の答弁
+    date: "2004-06-03"
+    url: https://kokkai.ndl.go.jp/txt/115914260X02220040603/25
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2004年6月4日 議員の質疑
+    date: "2004-06-04"
+    url: https://kokkai.ndl.go.jp/txt/115915254X02720040604/25
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2015年4月14日 議員の質疑
+    date: "2015-04-14"
+    url: https://kokkai.ndl.go.jp/txt/118905254X01520150414/49
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 子ども・子育て支援法（平成24年法律第65号）2026年10月1日施行の版（第71条の3）
+    date: "2026-10-01"
+    url: https://laws.e-gov.go.jp/law/424AC0000000065/20261001_507AC0000000087
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 公的機関
+    publisher: 全国健康保険協会
+    title: 「保険料率の変遷」（協会けんぽ（政府管掌健康保険）の健康保険料率等の推移）。2024年7月3日に Internet Archive に保存された版
+    date: "2024-07-03"
+    url: https://web.archive.org/web/20240703034313/https://www.kyoukaikenpo.or.jp/g7/cat330/hokenryouritunohennsenn/
+    accessed: "2026-12-08"
+    archive_url: https://web.archive.org/web/20240703034313/https://www.kyoukaikenpo.or.jp/g7/cat330/hokenryouritunohennsenn/
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 厚生労働委員会 2026年5月14日 厚生労働省保険局長の答弁
+    date: "2026-05-14"
+    url: https://kokkai.ndl.go.jp/txt/122114260X00520260514/333
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s9
+    type: 公的機関
+    publisher: 全国健康保険協会
+    title: 協会けんぽの介護保険料率について
+    date: null
+    url: https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/002
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 厚生労働委員会 2002年6月25日 厚生労働大臣の趣旨説明（総報酬制の導入と政府管掌健康保険の保険料率 千分の82）
+    date: "2002-06-25"
+    url: https://kokkai.ndl.go.jp/txt/115414260X01420020625/3
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

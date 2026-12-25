@@ -1,0 +1,59 @@
+---
+// 事例一覧（税・支出の両方のページが使う）。本サイトの分類で絞り込める（分類は公式のものではない）。
+import Base from '../layouts/Base.astro';
+import { load, lastChecked, checkLabel } from '../lib/data.mjs';
+import { u } from '../lib/url.mjs';
+import HookCard from './HookCard.astro';
+const { side, title, lead } = Astro.props;
+const { cases, categories } = load();
+const tax = cases.filter((c) => c.side === side);
+const used = [...categories.values()].filter((c) => tax.some((t) => t.category.includes(c.id)));
+---
+<Base title={title} checkedLabel="載せている事例のうち、いちばん新しい確認日" lastChecked={lastChecked(tax.map((c) => c.last_checked))}>
+  <h1>{title}</h1>
+  <p class="lead">{lead}（{tax.length}件）</p>
+  <slot />
+  <fieldset class="filter">
+    <legend>分類で絞り込む<span class="fnote">（本サイトの分類。公式のものではありません）</span></legend>
+    <div class="chips">
+      <label><input type="radio" name="cat" value="" checked /><span>すべて</span></label>
+      {used.map((c) => <label><input type="radio" name="cat" value={c.id} /><span>{c.label}</span></label>)}
+    </div>
+  </fieldset>
+  <ul class="cards case-list">
+    {tax.map((c) => (
+      <li data-cats={c.category.join(' ')}>
+        <h3><a href={u(`/${side}/cases/${c.id}/`)}>{c.title}</a></h3>
+        {c.hook && <HookCard c={c} mode="compact" />}
+        <p>{c.summary}</p>
+        <p>
+          <span class="st">{c.status}</span>
+          <span class="vf">{checkLabel(c).ok ? <span class="ok-mark">✓</span> : '? '} {checkLabel(c).text}{checkLabel(c).partial && '・一部未確認'}</span>
+        </p>
+      </li>
+    ))}
+  </ul>
+  <script>
+    const items = document.querySelectorAll<HTMLElement>('.case-list > li');
+    for (const r of document.querySelectorAll<HTMLInputElement>('input[name="cat"]')) {
+      r.addEventListener('change', () => {
+        for (const li of items) li.hidden = Boolean(r.value) && !li.dataset.cats!.split(' ').includes(r.value);
+      });
+    }
+  </script>
+</Base>
+<style>
+  /* 状態は塗りつぶし、確認状況は小さな文字（事例のページの見出しの下と同じ形） */
+  .st { background: var(--text); color: var(--bg); font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 4px; margin-right: 8px; }
+  .vf { font-size: 12px; color: var(--text-2); }
+  .ok-mark { color: var(--s3); font-weight: 700; }
+  .filter { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; } /* fieldset は既定で中身の幅より縮まず、スマホでページが横にはみ出すため */
+  .filter legend { font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 6px; }
+  .fnote { font-weight: 400; color: var(--text-2); font-size: 12px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .chips label { flex: none; position: relative; } /* 見えない input を枠の中に置く（無いと input がページの右へはみ出す） */
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span { display: inline-block; font-size: 13px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; cursor: pointer; }
+  .chips input:checked + span { background: var(--s1); border-color: var(--s1); color: #fff; }
+  .chips input:focus-visible + span { outline: 2px solid var(--s1); outline-offset: 2px; }
+</style>

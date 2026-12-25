@@ -1,0 +1,6 @@
+---
+// 本文の後ろに出典の番号を付ける（[1][2]）。番号はその事例の sources の並び順。
+interface Props { ids: string[]; order: string[] }
+const { ids, order } = Astro.props;
+---
+{ids.length > 0 && <sup class="cite">{ids.map((id) => <a href={`#src-${id}`}>[{order.indexOf(id) + 1}]</a>)}</sup>}

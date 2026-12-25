@@ -1,0 +1,297 @@
+---
+// 手取り・負担比較の計算機。計算はブラウザの中だけ（src/lib/calc.mjs）。入力値は外に送らない。
+// パラメータは data/params/（src/lib/params.mjs で読む）。年を足すと、比較年の選択肢に自動で出る。
+// 画面の文言を変えたいときはこのファイル、計算を変えたいときは calc.mjs。
+import Base from '../layouts/Base.astro';
+import { load } from '../lib/data.mjs';
+import { loadCalcParams, loadHouseholdSpending, loadWageGrowth } from '../lib/params.mjs';
+import { u } from '../lib/url.mjs';
+
+const { datasets } = load();
+const years = loadCalcParams();
+const yearList = Object.keys(years).sort();
+const prefectures = Object.keys(years[yearList.at(-1)].healthRates);
+
+// 年ごとに使った出典（パラメータの source を集める）
+function sourcesOf(p) {
+  const ids = new Set();
+  (function walk(o) {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== 'object') return;
+    for (const id of o.source ?? []) ids.add(id);
+    Object.values(o).forEach(walk);
+  })(p);
+  return [...ids].map((id) => datasets.get(id)).filter(Boolean);
+}
+const wageGrowth = loadWageGrowth();
+const household = loadHouseholdSpending();
+// 消費税の概算に使った家計調査の出典（年ごと）
+const householdSources = (p: any) => [...new Set(household.filter((r) => Number(r.survey_year) === Number(p.consumption_tax?.survey_year)).flatMap((r) => [r.source_id, r.boundary_source_id]))].map((id) => datasets.get(id)).filter(Boolean);
+const wageSrc = datasets.get('ds-mhlw-maikin-long-term-t7');
+const bundle = Object.fromEntries(yearList.map((y) => [y, { params: years[y].params, grades: years[y].grades, healthRates: years[y].healthRates }]));
+---
+<Base title="手取り・負担の計算機（概算）" lastChecked="2026-12-24" description="年収と家族の条件から、所得税・住民税・社会保険料を年ごとに概算し、過去の年と比べます。">
+  <h1>手取り・負担の計算機（概算）</h1>
+  <p class="lead">同じ年収・同じ家族の条件で、年ごとの制度（控除・税率・保険料率）を当てはめると、税と社会保険料がどう変わるかを比べます。</p>
+  <p class="note"><strong>概算であり、個別の税額の計算には使えません。</strong>入力した値はこのページの中だけで計算し、外部には送りません。</p>
+
+  <form id="calc" class="calc-form">
+    <fieldset>
+      <legend>あなたの条件</legend>
+      <label>年収（額面、円）<input name="income" type="number" inputmode="numeric" min="0" step="10000" value="5000000" required></label>
+      <div class="presets" role="group" aria-label="年収をボタンで選ぶ">
+        {[3000000, 5000000, 7000000, 10000000].map((v) => <button type="button" data-income={v}>{(v / 10000).toLocaleString('ja-JP')}万円</button>)}
+      </div>
+      <label>働き方
+        <select name="work"><option value="employee">会社員（協会けんぽ）</option><option value="self">自営業</option></select>
+      </label>
+      <label>年齢（その年の12月31日時点）<input name="age" type="number" min="18" max="100" value="35"></label>
+      <label>都道府県（協会けんぽの料率に使う）
+        <select name="prefecture">{prefectures.map((p) => <option selected={p === '東京都'}>{p}</option>)}</select>
+      </label>
+      <label class="self-only" hidden>国民健康保険料（年額、円。市区町村の通知の額を入れる）<input name="nhi" type="number" min="0" step="1000" value="0"></label>
+    </fieldset>
+    <fieldset>
+      <legend>家族</legend>
+      <label class="inline"><input name="hasSpouse" type="checkbox"> 配偶者がいる</label>
+      <label class="spouse-only" hidden>配偶者の給与収入（年額、円）<input name="spouseIncome" type="number" min="0" step="10000" value="0"></label>
+      <label>子どもの年齢（12月31日時点。カンマで区切る。例：3, 17）<input name="children" type="text" inputmode="numeric" value=""></label>
+    </fieldset>
+    <fieldset>
+      <legend>比べる年</legend>
+      {yearList.map((y) => <label class="inline"><input type="checkbox" name="years" value={y} checked> {years[y].params.label}</label>)}
+      <p class="hint">入力した年収は、選んだ年のうち一番新しい年の年収として扱います。</p>
+      <label class="inline"><input type="radio" name="mode" value="nominal" checked> 同じ名目の年収で比べる</label>
+      <label class="inline"><input type="radio" name="mode" value="wage"> 賃金の伸びを反映した年収で比べる</label>
+      <p class="hint">賃金の伸びは、厚生労働省「毎月勤労統計調査」の現金給与総額（事業所規模5人以上、調査産業計）の年平均の前年比をつないだものです（{wageGrowth[0].year}〜{wageGrowth.at(-1).year}年）。{wageGrowth.at(-1).year}年より後の伸びは入れていません。出典：<a href={wageSrc.url}>{wageSrc.name}</a>（{wageSrc.publisher}、{wageSrc.accessed} 取得）</p>
+    </fieldset>
+  </form>
+
+  <p class="share-calc"><button type="button" id="copyLink">この条件のリンクをコピー</button><span class="hint">条件はリンクの「#」の後ろに入るだけで、サーバーには送られません。</span></p>
+
+  <section aria-live="polite">
+    <h2>結果</h2>
+    <div id="bars" class="bars"></div>
+    <div class="table-wrap"><table id="result"><caption class="sr-only">年ごとの税・社会保険料（年額、円）</caption></table></div>
+    <p id="diff" class="note" hidden></p>
+    <p id="error" class="note" hidden></p>
+  </section>
+
+  <h2>この計算でしていないこと</h2>
+  <ul class="note-list">
+    <li>賞与（ボーナス）は無いものとして、年収÷12を毎月の給与として保険料を計算しています。</li>
+    <li>健康保険は協会けんぽだけです。健康保険組合・共済組合の料率は扱っていません。自営業の国民健康保険料は市区町村で大きく違うので、入力した額をそのまま使います。</li>
+    <li>住民税は標準税率で計算しています。市区町村が独自に決めた税率、指定都市の税率の分け方、住民税がかからない所得の基準（市区町村ごとに違う）は入れていません。</li>
+    <li>配偶者は70歳未満、子どもには所得が無いものとしています。障害者控除・ひとり親控除・医療費控除・生命保険料控除・iDeCo・ふるさと納税・住宅ローン控除などは入れていません。</li>
+    <li>所得金額調整控除は、年収850万円を超え、23歳未満の子がいる場合の分を、2020年と2026年の所得税・住民税に入れています。本人や扶養親族が特別障害者の場合と、給与と年金の両方がある場合の分は入れていません。</li>
+    <li>児童手当・子ども手当などの給付は入れていません。2010年度の改正で16歳未満の扶養控除がなくなったのは、子ども手当の創設とあわせた見直しでした。控除と手当を合わせた手取りの比較にはなりません。</li>
+    <li>65歳以上の介護保険料（市区町村ごとに決まり、年金から引かれることが多い）と、75歳からの後期高齢者医療の保険料は入れていません。70歳以上は厚生年金の保険料がかかりませんが、この計算機では引いています。64歳までの人向けの計算です。</li>
+    <li>2000年は、賞与にかかる保険料の決まりが今と違います（月給と賞与に同じ率でかかるようになったのは2003年から）。賞与のある人では、2000年との差がこの計算と変わります。</li>
+    <li>2024年の定額減税のように1年だけの措置は、その年を比較年に入れたときだけ反映します（今の比較年には入っていません）。</li>
+    <li>2026年の給与所得控除は、令和8・9年の特例（給与収入220万円以下は74万円）を、所得税と住民税の両方に入れています（住民税の所得は、所得税の計算の例によるため）。</li>
+    <li><strong>消費税の概算</strong>は、あなたの支出ではなく、総務省「家計調査」の二人以上の世帯の平均です。入力した年収を世帯の年間収入とみなして、年間収入の五分位（5つの階級）のどれに入るかを選び、その階級の平均の消費支出から逆算しています。単身の人や、支出の多い・少ない世帯では大きく違います。</li>
+    <li>消費税の概算では、家賃地代・保健医療サービス・授業料等・こづかい（使途不明）・交際費（贈与金を含む）・仕送り金を、消費税がかからない、またはかかるか分からない支出として除きました。軽減税率（8%）は「食料から酒類と外食を除いた額」に当てはめ、それ以外は標準税率です。新聞や持ち帰りの扱いなど細かい違いは入れていません。</li>
+  </ul>
+
+  <h2>年ごとの決め方と出典</h2>
+  {yearList.map((y) => {
+    const p = years[y].params;
+    return (
+      <section>
+        <h3>{p.label}</h3>
+        <ul class="note-list">
+          <li>所得税：{p.basis.income_tax}</li>
+          <li>住民税：{p.basis.resident_tax}</li>
+          <li>社会保険料：{p.basis.social_insurance}</li>
+          {p.consumption_tax && <li>消費税の概算：{p.consumption_tax.survey_year}年の家計調査と、税率{p.consumption_tax.standard_pct}%{p.consumption_tax.reduced_pct != null ? `（軽減税率${p.consumption_tax.reduced_pct}%）` : '（軽減税率は無い）'}。{p.consumption_tax.note}</li>}
+          {[...(p.income_tax.assumptions ?? []), ...(p.resident_tax.assumptions ?? [])].map((a) => <li><strong>仮定：</strong>{a}</li>)}
+          {p.social_insurance.employee.health.no_grades && <li><strong>仮定：</strong>{p.social_insurance.employee.health.note}</li>}
+          {!p.consumption_tax && <li>消費税の概算：この年の家計調査の表をまだ取り込んでいないので出していません。</li>}
+        </ul>
+        <ol class="sources">
+          {[...sourcesOf(p), ...householdSources(p)].map((d) => <li><a href={d.url}>{d.name}</a>（{d.publisher}、{d.accessed} 取得）{d.processing ? `：${d.processing}` : ''}</li>)}
+        </ol>
+      </section>
+    );
+  })}
+  <p>数値の一覧は <a href={u('/data-status/')}>データ取込状況</a>、元の値は リポジトリの <code>data/params/</code> にあります。</p>
+
+  <script type="application/json" id="calc-params" set:html={JSON.stringify(bundle)}></script>
+  <script type="application/json" id="wage-growth" set:html={JSON.stringify(wageGrowth)}></script>
+  <script type="application/json" id="household" set:html={JSON.stringify(household)}></script>
+</Base>
+
+<script>
+  import { calculate, consumptionTaxEstimate, wageFactor } from '../lib/calc.mjs';
+  const HOUSEHOLD = JSON.parse(document.getElementById('household')!.textContent!);
+  const WAGE = JSON.parse(document.getElementById('wage-growth')!.textContent!);
+  const DATA = JSON.parse(document.getElementById('calc-params')!.textContent!);
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const table = document.getElementById('result') as HTMLTableElement;
+  const diffEl = document.getElementById('diff')!;
+  const barsEl = document.getElementById('bars')!;
+  // 年ごとの積み上げ棒（年収＝100%）。数値は下の表と同じ計算結果。色に加えて、下の文字でも区別する
+  const PARTS = [
+    { key: 'it', label: '所得税', cls: 's1' }, { key: 'rt', label: '住民税', cls: 's2' },
+    { key: 'ins', label: '社会保険料', cls: 's3' }, { key: 'take', label: '手取り', cls: 'take' },
+  ];
+  const man = (n: number) => `${(n / 10000).toFixed(1)}万円`;
+  function renderBars(ys: string[], res: any[]) {
+    barsEl.innerHTML = ys.map((y, i) => {
+      const r = res[i];
+      if (r.total == null || !r.income) return `<div class="bar-year"><div class="by-label">${DATA[y].params.label}</div><p class="hint">計算できない項目があるので、棒は出していません。</p></div>`;
+      const v: Record<string, number> = { it: r.incomeTax.total, rt: r.residentTax.total, ins: r.insurance.total, take: r.takeHome };
+      const seg = PARTS.map((p) => `<span class="seg ${p.cls}" style="width:${(v[p.key] / r.income) * 100}%"></span>`).join('');
+      const txt = PARTS.map((p) => `<li><span class="sw ${p.cls}"></span>${p.label} ${man(v[p.key])}（${((v[p.key] / r.income) * 100).toFixed(1)}%）</li>`).join('');
+      return `<div class="bar-year"><div class="by-label">${DATA[y].params.label}<span class="by-inc">年収 ${man(r.income)}</span></div>
+        <div class="stack" role="img" aria-label="${DATA[y].params.label}：${PARTS.map((p) => `${p.label} ${man(v[p.key])}`).join('、')}">${seg}</div><ul class="by-txt">${txt}</ul></div>`;
+    }).join('') + '<p class="hint">棒の長さは年収を100%としたときの割合です。数値は下の表と同じで、出典は下の「年ごとの決め方と出典」にあります。</p>';
+  }
+  const errEl = document.getElementById('error')!;
+  const yen = (n: number | null) => (n == null ? '計算できない' : `${Math.round(n).toLocaleString('ja-JP')}`);
+  const pct = (n: number | null) => (n == null ? '―' : `${(n * 100).toFixed(1)}%`);
+  const signed = (n: number) => `${n > 0 ? '＋' : n < 0 ? '−' : '±'}${yen(Math.abs(n))}円`;
+
+  function readInput() {
+    const f = new FormData(form);
+    const num = (k: string) => Number(f.get(k) || 0);
+    const children = String(f.get('children') || '').split(/[,、，\s]+/).filter(Boolean).map(Number).filter((n) => Number.isFinite(n) && n >= 0);
+    return {
+      income: num('income'), work: String(f.get('work')), age: num('age'), prefecture: String(f.get('prefecture')),
+      nhiAnnual: num('nhi'), spouse: { has: f.get('hasSpouse') === 'on', income: num('spouseIncome') }, children,
+      years: f.getAll('years').map(String),
+      mode: String(f.get('mode') || 'nominal'),
+    };
+  }
+
+  function render() {
+    const input = readInput();
+    form.querySelectorAll<HTMLElement>('.self-only').forEach((e) => (e.hidden = input.work !== 'self'));
+    form.querySelectorAll<HTMLElement>('.spouse-only').forEach((e) => (e.hidden = !input.spouse.has));
+    errEl.hidden = true;
+    const ys = input.years.sort();
+    if (!ys.length) { table.innerHTML = ''; barsEl.innerHTML = ''; diffEl.hidden = true; return; }
+    // 賃金の伸びを反映するときは、一番新しい年の年収を、各年の水準に直す（年収 ÷ 倍率、1万円未満は四捨五入）
+    const latest = Number(ys.at(-1));
+    const incomeFor = (y: string) => {
+      if (input.mode !== 'wage') return input.income;
+      const { factor } = wageFactor(WAGE, Number(y), latest);
+      return factor ? Math.round(input.income / factor / 10000) * 10000 : null;
+    };
+    const res = ys.map((y) => {
+      const d = DATA[y];
+      const rate = d.healthRates[input.prefecture];
+      const income = incomeFor(y);
+      const ct = d.params.consumption_tax ? consumptionTaxEstimate(d.params.consumption_tax, HOUSEHOLD, income ?? 0) : null;
+      return { ...calculate(d.params, d.grades, rate, { ...input, income: income ?? 0 }), income, ct };
+    });
+    // 保険料の行の並び（どの年にも無い行は出さない）
+    const ORDER = ['health', 'care', 'child_support', 'pension', 'employment', 'national_pension', 'nhi'];
+    const keys = new Map<string, string>();
+    for (const k of ORDER) for (const r of res) { const i = r.insurance.items.find((x: any) => x.key === k); if (i && !keys.has(k)) keys.set(k, i.label); }
+    const row = (label: string, vals: string[], cls = '') => `<tr class="${cls}"><th scope="row">${label}</th>${vals.map((v) => `<td class="num">${v}</td>`).join('')}</tr>`;
+    let h = `<thead><tr><th scope="col"></th>${ys.map((y) => `<th scope="col" class="num">${DATA[y].params.label}</th>`).join('')}</tr></thead><tbody>`;
+    h += row('年収（計算に使った額）', res.map((r) => yen(r.income)));
+    h += row('所得税（復興特別所得税を含む）', res.map((r) => yen(r.incomeTax.total)));
+    h += row('住民税', res.map((r) => yen(r.residentTax.total)));
+    for (const [k, label] of keys) h += row(label, res.map((r) => { const i = r.insurance.items.find((x: any) => x.key === k); return i ? yen(i.amount) : '―'; }));
+    h += row('合計', res.map((r) => yen(r.total)), 'total');
+    h += row('手取り', res.map((r) => yen(r.takeHome)), 'total');
+    h += row('負担率（合計÷年収）', res.map((r) => pct(r.burdenRate)));
+    // 消費税は家計調査の平均から出した参考の値なので、合計とは分けて出す
+    h += `<tr class="ref-head"><th scope="row" colspan="${ys.length + 1}">参考：消費税の概算（家計調査の平均の支出から）</th></tr>`;
+    h += row('消費税（年間、国＋地方）', res.map((r) => (r.ct ? yen(r.ct.annual) : '―')));
+    h += row('使った家計調査', res.map((r) => (r.ct ? `${r.ct.surveyYear}年・第${'ⅠⅡⅢⅣⅤ'[r.ct.quintile - 1]}五分位` : '―')));
+    h += row('負担率（消費税の概算を含む）', res.map((r) => (r.ct && r.total != null && r.income ? pct((r.total + r.ct.annual) / r.income) : '―')));
+    h += `</tbody>`;
+    table.innerHTML = h;
+    renderBars(ys, res);
+    const notes = res.flatMap((r) => r.unavailable.map((u: string) => `${DATA[String(r.year)].params.label}：${u}。`));
+    errEl.textContent = notes.join(' ');
+    errEl.hidden = !notes.length;
+    if (res.length >= 2) {
+      const a = res[0], b = res.at(-1)!;
+      const parts = [
+        `所得税 ${signed(b.incomeTax.total - a.incomeTax.total)}`,
+        `住民税 ${signed(b.residentTax.total - a.residentTax.total)}`,
+        `社会保険料 ${signed(b.insurance.total - a.insurance.total)}`,
+      ];
+      diffEl.textContent = a.total == null || b.total == null
+        ? '計算できない年があるので、差は出していません（下の「年ごとの決め方と出典」を見てください）。'
+        : `${DATA[ys[0]].params.label}→${DATA[ys.at(-1)!].params.label}：合計 ${signed(b.total - a.total)}（${parts.join('、')}）。${input.mode === 'wage' ? `賃金の伸びを反映した年収（${yen(a.income)}円→${yen(b.income)}円）で比べています。負担率の差も見てください。` : '同じ名目の年収で比べています。'}`;
+      diffEl.hidden = false;
+    } else diffEl.hidden = true;
+  }
+  form.addEventListener('input', render);
+
+  // 年収のボタン（参考：税金の使い道マップ）。押すと年収の欄に入れて計算し直す
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.presets button')) {
+    btn.addEventListener('click', () => {
+      (form.elements.namedItem('income') as HTMLInputElement).value = btn.dataset.income!;
+      render();
+    });
+  }
+
+  // 条件をリンクにする（参考：yosan.org）。URL の # の後ろに入れるので、ページを開いてもサーバーには送られない。
+  // 項目を足したら FIELDS にも足す。
+  const FIELDS = ['income', 'work', 'age', 'prefecture', 'nhi', 'spouseIncome', 'children', 'mode'];
+  function toHash() {
+    const f = new FormData(form); const q = new URLSearchParams();
+    for (const k of FIELDS) { const v = f.get(k); if (v != null && v !== '') q.set(k, String(v)); }
+    if (f.get('hasSpouse') === 'on') q.set('hasSpouse', '1');
+    q.set('years', f.getAll('years').join('.'));
+    return q.toString();
+  }
+  function fromHash() {
+    if (location.hash.length < 2) return;
+    const q = new URLSearchParams(location.hash.slice(1));
+    for (const k of FIELDS) {
+      if (!q.has(k)) continue;
+      const el = form.elements.namedItem(k);
+      if (el instanceof RadioNodeList) { for (const r of el as any) r.checked = r.value === q.get(k); }
+      else if (el) (el as HTMLInputElement).value = q.get(k)!;
+    }
+    (form.elements.namedItem('hasSpouse') as HTMLInputElement).checked = q.get('hasSpouse') === '1';
+    if (q.has('years')) { const ys = q.get('years')!.split('.'); for (const c of form.querySelectorAll<HTMLInputElement>('input[name="years"]')) c.checked = ys.includes(c.value); }
+  }
+  const copyBtn = document.getElementById('copyLink') as HTMLButtonElement;
+  copyBtn.addEventListener('click', async () => {
+    const url = `${location.origin}${location.pathname}#${toHash()}`;
+    try { await navigator.clipboard.writeText(url); copyBtn.textContent = 'コピーしました'; }
+    catch { copyBtn.textContent = 'コピーできませんでした'; }
+    setTimeout(() => (copyBtn.textContent = 'この条件のリンクをコピー'), 2000);
+  });
+  fromHash();
+  render();
+</script>
+
+<style>
+  .calc-form fieldset { border: 1px solid var(--rule); border-radius: 8px; margin: 0 0 12px; padding: 8px 14px 12px; }
+  .calc-form legend { font-weight: 700; padding: 0 4px; }
+  .calc-form label { display: block; margin: 8px 0; font-size: 15px; }
+  .calc-form label.inline { display: inline-block; margin-right: 16px; }
+  /* hidden の欄（自営業だけ・配偶者がいるときだけの欄）を、上の display の指定より優先して隠す */
+  .calc-form [hidden] { display: none; }
+  .calc-form input[type="number"], .calc-form input[type="text"], .calc-form select { display: block; margin-top: 2px; font-size: 16px; padding: 6px 8px; width: 100%; max-width: 320px; box-sizing: border-box; background: var(--bg); color: var(--text); border: 1px solid var(--rule); border-radius: 6px; }
+  #result tr.total th, #result tr.total td { font-weight: 700; }
+  #result tr.ref-head th { padding-top: 16px; font-size: 13px; color: var(--text-2); font-weight: 600; text-align: left; }
+  .hint { font-size: 13px; color: var(--text-2); margin: 4px 0; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 8px; }
+  .presets button, .share-calc button { font-size: 14px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); cursor: pointer; }
+  .share-calc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+</style>
+<style is:global>
+  /* 計算機の積み上げ棒（JavaScript で作る要素なので global にする。#bars の中だけに効く） */
+  .bars { margin-bottom: 16px; }
+  #bars .bar-year { margin: 10px 0 14px; }
+  #bars .by-label { font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+  #bars .by-inc { font-weight: 400; color: var(--text-2); font-size: 14px; }
+  #bars .stack { display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 2px; margin: 4px 0; }
+  #bars .stack .seg { display: block; height: 100%; }
+  #bars .s1 { background: var(--s1); }
+  #bars .s2 { background: var(--s2); }
+  #bars .s3 { background: var(--s3); }
+  #bars .take { background: var(--surface); border: 1px solid var(--rule); box-sizing: border-box; }
+  #bars .by-txt { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2px 12px; font-size: 13px; }
+  #bars .by-txt .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+</style>

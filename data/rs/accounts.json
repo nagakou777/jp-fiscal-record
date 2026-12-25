@@ -1,0 +1,419 @@
+[
+ {
+  "account": "子ども・子育て支援特別会計/子ども・子育て支援勘定",
+  "cases": [
+   "childcare-support-levy"
+  ],
+  "years": [
+   {
+    "budget_year": 2025,
+    "projects": 5,
+    "total": 4705778664000,
+    "executed": 4428440229041,
+    "review_years": [
+     2026
+    ],
+    "top": [
+     {
+      "id": "6494",
+      "name": "児童手当等交付金に必要な経費",
+      "ministry": "こども家庭庁",
+      "total": 2166584734000,
+      "executed": 2002319121000
+     },
+     {
+      "id": "6486",
+      "name": "子どものための教育・保育給付に必要な経費",
+      "ministry": "こども家庭庁",
+      "total": 1979493074000,
+      "executed": 1898965032041
+     },
+     {
+      "id": "6487",
+      "name": "仕事・子育て両立支援事業",
+      "ministry": "こども家庭庁",
+      "total": 238460709000,
+      "executed": 238260988000
+     },
+     {
+      "id": "6498",
+      "name": "地域子ども・子育て支援に必要な経費",
+      "ministry": "こども家庭庁",
+      "total": 237390198000,
+      "executed": 216929115000
+     },
+     {
+      "id": "20284",
+      "name": "妊婦のための支援給付費",
+      "ministry": "こども家庭庁",
+      "total": 83849949000,
+      "executed": 71965973000
+     }
+    ]
+   },
+   {
+    "budget_year": 2026,
+    "projects": 6,
+    "total": 4656445776000,
+    "executed": null,
+    "review_years": [
+     2026
+    ],
+    "top": [
+     {
+      "id": "6494",
+      "name": "児童手当等交付金に必要な経費",
+      "ministry": "こども家庭庁",
+      "total": 2097344349000,
+      "executed": null
+     },
+     {
+      "id": "6486",
+      "name": "子どものための教育・保育給付に必要な経費",
+      "ministry": "こども家庭庁",
+      "total": 1963977925000,
+      "executed": null
+     },
+     {
+      "id": "6487",
+      "name": "仕事・子育て両立支援事業",
+      "ministry": "こども家庭庁",
+      "total": 246615603000,
+      "executed": null
+     },
+     {
+      "id": "6498",
+      "name": "地域子ども・子育て支援に必要な経費",
+      "ministry": "こども家庭庁",
+      "total": 233779331000,
+      "executed": null
+     },
+     {
+      "id": "20284",
+      "name": "妊婦のための支援給付費",
+      "ministry": "こども家庭庁",
+      "total": 79846383000,
+      "executed": null
+     },
+     {
+      "id": "21873",
+      "name": "乳児等のための支援給付交付金",
+      "ministry": "こども家庭庁",
+      "total": 34882185000,
+      "executed": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "account": "子ども・子育て支援特別会計/育児休業等給付勘定",
+  "cases": [
+   "childcare-support-levy"
+  ],
+  "years": [
+   {
+    "budget_year": 2025,
+    "projects": 2,
+    "total": 973954239000,
+    "executed": 870042483720,
+    "review_years": [
+     2026
+    ],
+    "top": [
+     {
+      "id": "2617",
+      "name": "失業等給付費等",
+      "ministry": "厚生労働省",
+      "total": 967388166000,
+      "executed": 864485366065
+     },
+     {
+      "id": "2519",
+      "name": "ハローワークシステム運営費",
+      "ministry": "厚生労働省",
+      "total": 6566073000,
+      "executed": 5557117655
+     }
+    ]
+   },
+   {
+    "budget_year": 2026,
+    "projects": 2,
+    "total": 976056177000,
+    "executed": null,
+    "review_years": [
+     2026
+    ],
+    "top": [
+     {
+      "id": "2617",
+      "name": "失業等給付費等",
+      "ministry": "厚生労働省",
+      "total": 968285840000,
+      "executed": null
+     },
+     {
+      "id": "2519",
+      "name": "ハローワークシステム運営費",
+      "ministry": "厚生労働省",
+      "total": 7770337000,
+      "executed": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "account": "東日本大震災復興特別会計/",
+  "cases": [
+   "reconstruction-income-tax"
+  ],
+  "years": [
+   {
+    "budget_year": 2024,
+    "projects": 134,
+    "total": 480221185335,
+    "executed": 351210092692,
+    "review_years": [
+     2025
+    ],
+    "top": [
+     {
+      "id": "650",
+      "name": "中間貯蔵関連事業",
+      "ministry": "復興庁",
+      "total": 93259924000,
+      "executed": 69814029000
+     },
+     {
+      "id": "500",
+      "name": "福島再生加速化交付金",
+      "ministry": "復興庁",
+      "total": 72155555000,
+      "executed": 56899580000
+     },
+     {
+      "id": "651",
+      "name": "特定復興再生拠点整備事業",
+      "ministry": "復興庁",
+      "total": 43199747000,
+      "executed": 27163920000
+     },
+     {
+      "id": "662",
+      "name": "東日本大震災災害公営住宅家賃対策補助事業",
+      "ministry": "復興庁",
+      "total": 22557057000,
+      "executed": 22171265000
+     },
+     {
+      "id": "19956",
+      "name": "漁業・養殖業復興支援事業",
+      "ministry": "復興庁",
+      "total": null,
+      "executed": 19922499000
+     },
+     {
+      "id": "19701",
+      "name": "特定帰還居住区域整備事業",
+      "ministry": "復興庁",
+      "total": 46660603000,
+      "executed": 16145598000
+     },
+     {
+      "id": "649",
+      "name": "除去土壌等適正管理・原状回復等事業",
+      "ministry": "復興庁",
+      "total": 18921703000,
+      "executed": 15596365000
+     },
+     {
+      "id": "617",
+      "name": "自立・帰還支援雇用創出企業立地補助事業",
+      "ministry": "復興庁",
+      "total": 12180000000,
+      "executed": 12180000000
+     },
+     {
+      "id": "648",
+      "name": "放射性物質汚染廃棄物処理事業",
+      "ministry": "復興庁",
+      "total": 22188470128,
+      "executed": 11523669000
+     },
+     {
+      "id": "638",
+      "name": "社会資本整備総合交付金（復興）",
+      "ministry": "復興庁",
+      "total": 23339792000,
+      "executed": 11371531000
+     }
+    ]
+   },
+   {
+    "budget_year": 2025,
+    "projects": 123,
+    "total": 498246646446,
+    "executed": 361205530255,
+    "review_years": [
+     2025,
+     2026
+    ],
+    "top": [
+     {
+      "id": "650",
+      "name": "中間貯蔵関連事業",
+      "ministry": "復興庁",
+      "total": 98374088000,
+      "executed": 77560985483
+     },
+     {
+      "id": "500",
+      "name": "福島再生加速化交付金",
+      "ministry": "復興庁",
+      "total": 68816339000,
+      "executed": 52677655000
+     },
+     {
+      "id": "19701",
+      "name": "特定帰還居住区域整備事業",
+      "ministry": "復興庁",
+      "total": 69632421000,
+      "executed": 38986008000
+     },
+     {
+      "id": "662",
+      "name": "東日本大震災災害公営住宅家賃対策補助事業",
+      "ministry": "復興庁",
+      "total": 23000000000,
+      "executed": 20865187000
+     },
+     {
+      "id": "651",
+      "name": "特定復興再生拠点整備事業",
+      "ministry": "復興庁",
+      "total": 23962436000,
+      "executed": 18352410000
+     },
+     {
+      "id": "648",
+      "name": "放射性物質汚染廃棄物処理事業",
+      "ministry": "復興庁",
+      "total": 24451696000,
+      "executed": 15642741000
+     },
+     {
+      "id": "638",
+      "name": "社会資本整備総合交付金（復興）",
+      "ministry": "復興庁",
+      "total": 37948691000,
+      "executed": 13266494000
+     },
+     {
+      "id": "617",
+      "name": "自立・帰還支援雇用創出企業立地補助事業",
+      "ministry": "復興庁",
+      "total": 10980000000,
+      "executed": 10980000000
+     },
+     {
+      "id": "649",
+      "name": "除去土壌等適正管理・原状回復等事業",
+      "ministry": "復興庁",
+      "total": 16499441000,
+      "executed": 9388376000
+     },
+     {
+      "id": "640",
+      "name": "河川・海岸等災害復旧事業（水管理・国土保全局所管）",
+      "ministry": "復興庁",
+      "total": 8048780000,
+      "executed": 7505650000
+     }
+    ]
+   },
+   {
+    "budget_year": 2026,
+    "projects": 107,
+    "total": 517797183701,
+    "executed": null,
+    "review_years": [
+     2026
+    ],
+    "top": [
+     {
+      "id": "650",
+      "name": "中間貯蔵関連事業",
+      "ministry": "復興庁",
+      "total": 105033128834,
+      "executed": null
+     },
+     {
+      "id": "19701",
+      "name": "特定帰還居住区域整備事業",
+      "ministry": "復興庁",
+      "total": 73852732000,
+      "executed": null
+     },
+     {
+      "id": "500",
+      "name": "福島再生加速化交付金",
+      "ministry": "復興庁",
+      "total": 71413423276,
+      "executed": null
+     },
+     {
+      "id": "648",
+      "name": "放射性物質汚染廃棄物処理事業",
+      "ministry": "復興庁",
+      "total": 32210075000,
+      "executed": null
+     },
+     {
+      "id": "617",
+      "name": "自立・帰還支援雇用創出企業立地補助事業",
+      "ministry": "復興庁",
+      "total": 27513226000,
+      "executed": null
+     },
+     {
+      "id": "638",
+      "name": "社会資本整備総合交付金（復興）",
+      "ministry": "復興庁",
+      "total": 21541355000,
+      "executed": null
+     },
+     {
+      "id": "662",
+      "name": "東日本大震災災害公営住宅家賃対策補助事業",
+      "ministry": "復興庁",
+      "total": 21051000000,
+      "executed": null
+     },
+     {
+      "id": "19956",
+      "name": "漁業・養殖業復興支援事業",
+      "ministry": "復興庁",
+      "total": 20100000000,
+      "executed": null
+     },
+     {
+      "id": "649",
+      "name": "除去土壌等適正管理・原状回復等事業",
+      "ministry": "復興庁",
+      "total": 16842798000,
+      "executed": null
+     },
+     {
+      "id": "640",
+      "name": "河川・海岸等災害復旧事業（水管理・国土保全局所管）",
+      "ministry": "復興庁",
+      "total": 11921144000,
+      "executed": null
+     }
+    ]
+   }
+  ]
+ }
+]

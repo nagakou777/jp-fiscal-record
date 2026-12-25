@@ -1,0 +1,57 @@
+---
+// 行政事業レビューのデータのうち、本サイトの事例に関係する事業。
+// 網羅的な検索は作らず、見える化サイトへ案内する。
+// 注意書きと出典はページで1回だけ出し、事例ごとの部品には bare を渡す。
+import Base from '../../layouts/Base.astro';
+import RsProjects from '../../components/RsProjects.astro';
+import RsAccounts from '../../components/RsAccounts.astro';
+import { load } from '../../lib/data.mjs';
+import { u } from '../../lib/url.mjs';
+const { cases, datasets } = load();
+const linked = cases.filter((c) => c.rs_project_ids.length || c.rs_accounts.length);
+const ds = datasets.get('ds-rssystem');
+---
+<Base title="行政事業レビューのデータ（事例に関係する事業）" lastChecked={ds.accessed}>
+  <h1>行政事業レビューのデータ</h1>
+  <p class="lead">本サイトの事例に関係する国の予算事業について、毎年の<strong>予算</strong>と<strong>実際に使った額（執行額）</strong>を、国が公開している行政事業レビューシートから並べます。灰色の棒が予算、青い棒が使った額です。</p>
+
+  <nav class="rs-toc" aria-label="事例の一覧">
+    <p class="rs-toc-h">事例を選ぶ（{linked.length}件）</p>
+    <ul>
+      {linked.map((c) => <li><a href={`#${c.id}`}>{c.title}</a></li>)}
+    </ul>
+  </nav>
+
+  <details class="note rs-note">
+    <summary>数字を見るときの注意（6点）</summary>
+    <ul>
+      <li>支出先は、各支出ブロックの上位10者だけで、すべての支出先ではありません。</li>
+      <li>法人番号のない支出先（個人など）は、検索・集計できません。</li>
+      <li>2023年度以前のデータは参考情報です。正式なシートは各府省庁のホームページのものです。</li>
+      <li>レビューの対象の事業は、国の予算の一部で、全体ではありません。国債の償還などは含みません。</li>
+      <li>本サイトは、特定の税が特定の事業に使われたと断定しません（税は、法律で使途が決まっているものを除き、国の収入全体に入ります）。特別会計には一般会計からの繰入れなどほかの財源もあり、事業の額のうちその税で賄った分は区別できません。</li>
+      <li>レビューシートの年度（シート年度）と、予算・執行の年度は違います（例：2026年度シートの執行額は2025年度の分）。執行額は、年度が終わってから載ります。</li>
+    </ul>
+  </details>
+
+  {linked.map((c) => (
+    <section class="rs-case" id={c.id}>
+      <h2><a href={u(`/${c.side}/cases/${c.id}/`)}>{c.title}</a></h2>
+      <RsAccounts names={c.rs_accounts} heading="お金が入る会計" levyStart={c.rs_levy_start} bare />
+      <RsProjects ids={c.rs_project_ids} heading="関係する予算事業" note={c.rs_note} bare />
+      <p class="rs-back"><a href="#">ページの先頭へ</a></p>
+    </section>
+  ))}
+
+  <p class="source">{ds.attribution}（{ds.publisher}、<a href={ds.url}>{ds.url}</a>、取得日 {ds.accessed}）。加工：{ds.processing} 特別会計の合計は、シートの「会計」「勘定」ごとの歳出予算現額・執行額を事業ごとに足した（シートの年度の前年度と当年度だけ）。すべての事業・支出先は<a href="https://rssystem.go.jp/project">行政事業レビュー見える化サイトの事業検索</a>で、予算事業IDから探せます。</p>
+</Base>
+<style>
+  .rs-toc { background: var(--surface); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .rs-toc-h { margin: 0 0 4px; font-weight: 700; font-size: 14px; }
+  .rs-toc ul { margin: 0; padding-left: 1.2em; }
+  .rs-toc li { margin: 4px 0; }
+  .rs-note summary { cursor: pointer; font-weight: 700; }
+  .rs-case { border-top: 3px solid var(--rule); margin-top: 28px; padding-top: 4px; scroll-margin-top: 12px; }
+  .rs-back { font-size: 13px; text-align: right; }
+  .source { font-size: 13px; color: var(--text-2); }
+</style>

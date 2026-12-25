@@ -1,0 +1,9 @@
+---
+// 税の事例の詳細。中身は components/CaseDetail.astro
+import CaseDetail from '../../../components/CaseDetail.astro';
+import { load } from '../../../lib/data.mjs';
+export function getStaticPaths() {
+  return load().cases.filter((c) => c.side === 'tax').map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+---
+<CaseDetail c={Astro.props.c} />

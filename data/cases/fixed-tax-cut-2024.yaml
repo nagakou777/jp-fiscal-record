@@ -1,0 +1,145 @@
+id: fixed-tax-cut-2024
+title: 2024年の定額減税（所得税3万円・住民税1万円）と調整給付
+summary: 2024年分の所得税から1人3万円、2024年度分の個人住民税から1人1万円を差し引く一度限りの減税（一部の配偶者の分は2025年度分の住民税）。減税しきれない人には調整給付が行われた
+summary_source_ids: [s1, s2, s5]
+side: tax
+category: [p6-tax-and-benefit, p7-claim-vs-result]
+tax_type: 国税・地方税 / 所得税・個人住民税
+status: 終了
+verification: 確認済み
+reviewed_by_human: false
+open_points:
+  - 調整給付と不足額給付の、国全体の件数と金額
+original_claim:
+  text: |-
+    2023年、首相は、コロナ禍の2年間の所得税・住民税の税収増3.5兆円に相当する規模を、物価高で苦しむ国民に税の形で分かりやすく返す趣旨で行うと説明した。
+    また、デフレに後戻りしないための一時的な措置として、可処分所得を下支えするとした。
+  source_ids: [s3, s4]
+current_state:
+  text: |-
+    所得税は、2024年分に限り、本人3万円と、同一生計配偶者・扶養親族1人につき3万円を差し引いた。合計所得金額が1,805万円を超える人は対象外（租税特別措置法第41条の3の3）。
+    個人住民税は、2024年度分で、本人1万円と、控除対象配偶者・扶養親族1人につき1万円を差し引いた。合計所得金額が1,805万円以下の人が対象（地方税法附則第5条の8など）。控除対象配偶者に当たらない同一生計配偶者（納税者の合計所得金額が1,000万円を超える場合の配偶者）の分の1万円は、2025年度分の住民税から差し引いた（同附則第5条の12）。
+    減税しきれないと見込まれる人には、その額を1万円単位で切り上げて給付し、見込みと違った場合は、確定した税額をもとに2025年に不足分を給付する仕組みにした（不足額給付。市区町村が実施）。国全体の件数と金額は、本サイトではまだ確かめていない。
+  as_of: "2026-12-07"
+  source_ids: [s1, s2, s5, s6, s10]
+government_rationale:
+  text: |-
+    内閣府副大臣は、自治体の事務負担を軽くするため、調整給付は減税しきれない見込み額を1万円単位で切り上げて給付し、算定のためのツールをデジタル庁が開発したと説明した。
+  source_ids: [s5]
+criticisms:
+  - text: |-
+      2024年の国会で、住民税の減税は6月分を徴収せず年度内に段階的に行うため即効性に乏しく、一度限りの減税のためのシステム改修や事務負担が大きい、との指摘があった。
+    source_ids: [s7]
+  - text: |-
+      国会で、一度限りの事業のために自治体と企業に大きな事務を負わせるより、一律の現金給付にすべきだった、との指摘があった。
+    source_ids: [s8]
+timeline:
+  - date: "2023-11-20"
+    event: 首相が国会で、税収増の還元として所得税・住民税の定額減税を行うと説明
+    source_ids: [s3]
+  - date: "2024-03-30"
+    event: 所得税法等の一部を改正する法律（令和6年法律第8号）が公布された
+    source_ids: [s1]
+  - date: "2024-06-01"
+    event: 所得税の定額減税の規定（租税特別措置法第41条の3の3）が施行された
+    source_ids: [s1]
+  - date: "2025"
+    event: 市区町村が、調整給付の不足分を給付（不足額給付）
+    source_ids: [s6, s10]
+legal_basis:
+  - law_id: 332AC0000000026
+    law_title: 租税特別措置法
+    law_number: 昭和三十二年法律第二十六号
+    article: 第41条の3の3
+    role: 創設
+    revisions:
+      - amending_law: 所得税法等の一部を改正する法律
+        amending_law_number: 令和六年法律第八号
+        promulgated: "2024-03-30"
+        effective: "2024-06-01"
+        before: null
+        after: 居住者の令和六年分の所得税については、その者のその年分の所得税の額から、令和六年分特別税額控除額を控除する。ただし、その者のその年分の所得税に係るその年の合計所得金額が千八百五万円を超える場合については、この限りでない。（第1項。合計所得金額の定義の括弧書きは略）
+        summary: 令和6年分に限る所得税の特別税額控除（1人3万円）を創設
+        diff_url: null
+        source_ids: [s1]
+  - law_id: 325AC0000000226
+    law_title: 地方税法
+    law_number: 昭和二十五年法律第二百二十六号
+    article: 附則第5条の8、第5条の12
+    role: 創設
+    revisions: []
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 租税特別措置法 2024年6月1日施行の版（第41条の3の3。令和6年法律第8号）
+    date: "2024-06-01"
+    url: https://laws.e-gov.go.jp/law/332AC0000000026/20240601_506AC0000000008
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 地方税法 2026年11月24日施行の版（附則第5条の8・第5条の12。令和7年度分の特別税額控除）
+    date: "2026-11-24"
+    url: https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2023年11月20日 内閣総理大臣の答弁
+    date: "2023-11-20"
+    url: https://kokkai.ndl.go.jp/txt/121205254X00720231120/30
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2023年11月20日 内閣総理大臣の答弁
+    date: "2023-11-20"
+    url: https://kokkai.ndl.go.jp/txt/121215254X00620231120/24
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 地域活性化・こども政策・デジタル社会形成に関する特別委員会 2024年5月30日 内閣府副大臣の答弁
+    date: "2024-05-30"
+    url: https://kokkai.ndl.go.jp/txt/121305367X02220240530/53
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2024年5月28日 内閣官房の答弁
+    date: "2024-05-28"
+    url: https://kokkai.ndl.go.jp/txt/121314370X01420240528/58
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2024年2月15日 代表質問
+    date: "2024-02-15"
+    url: https://kokkai.ndl.go.jp/txt/121305254X00620240215/20
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 決算行政監視委員会 2024年5月20日 委員の質疑
+    date: "2024-05-20"
+    url: https://kokkai.ndl.go.jp/txt/121304127X00320240520/151
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s10
+    type: 政府資料
+    publisher: 内閣官房・内閣府 地方創生推進室
+    title: 低所得者支援及び定額減税補足給付金（うち不足額給付）概要資料（2025年3月19日時点版）
+    date: "2025-03-19"
+    url: https://www.chisou.go.jp/tiiki/rinjikoufukin/juutenshien/fusokugaku.pdf
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

@@ -1,0 +1,78 @@
+---
+// 期間の図：当初の説明・計画の期間と、実際の期間を横の帯で並べる（事例の periods）。
+// 帯の種類は色に加えて、線の形（説明＝点線の枠、実際＝塗り、予定＝斜線）と文字（下の説明）でも区別する。
+// 同じ内容の表と、出典の番号を必ず付ける。見た目を変えたいときはこのファイルの <style>。
+import Cite from './Cite.astro';
+const { c, order } = Astro.props;
+const P = c.periods;
+const nowYear = new Date().getFullYear();
+const bars = P.rows.flatMap((r: any) => r.bars);
+const minY = Math.min(...bars.map((b: any) => b.from));
+const maxEnd = Math.max(nowYear, ...bars.map((b: any) => b.to ?? nowYear));
+const maxY = maxEnd + Math.max(3, Math.round((maxEnd - minY) * 0.08));
+const span = maxY - minY + 1;
+const left = (y: number) => ((y - minY) / span) * 100;
+const width = (b: any) => (((b.to ?? maxY) - b.from + 1) / span) * 100;
+const step = span > 60 ? 20 : span > 25 ? 10 : 5;
+const showNow = nowYear <= maxY;
+// 「今」の印と重なる目盛りは出さない
+const ticks: number[] = [];
+for (let y = Math.ceil(minY / step) * step; y <= maxY; y += step) if (!showNow || Math.abs(left(y) - left(nowYear)) > 6) ticks.push(y);
+const range = (b: any) => (b.to == null ? `${b.from}年〜（続いている）` : b.from === b.to ? `${b.from}年` : `${b.from}〜${b.to}年`);
+const KIND_NOTE: Record<string, string> = { 説明: '点線の枠＝当初の説明・計画', 実際: '塗り＝実際', 予定: '斜線＝決まっている予定' };
+const kinds = [...new Set(bars.map((b: any) => b.kind))] as string[];
+---
+<figure class={`periods ${c.side}`}>
+  <figcaption class="p-title">{P.title}</figcaption>
+  <div class="p-axis" aria-hidden="true">
+    {ticks.map((t) => <span style={`left:${left(t)}%`}>{t}</span>)}
+    {showNow && <span class="now-tick" style={`left:${left(nowYear)}%`} title={`${nowYear}年`}>今</span>}
+  </div>
+  <div class="p-rows" role="img" aria-label={P.rows.map((r: any) => `${r.label}：${r.bars.map((b: any) => `${range(b)} ${b.text}`).join('、')}`).join('。')}>
+    {P.rows.map((r: any) => (
+      <div class="p-row">
+        <div class="p-label">{r.label}</div>
+        <div class="p-track">
+          {r.bars.map((b: any) => <span class={`p-bar k-${b.kind}${b.to == null ? ' open' : ''}`} style={`left:${left(b.from)}%;width:${width(b)}%`}></span>)}
+          {showNow && <span class="p-nowline" style={`left:${left(nowYear)}%`}></span>}
+        </div>
+        <ul class="p-texts">
+          {r.bars.map((b: any) => <li><span class={`p-sw k-${b.kind}`} aria-hidden="true"></span>{range(b)}：{b.text}</li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="p-legend">{kinds.map((k) => KIND_NOTE[k]).join('　')}{P.note && <><br />{P.note}</>}</p>
+  <details>
+    <summary>表で見る</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">区分</th><th scope="col">期間</th><th scope="col">内容</th><th scope="col">種類</th></tr></thead>
+      <tbody>{P.rows.flatMap((r: any) => r.bars.map((b: any) => <tr><td>{r.label}</td><td>{range(b)}</td><td>{b.text}</td><td>{b.kind}</td></tr>))}</tbody>
+    </table></div>
+  </details>
+  <p class="p-src">出典：このページの出典一覧<Cite ids={P.source_ids} order={order} /></p>
+</figure>
+<style>
+  .periods { margin: 16px 0 24px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; --bar: var(--s1); }
+  .periods.spending { --bar: var(--s2); }
+  .p-title { font-weight: 700; margin-bottom: 6px; }
+  .p-axis { position: relative; height: 18px; font-size: 12px; color: var(--text-2); }
+  .p-axis span { position: absolute; transform: translateX(-50%); }
+  .p-rows { position: relative; }
+  .now-tick { font-weight: 700; color: var(--text); white-space: nowrap; }
+  .p-axis span { white-space: nowrap; }
+  .p-nowline { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--text); z-index: 1; }
+  .p-row { padding: 6px 0; border-top: 1px solid var(--rule); }
+  .p-label { font-size: 14px; font-weight: 700; }
+  .p-track { position: relative; height: 18px; margin: 4px 0; background: var(--surface); border-radius: 4px; }
+  .p-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; box-sizing: border-box; }
+  .k-実際 { background: var(--bar); }
+  .k-説明 { border: 2px dashed var(--text-2); background: transparent; }
+  .k-予定 { background: repeating-linear-gradient(45deg, var(--bar) 0 4px, transparent 4px 8px); border: 1px solid var(--bar); }
+  .p-bar.open { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .p-bar.open::after { content: '▶'; position: absolute; right: -10px; top: -3px; font-size: 12px; color: var(--bar); }
+  .p-texts { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  .p-sw { display: inline-block; width: 18px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; box-sizing: border-box; }
+  .p-legend { font-size: 12px; color: var(--text-2); margin: 8px 0 4px; }
+  .p-src { font-size: 13px; color: var(--text-2); margin: 4px 0 0; }
+</style>

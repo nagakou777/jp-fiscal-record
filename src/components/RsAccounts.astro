@@ -1,0 +1,87 @@
+---
+// 使途が法律で決まっている税・負担金が入る特別会計（勘定）の、行政事業レビューの対象事業の合計。
+// 事例の rs_accounts から。表示を変えたいときはこのファイル。
+import { load, fmtRsYen } from '../lib/data.mjs';
+import BudgetBars from './BudgetBars.astro';
+// bare：注意書きと出典を出さない（/spending/rs のように、ページで1回だけ出すとき）
+const { names, heading = 'お金が入る会計と、そこから出ている事業', from = null, bare = false, levyStart = null } = Astro.props;
+// from：流れの図の一番上に出す税・負担金の名前（事例のページから渡す。無ければ図を出さない）
+const { rsAccounts, datasets } = load();
+const accs = names.map((n) => rsAccounts.get(n)).filter(Boolean);
+const ds = datasets.get('ds-rssystem');
+// 徴収が始まる前の年度の数字があるときだけ、その注記を出す（事例の rs_levy_start）
+const early = levyStart != null && accs.some((a) => a.years.some((y) => y.budget_year < levyStart));
+const label = (k) => { const [a, b] = k.split('/'); return b ? `${a}（${b}）` : a; };
+const lastExec = (a) => [...a.years].reverse().find((y) => y.executed != null);
+---
+{accs.length > 0 && (
+  <section class="rs-acc">
+    <h2>{heading}</h2>
+    <p>この税・負担金は、法律で使い道が決まっていて、次の特別会計に入ります。下の数字は、その会計から出ている国の事業のうち、行政事業レビューの対象のものの合計です。</p>
+    {!bare && <ul class="note-list">
+      <li>特別会計には、この税・負担金のほかにも財源（一般会計からの繰入れ、国債など）があります。事業の額のうち、この税・負担金で賄った分は区別できません。</li>
+      {early && <li>この負担金の徴収が始まったのは{levyStart}年度です。それより前の年度も、会計の事業として表示しています。</li>}
+      <li>行政事業レビューの対象にならない支出（国債の償還など）は含みません。</li>
+      <li>執行額は、年度が終わった後のシートに載ります（{accs[0] && '最新の年度は予算だけ'}）。</li>
+    </ul>}
+    {accs.map((a) => { const le = lastExec(a); return (
+      <article>
+        <h3>{label(a.account)}</h3>
+        {from && le && (
+          <figure class="flow-v" aria-label={`${from}から${label(a.account)}へ、そこから事業への流れ`}>
+            <div class="fv-box fv-tax">{from}</div>
+            <div class="fv-join">
+              <span class="fv-arrow" aria-hidden="true">↓</span>
+              <span class="fv-other">＋ ほかの財源（一般会計からの繰入れ・国債など）</span>
+            </div>
+            <div class="fv-box fv-acc">{label(a.account)}<span class="fv-sub">{le.budget_year}年度の執行額 {fmtRsYen(le.executed)}（行政事業レビューの対象の事業）</span></div>
+            <span class="fv-arrow" aria-hidden="true">↓</span>
+            <p class="fv-h">執行額が大きい事業（{le.budget_year}年度）</p>
+            <ul class="fv-list">
+              {le.top.slice(0, 5).map((t) => { const pct = le.executed ? (t.executed / le.executed) * 100 : 0; return (
+                <li><span class="fv-name">{t.name}</span><span class="fv-track"><span class="fv-bar" style={`width:${pct}%`}></span></span><span class="fv-v">{fmtRsYen(t.executed)}（{pct.toFixed(0)}%）</span></li>
+              ); })}
+            </ul>
+            <figcaption class="fv-cap">% は会計の執行額の合計に対する割合。事業の額のうち、{from}で賄った分は区別できません。{levyStart && le.budget_year < levyStart && `${le.budget_year}年度は、${from}の徴収が始まる前（${levyStart}年度から）です。`}</figcaption>
+          </figure>
+        )}
+        <BudgetBars rows={a.years.map((y) => ({ label: `${y.budget_year}年度`, budget: y.total, executed: y.executed }))} caption="この会計の、行政事業レビューの対象の事業の合計" />
+        <details>
+          <summary>合計を表で見る（事業の数つき）</summary>
+          <div class="table-wrap">
+            <table class="acc-table">
+              <thead><tr><th scope="col">予算年度</th><th scope="col">事業の数</th><th scope="col">予算現額の合計</th><th scope="col">執行額の合計</th></tr></thead>
+              <tbody>{a.years.map((y) => <tr><th scope="row">{y.budget_year}年度</th><td>{y.projects}</td><td>{fmtRsYen(y.total)}</td><td>{y.executed == null ? '—（年度が終わっていない）' : fmtRsYen(y.executed)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+        {le && (
+          <details>
+            <summary>{le.budget_year}年度の執行額が大きい事業（上位{le.top.length}件）</summary>
+            <ol class="acc-top">{le.top.map((t) => <li>{t.name}（{t.ministry}、執行額 {fmtRsYen(t.executed)}、予算事業ID {t.id}）</li>)}</ol>
+          </details>
+        )}
+      </article>
+    ); })}
+    {!bare && <p class="source">{ds.attribution}（取得日 {ds.accessed}）。加工：シートの「会計」「勘定」ごとの歳出予算現額・執行額を、事業ごとに足した（シートの年度の前年度と当年度だけ。それより古い年度は勘定別の値が欠けているため使わない）。</p>}
+  </section>
+)}
+<style>
+  .flow-v { margin: 8px 0 16px; font-size: 14px; }
+  .fv-box { border: 2px solid var(--text-2); border-radius: 6px; padding: 8px 12px; background: var(--bg); }
+  .fv-tax { border-color: var(--s1); font-weight: 700; display: inline-block; }
+  .fv-acc { font-weight: 700; }
+  .fv-sub { display: block; font-weight: 400; font-size: 13px; color: var(--text-2); }
+  .fv-join { display: flex; align-items: center; gap: 10px; }
+  .fv-arrow { display: block; font-size: 20px; line-height: 1.4; padding-left: 14px; color: var(--text-2); }
+  .fv-other { border: 1px dashed var(--text-2); border-radius: 6px; padding: 2px 8px; font-size: 12px; color: var(--text-2); }
+  .fv-h { margin: 0 0 4px; font-size: 13px; color: var(--text-2); }
+  .fv-list { list-style: none; padding: 0; margin: 0; }
+  .fv-list li { display: grid; grid-template-columns: 1fr; margin-bottom: 8px; }
+  .fv-track { display: block; background: var(--surface); height: 10px; border-radius: 2px; margin: 2px 0; }
+  .fv-bar { display: block; height: 100%; background: var(--s2); border-radius: 0 3px 3px 0; min-width: 2px; }
+  .fv-v { font-size: 13px; color: var(--text-2); }
+  .fv-cap { font-size: 12px; color: var(--text-2); }
+  .acc-table { min-width: 420px; } .acc-table td, .acc-table th { white-space: nowrap; }
+  .acc-top { font-size: 14px; } .rs-acc .source { font-size: 13px; }
+</style>

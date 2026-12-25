@@ -1,0 +1,137 @@
+id: tax-subsidy-review-office
+title: 租税特別措置・補助金見直し担当室（「日本版DOGE」）
+summary: 2025年11月に内閣官房に置かれた、租税特別措置と補助金を点検する部署。2026年1〜2月の提案募集には約3万6千件の意見が寄せられた（財務大臣）
+summary_source_ids: [s10, s2]
+side: spending
+category: [p8-special-measures, p7-claim-vs-result]
+tax_type: 歳出・租税特別措置の見直しの仕組み
+status: 継続中
+verification: 確認済み
+reviewed_by_human: false
+open_points:
+  - 内閣官房の資料での件数の裏づけ
+original_claim:
+  text: |-
+    日本維新の会と自民党の連立政権合意書に基づき、2025年11月に内閣官房に租税特別措置・補助金見直し担当室が置かれた。担当は財務大臣（首相の答弁）。
+    財務大臣は、必要な施策を届けつつ、政策効果の低い租税特別措置や補助金の見直しを進め、無駄の削減に取り組む趣旨で置いたと説明した。
+  source_ids: [s4, s10, s11]
+current_state:
+  text: |-
+    2026年1月から2月にかけて見直しの提案を募集し、財務大臣（担当大臣）は約3万6千件の提案があったと答弁した（2026年2月27日）。
+    各府省が自己点検を行い、その結果を2027年度予算の概算要求に反映し、予算編成の過程で精査して具体化するとされた（2026年7月、財務大臣）。
+    与党の2027年度の税制改正大綱（2026年12月18日。法律になる前の案）は、期限が来る法人税の24の措置のうち21を縮減・廃止などで見直し、適用額の大きい企業名の公表を2027年度の調査から始めるとした。各省庁の自己点検については「極めて不十分」だったと書いている。
+    内閣官房の資料（2026年10月9日の第3回関係閣僚会議など）での件数の裏づけは、本サイトではまだ行っていない。
+  as_of: "2026-12-24"
+  source_ids: [s2, s5, s12]
+government_rationale:
+  text: |-
+    財務大臣は、取り組みの意義は政策効果の低い租税特別措置・補助金・基金の中身を見直すことにあり、金額ありきではなく政策効果を高めることが最重要だと答弁した。
+    途中経過が甘いとの記事が出たことには、概算要求への反映や予算編成の過程での精査で具体化していくとした（2026年7月）。
+    首相は2026年10月、いわゆる日本版DOGEを強化し、基金の不用な長期の滞留資金の国庫返納などで財政需要に対応すると答弁した。
+  source_ids: [s5, s8]
+criticisms:
+  - text: |-
+      各省庁の自己点検任せでは、廃止という結果は期待できないのではないか。租税特別措置の見直し対象120件のうち、廃止の方針は1件だった（2026年7月、参議院の委員会での質疑。件数は委員が示したもの）。
+    source_ids: [s6]
+  - text: |-
+      消費税減税の財源を補助金や租税特別措置の見直しで確保するというが、約3万7千件の意見に対し、各省庁から廃止要望が出た租税特別措置は3件だった。強化でいくらの削減を見込むのか（2026年10月、衆議院本会議の代表質問。件数は質問者が示したもの）。
+    source_ids: [s7]
+timeline:
+  - date: "2025-11"
+    event: 内閣官房に租税特別措置・補助金見直し担当室を設置
+    source_ids: [s10]
+  - date: "2026-01"
+    event: 見直しの提案の募集を開始（2月まで）
+    source_ids: [s2]
+  - date: "2026-02-27"
+    event: 担当大臣が、約3万6千件の提案があったと答弁
+    source_ids: [s2]
+  - date: "2026-07-06"
+    event: 担当大臣が、自己点検の結果を概算要求に反映し予算編成で具体化すると答弁
+    source_ids: [s5]
+  - date: "2026-10-05"
+    event: 首相が所信表明で、いわゆる日本版DOGEの取り組みを目に見える形で強化すると表明
+    source_ids: [s9]
+rs_project_ids: []
+sources:
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2026年2月27日 財務大臣の答弁
+    date: "2026-02-27"
+    url: https://kokkai.ndl.go.jp/txt/122105261X00220260227/19
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2026年6月22日 内閣総理大臣の答弁
+    date: "2026-06-22"
+    url: https://kokkai.ndl.go.jp/txt/122105261X01520260622/102
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 決算委員会 2026年7月6日 財務大臣の答弁
+    date: "2026-07-06"
+    url: https://kokkai.ndl.go.jp/txt/122114103X00920260706/53
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2026年7月16日 委員の質疑
+    date: "2026-07-16"
+    url: https://kokkai.ndl.go.jp/txt/122114370X01320260716/128
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年10月8日 代表質問
+    date: "2026-10-08"
+    url: https://kokkai.ndl.go.jp/txt/122205254X00320261008/11
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年10月8日 内閣総理大臣の答弁
+    date: "2026-10-08"
+    url: https://kokkai.ndl.go.jp/txt/122205254X00320261008/4
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s9
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2026年10月5日 内閣総理大臣の所信表明演説
+    date: "2026-10-05"
+    url: https://kokkai.ndl.go.jp/txt/122205254X00120261005/23
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2026年3月12日 内閣総理大臣の答弁（2025年11月に担当室を設置）
+    date: "2026-03-12"
+    url: https://kokkai.ndl.go.jp/txt/122105261X01020260312/62
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s11
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2026年4月2日 財務大臣の答弁（担当室を置いた趣旨）
+    date: "2026-04-02"
+    url: https://kokkai.ndl.go.jp/txt/122114370X00520260402/79
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s12
+    type: 政党資料
+    publisher: 自由民主党・日本維新の会（与党の税制改正大綱）
+    title: 令和9年度税制改正大綱（2026年12月18日）
+    date: "2026-12-18"
+    url: https://storage2.jimin.jp/pdf/news/policy/214884_1.pdf
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

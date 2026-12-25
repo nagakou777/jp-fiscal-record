@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+dist/
+.astro/
+# 行政事業レビューの ZIP など、取得した生データは入れない
+raw/
+# 作り直せる確認用のファイル
+review-pack/
+# 伏せた支出先の名前の一覧（公開する物の点検に使う。scripts/import-rs.py が作る）
+.publishdeny.local

@@ -1,0 +1,109 @@
+id: defense-corporate-tax
+title: 防衛特別法人税
+summary: 防衛力強化の財源として、2026年4月1日以後に始まる事業年度から、法人税額（500万円を控除した額）に4%を「当分の間」課す付加税
+summary_source_ids: [s1]
+side: tax
+category: [p7-claim-vs-result]
+tax_type: 国税 / 防衛特別法人税（法人税の付加税）
+status: 継続中
+verification: 確認済み
+reviewed_by_human: false
+original_claim:
+  text: |-
+    2023年、首相は、防衛力強化の財源について、行財政改革を徹底し、それでも足りない分は将来世代に先送りせず、今を生きる我々の責任として税制措置での協力をお願いすると説明した。
+    その際、現下の家計の所得や94%の法人にとって負担増とならないよう十分配慮するとした。
+  source_ids: [s2]
+current_state:
+  text: |-
+    2026年4月1日以後に始まる事業年度から課されている。税額は、基準法人税額から基礎控除額（年500万円）を引いた額の4%（防衛財源確保法第13条・第14条）。
+    課税の期間は「当分の間」（同法第9条）。
+    与党の2027年度の税制改正大綱（2026年12月18日）は、新しい防衛力整備のために、さらに0.9兆円程度の税制措置を2031年度までに段階的に行うとし、法人課税を含めた中身を2027年の年末に向けて検討するとしている（内容は決まっていない）。
+  as_of: "2026-12-24"
+  source_ids: [s1, s6]
+government_rationale:
+  text: |-
+    財務大臣は、防衛力強化の安定財源のうち、行財政改革で足りない約4分の1を税制措置で確保するもので、令和9年度に税制措置で1兆円超を確保するとしていると説明した。
+    中小法人に配慮して法人税額500万円までは課さない仕組みとし、全法人の94%が対象外となる見込みとした。
+    「当分の間」とした理由について、財務省は、強化された防衛力を安定的に維持する必要がある限り措置するものだからと説明した。
+  source_ids: [s3, s4]
+criticisms:
+  - text: |-
+      法案の採決の際、防衛費の増額の財源のため、たばこ税の引き上げと合わせて約1兆円の増税を盛り込んだことに反対する意見が述べられた。
+    source_ids: [s5]
+timeline:
+  - date: "2023-05-24"
+    event: 首相が国会で、足りない財源は税制措置での協力をお願いすると説明
+    source_ids: [s2]
+  - date: "2025-03-31"
+    event: 所得税法等の一部を改正する法律（令和7年法律第13号）が公布された。防衛特別法人税を創設
+    source_ids: [s1]
+  - date: "2026-04-01"
+    event: 施行。この日以後に始まる事業年度から課税
+    source_ids: [s1]
+legal_basis:
+  - law_id: 505AC0000000069
+    law_title: 我が国の防衛力の抜本的な強化等のために必要な財源の確保に関する特別措置法
+    law_number: 令和五年法律第六十九号
+    article: 第9条、第11条、第13条、第14条
+    role: 創設
+    revisions:
+      - amending_law: 所得税法等の一部を改正する法律
+        amending_law_number: 令和七年法律第十三号
+        promulgated: "2025-03-31"
+        effective: "2026-04-01"
+        before: null
+        after: 法人の各課税事業年度の基準法人税額には、この法律により、当分の間、防衛特別法人税を課する。（第9条）／防衛特別法人税の額は、各課税事業年度の課税標準法人税額に百分の四の税率を乗じて計算した金額とする。（第14条第1項）
+        summary: 防衛特別法人税を創設。課税事業年度は令和8年4月1日以後に開始する事業年度（第11条）、基礎控除額は年500万円（第13条第3項）
+        diff_url: null
+        source_ids: [s1]
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 法律
+    publisher: e-Gov 法令検索（デジタル庁）
+    title: 防衛財源確保法（令和5年法律第69号）2026年4月1日施行の版（第9条・第11条・第13条・第14条、令和7年法律第13号の附則第62条）
+    date: "2026-04-01"
+    url: https://laws.e-gov.go.jp/law/505AC0000000069/20260401_508AC0000000012
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2023年5月24日 内閣総理大臣の答弁
+    date: "2023-05-24"
+    url: https://kokkai.ndl.go.jp/txt/121115254X02520230524/20
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2025年3月25日 財務大臣の答弁
+    date: "2025-03-25"
+    url: https://kokkai.ndl.go.jp/txt/121714370X00420250325/216
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 財務金融委員会 2025年2月25日 財務省主税局長の答弁
+    date: "2025-02-25"
+    url: https://kokkai.ndl.go.jp/txt/121704376X00520250225/270
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2025年3月31日 反対討論
+    date: "2025-03-31"
+    url: https://kokkai.ndl.go.jp/txt/121714370X00620250331/6
+    accessed: "2026-12-06"
+    archive_url: null
+  - id: s6
+    type: 政党資料
+    publisher: 自由民主党・日本維新の会（与党の税制改正大綱）
+    title: 令和9年度税制改正大綱（2026年12月18日）
+    date: "2026-12-18"
+    url: https://storage2.jimin.jp/pdf/news/policy/214884_1.pdf
+    accessed: "2026-12-24"
+    archive_url: null
+last_checked: "2026-12-24"

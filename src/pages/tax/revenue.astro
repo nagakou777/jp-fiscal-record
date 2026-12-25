@@ -1,0 +1,83 @@
+---
+// 税収の見積もりと実績、公債発行の当初と実績（視点10）。財務省「財政関係基礎データ」から。
+// 税目別の構成比（視点5）は zeisyu.xls（所得税・法人税・消費税の3税）。地方税を含む構成比はまだ。
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import ShareBar from '../../components/ShareBar.astro';
+import { load, toYear, fmtDate } from '../../lib/data.mjs';
+import { u } from '../../lib/url.mjs';
+const { taxEst, bonds, taxItems, datasets } = load();
+const share = (col) => taxItems.filter((r) => r[col] !== '').map((r) => ({ x: toYear(r.fiscal_year), y: Math.round((Number(r[col]) / Number(r.total)) * 1000) / 10, date: r.fiscal_year }));
+const li = taxItems.at(-1);
+const pc = (col) => ((Number(li[col]) / Number(li.total)) * 100).toFixed(1);
+// 最新年度の内訳の帯（その他＝一般会計税収 − 3つの税。単位は億円）
+const liParts = [
+  { label: '消費税', value: Number(li.consumption_tax), color: 'var(--s1)' },
+  { label: '所得税', value: Number(li.income_tax), color: 'var(--s2)' },
+  { label: '法人税', value: Number(li.corporate_tax), color: 'var(--s3)' },
+  { label: 'その他の税', value: Number(li.total) - Number(li.consumption_tax) - Number(li.income_tax) - Number(li.corporate_tax), color: 'var(--text-2)' },
+];
+const chos = (oku) => `${(oku / 10000).toFixed(1)}兆円`;
+const cho = (oku) => Math.round(Number(oku) / 1000) / 10; // 億円 → 兆円（小数第1位）
+const pts = (rows, col) => rows.filter((r) => r[col] !== '').map((r) => ({ x: toYear(r.fiscal_year), y: cho(r[col]), date: r.fiscal_year }));
+const settled = taxEst.filter((r) => r.settled !== '');
+const diffs = settled.map((r) => ({ fy: r.fiscal_year, d: Number(r.settled) - Number(r.initial) }));
+const over = diffs.filter((x) => x.d > 0).length, under = diffs.filter((x) => x.d < 0).length;
+const first = settled[0].fiscal_year, lastS = settled.at(-1);
+const recent = diffs.filter((x) => toYear(x.fy) >= 2021);
+const b20 = bonds.find((r) => r.fiscal_year === 'FY2020');
+const bondDone = bonds.filter((r) => r.actual !== '');
+const bondUp = bondDone.filter((r) => Number(r.revised) > Number(r.initial)).length;
+const src = datasets.get('ds-mof-basic-data-202604-tax');
+// 2027年度の政府案と2026年度の第2次補正予算案（どちらも成立前）は文章だけ。成立したら図のデータに入れ、この文を直す
+const draft27 = datasets.get('ds-mof-budget-fy2027-gaisan'), point27 = datasets.get('ds-mof-budget-fy2027-point'), hosei2 = datasets.get('ds-mof-budget-fy2026-hosei2');
+---
+<Base title="税収の内訳と見積もり" lastChecked="2026-12-25">
+  <h1>税収：何から入り、見積もりとどれだけ違ったか</h1>
+  <p class="lead">国の一般会計の税収が、どの税から入っているかを示します。次に、予算は年度の前に税収を見積もって作るので、その見積もり（当初予算）と、年度が終わって確定した額（決算）を並べます。あわせて、借金（公債）を当初予算でいくら予定し、補正予算でいくらに増えたかも示します。</p>
+  <ul class="note-list">
+    <li>{fmtDate(first)}〜{fmtDate(lastS.fiscal_year)}の{diffs.length}年度のうち、決算の税収が当初の見積もりを上回ったのは{over}年度、下回ったのは{under}年度でした。</li>
+    <li>2021年度以降は{recent.every((x) => x.d > 0) ? '毎年、決算が当初の見積もりを上回っています' : '決算と当初の見積もりの差は次のとおりです'}（{recent.map((x) => `${fmtDate(x.fy)} ${x.d > 0 ? '+' : ''}${(x.d / 10000).toFixed(1)}兆円`).join('、')}）。</li>
+    <li>公債の発行額は、{fmtDate(bondDone[0].fiscal_year)}〜{fmtDate(bondDone.at(-1).fiscal_year)}の{bondDone.length}年度のうち{bondUp}年度で、補正予算によって当初より増えました。2020年度は当初{cho(b20.initial)}兆円が、補正後{cho(b20.revised)}兆円になりました。</li>
+  </ul>
+  <h2>何の税から入っているか</h2>
+  <p>{fmtDate(li.fiscal_year)}の一般会計税収{(Number(li.total) / 10000).toFixed(1)}兆円のうち、消費税が{pc('consumption_tax')}%、所得税が{pc('income_tax')}%、法人税が{pc('corporate_tax')}%でした。消費税の割合は、税率の引き上げ（1997年・2014年・2019年。<a href={u('/tax/rates/')}>税率の推移</a>）のたびに上がっています。</p>
+  <ShareBar label={`${fmtDate(li.fiscal_year)}の一般会計税収の内訳`} parts={liParts} fmt={chos} />
+  <p class="sbar-src">{fmtDate(li.fiscal_year)}の決算。「その他の税」は、一般会計税収から3つの税を引いた残り（本サイトの計算）。出典と元データは下の図と同じです。</p>
+  <Chart id="tax-share-by-item" title="一般会計税収に占める割合（決算）" unit="%"
+    desc="一般会計税収に占める所得税・法人税・消費税の割合の推移"
+    series={[
+      { name: '消費税', slot: 1, points: share('consumption_tax') },
+      { name: '所得税', slot: 2, points: share('income_tax') },
+      { name: '法人税', slot: 3, points: share('corporate_tax') },
+    ]} />
+  <h2>見積もり（当初予算）と実績（決算）</h2>
+  <Chart id="tax-estimate-vs-actual" title="一般会計税収：当初予算・補正後予算・決算" unit="兆円"
+    desc="一般会計税収の当初予算、補正後予算、決算の推移"
+    series={[
+      { name: '当初予算（見積もり）', slot: 1, points: pts(taxEst, 'initial') },
+      { name: '補正後予算', slot: 3, points: pts(taxEst, 'revised') },
+      { name: '決算（実績）', slot: 2, points: pts(taxEst, 'settled') },
+    ]} />
+  <h2>借金（公債）の当初と実績</h2>
+  <Chart id="bond-initial-vs-actual" title="一般会計の公債発行額：当初・補正後・実績" unit="兆円"
+    desc="一般会計の公債発行額の当初、補正後、実績の推移"
+    series={[
+      { name: '当初予算', slot: 1, points: pts(bonds, 'initial') },
+      { name: '補正後予算', slot: 3, points: pts(bonds, 'revised') },
+      { name: '実績', slot: 2, points: pts(bonds, 'actual') },
+    ]} />
+  <h2>読むときの注意</h2>
+  <ul>
+    <li>金額は名目で、物価の調整はしていません。</li>
+    <li>2026年度は当初予算だけです（決算は2027年の夏ごろ）。2026年12月25日に閣議決定された第2次補正予算案（国会で成立する前）では、税収の見積もりを10.3兆円増やします（<a href={hosei2.url}>{hosei2.name}</a>）。図には入れていません。</li>
+    <li>2027年度の政府案（2026年12月25日に閣議決定。国会で成立する前）は、税収を99.8兆円、公債金（国の借金）を39.5兆円と見込んでいます（<a href={draft27.url}>{draft27.name}</a>）。2026年度の当初予算の公債金は29.6兆円です。政府は、補正予算で組んできた恒常的な施策を2027年度は当初予算に入れたと説明しているため（<a href={point27.url}>{point27.name}</a>）、当初予算どうしをそのままでは比べられません。図には、成立してから入れます。</li>
+    <li>2024年度の所得税の税収は、その年の<a href={u('/tax/cases/fixed-tax-cut-2024/')}>定額減税</a>で少なくなっています（政府の見込みで約2.3兆円の減収。<a href="https://kokkai.ndl.go.jp/txt/121304376X00520240228/198">2024年2月28日の財務省主税局長の答弁</a>）。この年度の所得税の割合が下がった理由の一つと考えられます。</li>
+    <li>公債発行額には、臨時特別公債（1990年度）・減税特例公債（1994〜1996年度）・復興債（2011年度）・年金特例公債（2012・2013年度）を含みません（財務省の表の注）。</li>
+    <li>補正予算がどのように使われてきたかは、事例「<a href={u('/spending/cases/supplementary-budget/')}>補正予算の規模の推移と、常態化の指摘</a>」にまとめています。</li>
+  </ul>
+</Base>
+
+<style>
+  .sbar-src { font-size: 12px; color: var(--text-2); }
+</style>

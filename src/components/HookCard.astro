@@ -1,0 +1,57 @@
+---
+// 「説明と実態」の数字カード（事例の hook）。トップ・事例の一覧・事例のページで使う。
+// mode：'link'＝カード全体が事例へのリンク（トップ）、'compact'＝数字の行だけ（一覧）、'plain'＝リンクなし・出典つき（事例のページ）
+import { u } from '../lib/url.mjs';
+import Cite from './Cite.astro';
+import Num from './HookNum.astro';
+const { c, mode = 'link', order } = Astro.props;
+const h = c.hook;
+// 数字と単位を分けて、数字を大きく・単位を小さく見せる（例：62万円 → 62＋万円）。数字が無い値はそのまま
+---
+{mode === 'compact' ? (
+  <p class="hk-row compact">
+    <span class="hk-col"><span class="hk-top">{h.before.heading}</span><span class="hk-val before"><Num v={h.before.value} /></span></span>
+    <span class="hk-arrow" aria-hidden="true">→</span>
+    <span class="hk-col"><span class="hk-top">{h.after.heading}</span><span class="hk-val"><Num v={h.after.value} /></span></span>
+  </p>
+) : (
+  <div class={`hk ${c.side}`}>
+    {mode === 'link'
+      ? <a href={u(`/${c.side}/cases/${c.id}/`)} class="hk-in">
+          <span class="hk-label">{c.side === 'tax' ? '税' : '支出'}｜{h.label}</span>
+          <span class="hk-row">
+            <span class="hk-col"><span class="hk-top">{h.before.heading}</span><span class="hk-val before"><Num v={h.before.value} /></span></span>
+            <span class="hk-arrow" aria-hidden="true">→</span>
+            <span class="hk-col"><span class="hk-top">{h.after.heading}</span><span class="hk-val"><Num v={h.after.value} /></span></span>
+          </span>
+          <span class="hk-cap">{h.before.caption}。{h.after.caption}。</span>
+          <span class="hk-more">経緯と出典を読む →</span>
+        </a>
+      : <div class="hk-in">
+          <span class="hk-row">
+            <span class="hk-col"><span class="hk-top">{h.before.heading}</span><span class="hk-val before"><Num v={h.before.value} /></span></span>
+            <span class="hk-arrow" aria-hidden="true">→</span>
+            <span class="hk-col"><span class="hk-top">{h.after.heading}</span><span class="hk-val"><Num v={h.after.value} /></span></span>
+          </span>
+          <span class="hk-cap">{h.before.caption}。{h.after.caption}。<Cite ids={h.source_ids} order={order} /></span>
+        </div>}
+  </div>
+)}
+<style>
+  .hk { height: 100%; }
+  .hk-in { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 10px; background: var(--surface); border-left: 5px solid var(--s1); color: var(--text); text-decoration: none; }
+  .hk.spending .hk-in { border-left-color: var(--s2); }
+  a.hk-in:hover, a.hk-in:focus-visible { outline: 2px solid var(--s1); }
+  .hk-label { font-size: 14px; color: var(--text-2); font-weight: 700; }
+  .hk-row { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin: 0; }
+  .hk-col { display: flex; flex-direction: column; }
+  .hk-top { font-size: 12px; color: var(--text-2); }
+  .hk-val { font-size: clamp(1.35rem, 6.5vw, 1.7rem); font-weight: 800; line-height: 1.2; }
+  .hk-val.before { color: var(--text-2); }
+  .hk-arrow { font-size: 1.4rem; color: var(--text-2); padding-bottom: 2px; }
+  .compact .hk-val { font-size: 1.3rem; }
+  .hk-val :global(.u) { font-size: 0.55em; font-weight: 700; margin-left: 1px; }
+  .compact .hk-arrow { font-size: 1.1rem; }
+  .hk-cap { font-size: 14px; line-height: 1.6; }
+  .hk-more { font-size: 14px; color: var(--s1); margin-top: auto; }
+</style>

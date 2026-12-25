@@ -1,0 +1,228 @@
+id: contingency-reserve
+title: 予備費の規模の変化（新型コロナ以降）
+summary: 2018年度の一般会計の予備費は4,500億円だったが、2020年度の第2次補正予算では新型コロナウイルス感染症対策予備費として10兆円が計上された。政府は、先が予見し難いなかで迅速に対応するためと説明したが、使い道を国会の議決を経ずに決める支出として、財政民主主義の観点から批判された
+summary_source_ids: [s1, s2, s5]
+side: spending
+category: [p14-off-budget]
+tax_type: 予備費（一般会計）
+status: 変更済み
+verification: 確認済み
+reviewed_by_human: false
+open_points:
+  - 2024年度の一般予備費についての会計検査院の報告
+original_claim:
+  text: |-
+    2020年6月、財務大臣は、第2次補正予算に新型コロナウイルス感染症対策予備費を10兆円計上すると説明した。
+    予見し難い事態に備えるという憲法第87条の趣旨に沿い、感染が再び広がったときなどの不安に対応するためだとした。
+  source_ids: [s2, s3]
+current_state:
+  text: |-
+    2026年度は、5月26日に電気・ガス料金支援のために一般予備費の使用を決め、6月の補正予算で一般予備費の残高を1兆円に戻すための5,135億円を追加した。
+    同じ補正予算で、中東情勢に伴うエネルギー価格の高騰など国際情勢の変化への対応に使える「中東情勢等対応予備費」2兆5,000億円を新しく作った（首相の説明）。
+    財務大臣は、使い道の範囲は予算総則にきちんと書いてあると答弁した。この予備費から、10月30日に燃料油の補助の基金へ1兆1,459億円を追加した（事例「燃料油価格の激変緩和措置」）。
+    2020年度の新型コロナウイルス感染症対策予備費は、第1次補正の1兆5,000億円に第2次補正で10兆円を足し、第3次補正で1兆8,500億円を減らしたので、最後の予算額は9兆6,500億円だった。使用が決まったのは、2020年度はこの9兆6,500億円のうち9兆1,420億円、2021年度の5兆円のうち4兆6,185億円だった（会計検査院の2023年9月の報告）。
+    決算で見ると、予備費（使い道を決めた予備費を含む）の予算額に対して使った額は、2022年度が11.8兆円のうち7.6兆円（ウクライナ情勢経済緊急対応予備費1兆円は使わなかった）、2023年度が3.0兆円のうち1.4兆円、2024年度が2.0兆円のうち1.7兆円、2025年度が1兆4,492億円のうち1兆4,393億円だった（財務省「決算の説明」）。
+    2026年12月25日に閣議決定された2026年度の第2次補正予算案は、中東情勢等対応予備費に2兆円を足す。同じ日に閣議決定された2027年度予算の政府案は、一般の予備費を1兆5,000億円（2026年度の当初予算は1兆円）とし、ほかに「国際情勢等対応予備費」3兆円を新しく作る。どちらも国会で成立する前の案。
+    年度ごとの表は「一般会計の歳入と歳出」のページにある。2024年度の一般予備費についての会計検査院の報告（2025年）は、本サイトではまだ確かめていない。
+  as_of: "2026-12-25"
+  source_ids: [s17, s10, s11, s12, s13, s14, s15, s16, s19, s20]
+government_rationale:
+  text: |-
+    財務大臣は2020年6月、感染の第二波・第三波で事態が深刻になった場合に少なくとも5兆円程度（雇用の維持と生活の支援に1兆円程度、事業の継続に2兆円程度、医療の提供体制に2兆円程度）が要ると見込み、長期戦で事態が予見し難いため、さらに5兆円程度を確保したと説明した。使ったときは、適時適切に国会に報告するとした。
+    国会の閉会中に事態が起きれば、補正予算を作って成立させるまでにさらに時間がかかるため、憲法第87条の「予見し難い予算の不足」に備える予備費を積んだとも答弁した。
+    首相は、医療機関を支える予算を2兆円以上積み増したうえで、十分な予備費も積んでおり、いざというときにはそれも使って支えると答弁した。
+    2027年度の政府案の「国際情勢等対応予備費」について、財務省は物価高への備えと説明している。
+  source_ids: [s2, s3, s4, s21]
+criticisms:
+  - text: |-
+      コロナの予備費以降、大きな額の予備費が続き、名前の変更や使い道の拡大が行われている（2023年11月、衆議院本会議の代表質問）。
+    source_ids: [s6]
+  - text: |-
+      予算の3分の1を占める10兆円の予備費は、国会の議決に基づいて財政を処理するという憲法第83条の財政民主主義に反し、政府への白紙委任だ。政府は10兆円のうち5兆円について大まかな内訳を示しただけだ（2020年6月、参議院本会議の反対討論）。
+    source_ids: [s5]
+  - text: |-
+      12兆円を超すコロナ予備費は、各省庁で他の予算と混ぜて管理されたため、最終的な使い道を追うのが難しいとされていた。会計検査院の調査で、各省庁の事業ごとの記録を点検して初めて流れを追えた（2023年10月、参議院の委員会での発言）。
+    source_ids: [s8]
+  - text: |-
+      会計検査院は2023年9月、コロナ関係の予備費で予算を配った2021年度のすべての予算科目で、予備費の分の執行状況を区別できなかったと報告した。一方、各府省等が管理簿などで事業ごとに管理していたため、事業ごとには区別できたとしている。
+      予備費の分を他の事業に流用したり、1件分の全額を翌年度に繰り越したりしたものがあり、予備費は国会の事前議決の原則の例外なので十分な説明が求められるとして、事業ごとの執行状況の公表を求めた。
+    source_ids: [s9]
+timeline:
+  - date: "FY2018"
+    event: 一般会計の予備費は4,500億円（使った額は1,945億円。財務大臣の説明では、使用の決定は1,939億円余と5億円余）
+    source_ids: [s1, s18]
+  - date: "2020-06-11"
+    event: 第2次補正予算で新型コロナウイルス感染症対策予備費10兆円を計上（財務大臣の趣旨説明）
+    source_ids: [s2]
+  - date: "2023-09-15"
+    event: 会計検査院が、参議院の要請による「予備費の使用等の状況」の検査結果を報告
+    source_ids: [s9]
+  - date: "2026-06"
+    event: 2026年度補正予算で、中東情勢等対応予備費2兆5,000億円を創設
+    source_ids: [s10, s11]
+  - date: "2026-12-25"
+    event: 2027年度予算の政府案を閣議決定。予備費1兆5,000億円と「国際情勢等対応予備費」3兆円を計上（国会で成立する前）
+    source_ids: [s20]
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 決算委員会 2020年6月15日 財務大臣の説明（平成30年度予備費使用）
+    date: "2020-06-15"
+    url: https://kokkai.ndl.go.jp/txt/120114103X00720200615/3
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 予算委員会 2020年6月11日 財務大臣の趣旨説明
+    date: "2020-06-11"
+    url: https://kokkai.ndl.go.jp/txt/120115261X02120200611/9
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2020年6月12日 財務大臣の答弁
+    date: "2020-06-12"
+    url: https://kokkai.ndl.go.jp/txt/120114370X01620200612/35
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 予算委員会 2020年6月12日 内閣総理大臣の答弁
+    date: "2020-06-12"
+    url: https://kokkai.ndl.go.jp/txt/120115261X02220200612/57
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2020年6月12日 反対討論
+    date: "2020-06-12"
+    url: https://kokkai.ndl.go.jp/txt/120115254X02420200612/5
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2023年11月20日 代表質問
+    date: "2023-11-20"
+    url: https://kokkai.ndl.go.jp/txt/121205254X00720231120/46
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 議院運営委員会 2023年10月27日 委員の発言
+    date: "2023-10-27"
+    url: https://kokkai.ndl.go.jp/txt/121214024X00520231027/58
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s9
+    type: 会計検査院
+    publisher: 会計検査院
+    title: 予備費の使用等の状況に関する会計検査の結果について（概要）
+    date: "2023-09-15"
+    url: https://www.jbaudit.go.jp/pr/kensa/result/5/pdf/050915_gaiyou.pdf
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2026年6月4日 内閣総理大臣の補正予算の説明（一般予備費の追加と中東情勢等対応予備費の創設）
+    date: "2026-06-04"
+    url: https://kokkai.ndl.go.jp/txt/122105261X01420260604/5
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s11
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 予算委員会 2026年6月4日 財務大臣の答弁（使い道の範囲は予算総則に書いてある）
+    date: "2026-06-04"
+    url: https://kokkai.ndl.go.jp/txt/122105261X01420260604/217
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s12
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 内閣委員会 2026年11月5日 経済産業省大臣官房政策統括調整官の答弁（予備費から燃料油の基金へ追加）
+    date: "2026-11-05"
+    url: https://kokkai.ndl.go.jp/txt/122214889X00320261105/67
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s13
+    type: 政府資料
+    publisher: 財務省
+    title: 財務省主計局「令和4年度決算の説明」
+    date: null
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2022/kessan_04_zenntaibann.pdf
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s14
+    type: 政府資料
+    publisher: 財務省
+    title: 財務省主計局「令和5年度決算の説明」
+    date: null
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2023/kessan_05_zenntaibann.pdf
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s15
+    type: 政府資料
+    publisher: 財務省
+    title: 財務省主計局「令和6年度決算の説明」
+    date: null
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2024/kessan_06_zenntaibann.pdf
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s16
+    type: 政府資料
+    publisher: 財務省
+    title: 財務省主計局「令和7年度決算の説明」
+    date: null
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/account/fy2025/kessan_07_zenntaibann.pdf
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s17
+    type: 会計検査院
+    publisher: 会計検査院
+    title: 予備費の使用等の状況に関する会計検査の結果について（報告書本文）13頁「38事項9兆1420億余円の使用決定」・17頁「16事項…4兆6185億余円の予算が配賦」
+    date: "2023-09-15"
+    url: https://report.jbaudit.go.jp/org/pdf/050915_zenbun.pdf
+    accessed: "2026-12-09"
+    archive_url: null
+  - id: s18
+    type: 統計
+    publisher: 財務省
+    title: 財務省「財政統計」第15表 平成８年度以降一般会計予備費使用状況（平成30年度 194,512百万円）
+    date: null
+    url: https://www.mof.go.jp/policy/budget/reference/statistics/15.xlsx
+    accessed: "2026-12-10"
+    archive_url: null
+  - id: s19
+    type: 政府資料
+    publisher: 財務省
+    title: 令和８年度一般会計補正予算（第２号）等について（補正予算案、令和８年12月25日）
+    date: "2026-12-25"
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/hosei261225b.pdf
+    accessed: "2026-12-25"
+    archive_url: null
+  - id: s20
+    type: 政府資料
+    publisher: 財務省
+    title: 令和９年度一般会計歳入歳出概算（令和８年12月25日閣議決定）
+    date: "2026-12-25"
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/03.pdf
+    accessed: "2026-12-25"
+    archive_url: null
+  - id: s21
+    type: 政府資料
+    publisher: 財務省
+    title: 令和９年度予算のポイント（政府案）2頁
+    date: "2026-12-25"
+    url: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/01.pdf
+    accessed: "2026-12-25"
+    archive_url: null
+last_checked: "2026-12-25"

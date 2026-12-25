@@ -1,0 +1,176 @@
+---
+// トップ。最初の画面で「何のサイトか」と「読みたくなる取っ掛かり」を見せ、細かい入口は /tax/・/spending/ に任せる。
+// 並び：①一言の説明 ②「説明と実態」の数字カード（事例の hook） ③自分の負担（計算機） ④国の予算の図 ⑤入口 ⑥最近の出来事
+// カードを足す・替えるときは、事例の YAML の hook を書く（出典は validate が確かめる）。
+import Base from '../layouts/Base.astro';
+import { load, fmtDate, sortKey, lastChecked, todayKey } from '../lib/data.mjs';
+import { loadCalcParams } from '../lib/params.mjs';
+import { calculate } from '../lib/calc.mjs';
+import { u } from '../lib/url.mjs';
+import HookCard from '../components/HookCard.astro';
+import { SECTIONS } from '../lib/sections.mjs';
+import fs from 'node:fs';
+import { parse as parseCsv } from 'csv-parse/sync';
+
+const { cases, datasets } = load();
+
+// ② 数字カード：hook のある事例を hook.order の順に4枚（残りは事例の一覧・各事例のページに出る）
+const hooks = cases.filter((c) => c.hook).sort((a, b) => a.hook.order - b.hook.order).slice(0, 4);
+
+// ③ 計算機の例：単身・東京・年収500万円の会社員。計算は計算機と同じ関数
+const Y = loadCalcParams();
+const example = { income: 5_000_000, work: 'employee', age: 35, prefecture: '東京都', children: [] };
+const calcYears = ['2000', '2026'].filter((y) => Y[y]);
+const calcRows = calcYears.map((y) => ({ y, r: calculate(Y[y].params, Y[y].grades, Y[y].healthRates[example.prefecture], example) }));
+const man = (v: number) => (v / 10000).toFixed(1);
+
+// ④ 国の予算（一般会計の歳出、最新年度）
+const flow = parseCsv(fs.readFileSync('data/flow/general_account.csv', 'utf8'), { columns: true, comment: '#', skip_empty_lines: true, trim: true });
+const latestFy = flow.map((r: any) => r.fiscal_year).sort().at(-1);
+const out = flow.filter((r: any) => r.fiscal_year === latestFy && r.side === '歳出');
+const kind = out[0]?.kind;
+const totalOut = out.reduce((a: number, r: any) => a + Number(r.amount_oku), 0);
+const TOP = ['社会保障', '国債費', '地方交付税交付金等'];
+const parts = [
+  ...TOP.map((g) => ({ g, v: out.filter((r: any) => r.group === g).reduce((a: number, r: any) => a + Number(r.amount_oku), 0) })),
+  { g: 'その他（防衛・公共事業・文教など）', v: out.filter((r: any) => !TOP.includes(r.group)).reduce((a: number, r: any) => a + Number(r.amount_oku), 0) },
+].map((p, i) => ({ ...p, pct: (p.v / totalOut) * 100, color: ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--text-2)'][i] }));
+// 歳入（同じ年度）：税収・公債金（借金）・その他収入。group の名前のまま 3つに分ける
+const inc = flow.filter((r: any) => r.fiscal_year === latestFy && r.side === '歳入');
+const totalIn = inc.reduce((a: number, r: any) => a + Number(r.amount_oku), 0);
+const IN_GROUPS = [['税収', 'var(--s1)'], ['公債金（借金）', 'var(--s2)'], ['その他収入', 'var(--text-2)']];
+const inParts = IN_GROUPS.map(([g, color]) => {
+  const v = inc.filter((r: any) => r.group === g).reduce((a: number, r: any) => a + Number(r.amount_oku), 0);
+  return { g, v, pct: (v / totalIn) * 100, color };
+}).filter((p) => p.v > 0);
+const budgetSrc = datasets.get(out[0]?.source_id);
+const fyLabel = latestFy?.replace('FY', '') + '年度';
+
+const humanN = cases.filter((c) => c.reviewed_by_human).length;
+// ⑥ 最近の出来事（ビルドした日までの3件）
+const now = todayKey();
+const recent = cases.flatMap((c) => c.timeline.map((t) => ({ ...t, c })))
+  .filter((e) => sortKey(e.date) <= now).sort((a, b) => sortKey(b.date) - sortKey(a.date)).slice(0, 3);
+---
+<Base title="税金と支出の記録" checkedLabel="載せている事例のうち、いちばん新しい確認日" lastChecked={lastChecked(cases.map((c) => c.last_checked))}
+  description="日本の税と支出について、始まったときの説明と、その後の実態を一次資料で並べる記録">
+  <section class="hero">
+    <h1>税金と支出の記録</h1>
+    <p class="hero-q">「2年間だけ」「復興のため」——<br />始まったときの説明は、その後どうなった？</p>
+    <p class="lead">法律の条文・国会会議録・政府の資料をもとに、当初の説明と今の姿を並べています。</p>
+  </section>
+
+  <h2>説明と実態</h2>
+  <p class="scope">各カードの左は始まったときの説明や当初の値、右は今の値です。日付は「いつ時点か」を、出典は各事例のページに示しています。物価の変化は調整していません。</p>
+  <ul class="hooks">
+    {hooks.map((c) => <li><HookCard c={c} /></li>)}
+  </ul>
+  <p class="more"><a href={u('/tax/cases/')}>税の事例をすべて見る →</a>　<a href={u('/spending/cases/')}>支出の事例をすべて見る →</a></p>
+
+  {calcRows.length === 2 && calcRows.every((x) => x.r.total != null) && (
+    <section class="calc-teaser">
+      <h2>あなたの負担は？</h2>
+      <p class="ct-cond">年収500万円・単身・東京の会社員の場合、税と社会保険料は</p>
+      <div class="ct-row">
+        {calcRows.map(({ y, r }, i) => (
+          <>
+            {i > 0 && <span class="h-arrow" aria-hidden="true">→</span>}
+            <div class="ct-col"><span class="h-cap-top">{y}年の制度</span><span class="ct-val">{man(r.total)}<small>万円</small></span><span class="ct-sub">年収の{(r.burdenRate * 100).toFixed(1)}%</span></div>
+          </>
+        ))}
+      </div>
+      <p class="ct-note">同じ額面の年収に、それぞれの年の税率・控除・保険料率を当てはめた概算です。賃金の伸びを反映した比べ方もできます。</p>
+      <p><a class="button" href={u('/calculator/')}>自分の条件で計算する →</a></p>
+    </section>
+  )}
+
+  <section>
+    <h2>国の予算は、どこから来て、何に使われている？</h2>
+    <p class="ct-cond">{fyLabel}の一般会計（{kind}）<br /><strong class="big">{(totalOut / 10000).toFixed(1)}兆円</strong></p>
+    <h3 class="bar-h">入るお金（歳入）</h3>
+    <div class="bar" role="img" aria-label={inParts.map((p) => `${p.g} ${p.pct.toFixed(1)}%`).join('、')}>
+      {inParts.map((p) => <span style={`width:${p.pct}%;background:${p.color}`}></span>)}
+    </div>
+    <ul class="bar-legend">
+      {inParts.map((p) => <li><span class="sw" style={`background:${p.color}`}></span>{p.g}<strong>{p.pct.toFixed(1)}%</strong><span class="amt">{(p.v / 10000).toFixed(1)}兆円</span></li>)}
+    </ul>
+    <h3 class="bar-h">使うお金（歳出）</h3>
+    <div class="bar" role="img" aria-label={parts.map((p) => `${p.g} ${p.pct.toFixed(1)}%`).join('、')}>
+      {parts.map((p) => <span style={`width:${p.pct}%;background:${p.color}`}></span>)}
+    </div>
+    <ul class="bar-legend">
+      {parts.map((p) => <li><span class="sw" style={`background:${p.color}`}></span>{p.g}<strong>{p.pct.toFixed(1)}%</strong><span class="amt">{(p.v / 10000).toFixed(1)}兆円</span></li>)}
+    </ul>
+    {budgetSrc && <p class="src">出典：{budgetSrc.publisher}「{budgetSrc.name}」（取得日 {fmtDate(budgetSrc.accessed)}）。成立した当初予算も同じ額。補正予算は含まない。入るお金のうち公債金（借金）が、特定の使い道に充てられるわけではありません（財務省の注）。</p>}
+    <p class="src">2027年度は、総額151.7兆円の政府案が2026年12月25日に閣議決定されました（国会で成立する前。<a href={datasets.get('ds-mof-budget-fy2027-gaisan').url}>財務省の概算</a>）。図は、成立してから入れ替えます。</p>
+    <p class="more"><a href={u('/spending/flow/')}>歳入（借金を含む）と歳出の内訳を見る →</a></p>
+  </section>
+
+  <h2>テーマから探す</h2>
+  <div class="hubs">
+    {(['tax', 'spending'] as const).map((side) => (
+      <section class={`hub-mini ${side}`}>
+        <h3>{SECTIONS[side].title}</h3>
+        <ul>
+          {SECTIONS[side].pages.map((p) => <li><a href={u(p.path)}>{p.title}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <h2>最近の出来事</h2>
+  <ul class="recent">
+    {recent.map((t) => <li><span class="r-date">{fmtDate(t.date)}</span><a href={u(`/${t.c.side}/cases/${t.c.id}/`)}>{t.c.title}</a><span class="r-ev">{t.event}</span></li>)}
+  </ul>
+  <p class="more"><a href={u('/timeline/')}>年表をすべて見る →</a></p>
+
+  <details class="legend">
+    <summary>このサイトの読み方（確認状況の意味など）</summary>
+    <ul class="legend-list">
+      <li><span class="badge ok">AI が出典と照合・人は未確認</span> 法律・国会会議録・政府や会計検査院の資料の該当箇所を、AI が開いて確かめた事例。人の確認はまだです</li>
+      <li><span class="badge todo">一部未確認</span> 本サイトがまだ確かめていない点が残る事例。何が未確認かは、事例のページの「確認状況」にあります</li>
+      <li>どの事例も「事実」「政府側の説明」「指摘されている問題点」を分けて書いています。言葉の意味は<a href={u('/glossary/')}>用語集</a>へ。</li>
+      <li>内容は AI が下書きし、一次資料と照合しています。AI の照合には見落としがありえます。人が確かめた事例には「人が確認済み」と出します（今は{humanN}件）。</li>
+    </ul>
+  </details>
+</Base>
+<style>
+  .hero { padding: 8px 0 4px; }
+  .hero h1 { margin-bottom: 8px; }
+  .hero-q { font-size: 1.35rem; font-weight: 700; line-height: 1.55; margin: 8px 0; }
+  .scope { font-size: 14px; color: var(--text-2); margin: 0 0 8px; }
+  .hooks { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .h-cap-top { font-size: 12px; color: var(--text-2); }
+  .h-arrow { font-size: 1.4rem; color: var(--text-2); padding-bottom: 2px; }
+  .more { font-size: 15px; }
+  .calc-teaser .ct-row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+  .ct-col { display: flex; flex-direction: column; }
+  .ct-val { font-size: 2rem; font-weight: 800; line-height: 1.2; }
+  .ct-val small { font-size: 1rem; font-weight: 700; margin-left: 2px; }
+  .ct-sub { font-size: 14px; color: var(--text-2); }
+  .ct-cond { margin-bottom: 6px; }
+  .ct-note { font-size: 13px; color: var(--text-2); }
+  .button { display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--s1); color: #fff; text-decoration: none; font-weight: 700; }
+  .big { font-size: 1.4rem; }
+  .bar-h { font-size: 15px; margin: 14px 0 6px; }
+  .bar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--bg); }
+  .bar span { display: block; height: 100%; }
+  .bar-legend { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; }
+  .bar-legend li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .bar-legend strong { margin-left: auto; }
+  .bar-legend .amt { width: 5.5em; text-align: right; color: var(--text-2); font-size: 14px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .src { font-size: 13px; color: var(--text-2); }
+  .hubs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .hub-mini { border-top: 4px solid var(--s1); background: var(--surface); border-radius: 0 0 8px 8px; padding: 4px 16px 8px; }
+  .hub-mini.spending { border-top-color: var(--s2); }
+  .hub-mini h3 { margin: 10px 0 4px; }
+  .hub-mini ul { padding-left: 1.2em; margin: 0; }
+  .hub-mini li { margin: 4px 0; }
+  .recent { list-style: none; padding: 0; }
+  .recent li { display: flex; flex-direction: column; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .r-date { font-size: 13px; color: var(--text-2); }
+  .r-ev { font-size: 14px; color: var(--text-2); }
+  .legend { margin-top: 2em; font-size: 15px; }
+  .legend summary { cursor: pointer; color: var(--s1); }
+</style>

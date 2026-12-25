@@ -1,0 +1,28 @@
+---
+// サイト内の検索（Pagefind）。索引はビルドのときに dist/pagefind に作る（npm run build）。
+// 検索は見ている人のブラウザの中だけで行い、入力した語をこのサイトの外にも、サーバーにも送らない（索引のファイルを読むだけ）。
+// 見た目を変えたいときは <style>、検索の設定は <script> の PagefindUI の引数。
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url.mjs';
+---
+<Base title="サイト内の検索" lastChecked={null} noSearch description="事例・用語・データの説明を、言葉で探せます。">
+  <h1>サイト内の検索</h1>
+  <p class="lead">事例・用語集・データの説明から探します。例：「暫定」「給付金」「事務費」「国民負担率」</p>
+  <div id="search"></div>
+  <noscript><p class="note">検索には JavaScript が必要です。<a href={u('/tax/cases/')}>税の事例の一覧</a>・<a href={u('/spending/cases/')}>支出の事例の一覧</a>・<a href={u('/glossary/')}>用語集</a>から探せます。</p></noscript>
+  <p class="note">入力した語は、お使いのブラウザの中だけで使います。このサイトのサーバーや外部のサービスには送りません。</p>
+  <link rel="stylesheet" href={u('/pagefind/pagefind-ui.css')} />
+  <script is:inline define:vars={{ bundle: u('/pagefind/') }}>
+    const s = document.createElement('script');
+    s.src = bundle + 'pagefind-ui.js';
+    s.onload = () => {
+      const ui = new PagefindUI({ element: '#search', bundlePath: bundle, showSubResults: true, showImages: false, resetStyles: false, autofocus: true });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    };
+    document.head.appendChild(s);
+  </script>
+</Base>
+<style>
+  #search { --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--text); --pagefind-ui-background: var(--bg); --pagefind-ui-border: var(--rule); --pagefind-ui-tag: var(--surface); --pagefind-ui-font: inherit; margin: 12px 0 20px; }
+</style>

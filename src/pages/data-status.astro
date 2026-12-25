@@ -1,0 +1,77 @@
+---
+// データ取込状況。data/ と SOURCES.yaml から、ビルドのときに数える。
+// 「網羅」の意味：対象の公式公開データのうち、本サイトが取得・確認できた範囲だけ（非公開情報・再委託先・最終受益者は含まない）。
+// 次回の更新の予定を変えたいときは、下の PLAN。
+import fs from 'node:fs';
+import { parse as parseCsv } from 'csv-parse/sync';
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url.mjs';
+import { load, fmtDate, lastChecked, sortKey } from '../lib/data.mjs';
+import { loadCalcParams, loadHouseholdSpending, loadWageGrowth } from '../lib/params.mjs';
+const { cases, datasets, rates, brackets, burden, flow, rs, supp, reserve } = load();
+const csv = (f) => parseCsv(fs.readFileSync(`data/revenue/${f}`, 'utf8'), { columns: true, comment: '#', skip_empty_lines: true, trim: true });
+const years = (rows, key) => { const v = rows.map((r) => r[key]).filter(Boolean).sort((a, b) => sortKey(a) - sortKey(b)); return v.length ? `${fmtDate(v[0])}〜${fmtDate(v.at(-1))}` : '—'; };
+const calcYears = Object.keys(loadCalcParams()).sort();
+const wage = loadWageGrowth();
+const household = loadHouseholdSpending();
+const count = (side, status) => cases.filter((c) => c.side === side && (!status || c.verification === status)).length;
+const partial = (side) => cases.filter((c) => c.side === side && c.open_points.length).length;
+const human = (side) => cases.filter((c) => c.side === side && c.reviewed_by_human).length;
+const PLAN = {
+  rates: '税制改正の法律が成立・施行したとき',
+  burden: '財務省が国民負担率を公表したとき（例年2月ごろ）',
+  flow: '翌年度の予算の政府案が閣議決定されたとき（例年12月）と、予算が成立したとき。決算の内訳は未取り込み',
+  revenue: '財務省が財政関係基礎データを更新したとき（例年4月）と、決算が出たとき（例年7月ごろ）',
+  supp: '補正予算が成立したとき',
+  reserve: '財務省が決算の説明を公表したとき（例年11月ごろ）',
+  rs: '行政事業レビューの新しい年度のシートが公表されたとき',
+  cases: '事例ごとに「最終確認日」を表示。一部未確認の点から順に、一次資料で確かめる',
+  calc: '税制改正・保険料率の改定のとき（協会けんぽは例年3月）。2000年は健康保険の等級表が見つかったら直す',
+  wage: '毎月勤労統計の年平均が公表されたとき（例年2月の速報、確報は夏ごろ）',
+  household: '家計調査の年報が公表されたとき（例年夏ごろ）',
+};
+const rows = [
+  { name: '税・負担の事例', file: 'data/cases/', range: `税 ${count('tax')}件（AI が照合 ${count('tax', '確認済み')}、うち一部未確認 ${partial('tax')}。人が確認済み ${human('tax')}）`, plan: PLAN.cases },
+  { name: '支出の事例', file: 'data/cases/', range: `支出 ${count('spending')}件（AI が照合 ${count('spending', '確認済み')}、うち一部未確認 ${partial('spending')}。人が確認済み ${human('spending')}）`, plan: PLAN.cases },
+  { name: '基幹税の税率', file: 'data/rates/rates.csv', range: `${rates.length}行、${years(rates, 'effective_date')}`, plan: PLAN.rates },
+  { name: '所得税の税率の刻み', file: 'data/rates/income_tax_brackets.csv', range: `${brackets.length}行`, plan: PLAN.rates },
+  { name: '国民負担率', file: 'data/burden/burden.csv', range: `${burden.length}年度分、${years(burden, 'fiscal_year')}`, plan: PLAN.burden },
+  { name: '一般会計の歳入・歳出', file: 'data/flow/general_account.csv', range: `${years(flow, 'fiscal_year')}（当初予算）`, plan: PLAN.flow },
+  { name: '一般会計の税収の見積もりと決算', file: 'data/revenue/tax_estimate_vs_actual.csv', range: years(csv('tax_estimate_vs_actual.csv'), 'fiscal_year'), plan: PLAN.revenue },
+  { name: '税目別の税収（決算）', file: 'data/revenue/tax_by_item.csv', range: years(csv('tax_by_item.csv'), 'fiscal_year'), plan: PLAN.revenue },
+  { name: '公債の発行額', file: 'data/revenue/bond_issuance.csv', range: years(csv('bond_issuance.csv'), 'fiscal_year'), plan: PLAN.revenue },
+  { name: '補正予算', file: 'data/revenue/supplementary_budget.csv', range: years(supp, 'fiscal_year'), plan: PLAN.supp },
+  { name: '予備費', file: 'data/revenue/reserve_funds.csv', range: years(reserve, 'fiscal_year'), plan: PLAN.reserve },
+  { name: '計算機の税制・保険料', file: 'data/params/YYYY.yaml', range: `${calcYears.join('・')}年`, plan: PLAN.calc },
+  { name: '賃金の伸び（計算機）', file: 'data/params/wage_growth.csv', range: `${wage[0].year}〜${wage.at(-1).year}年の年平均の前年比`, plan: PLAN.wage },
+  { name: '家計調査の支出（計算機の消費税の概算）', file: 'data/params/household_spending.csv', range: `${[...new Set(household.map((r) => r.survey_year))].join('・')}年の年間収入五分位`, plan: PLAN.household },
+  { name: '行政事業レビュー', file: 'data/rs/projects.json', range: `事例に関係する${rs.size}事業（2025・2026年度シート）`, plan: PLAN.rs },
+];
+const ds = [...datasets.values()];
+---
+<Base title="データ取込状況" lastChecked={lastChecked(ds.map((d) => d.accessed))}>
+  <h1>データ取込状況</h1>
+  <p class="lead">本サイトが使っているデータと、取り込んだ範囲です。「取り込んだ範囲」は、公式に公開されたデータのうち本サイトが取得・確認できた部分だけで、非公開の情報や、再委託先・最終的に受け取った人は含みません。</p>
+  <h2>データごとの範囲</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">データ</th><th scope="col">取り込んだ範囲</th><th scope="col">次に更新するとき</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><th scope="row">{r.name}<br />{r.file.endsWith('.csv') && !r.file.startsWith('data/rs/') ? <a href={u(`/${r.file}`)} download><code>{r.file}</code></a> : <code>{r.file}</code>}</th><td>{r.range}</td><td>{r.plan}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <h2>出典の資料（{ds.length}件）</h2>
+  <p>取得した資料は、ハッシュ（sha256）を記録しています。同じ資料をもう一度取って、変わっていないかを確かめられます（リポジトリの <code>scripts/fetch-raw.sh</code>）。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">資料</th><th scope="col">発行元</th><th scope="col">状態</th><th scope="col">取得日</th><th scope="col">利用条件</th></tr></thead>
+      <tbody>{ds.map((d) => <tr><th scope="row"><a href={d.url}>{d.name}</a></th><td>{d.publisher}</td><td>{d.status}</td><td class="nw">{d.accessed ? fmtDate(d.accessed) : '—'}</td><td>{d.license}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <h2>まだ取り込んでいないもの（主なもの）</h2>
+  <ul>
+    <li>基金シート（行政事業レビュー）：ダウンロードのページに CSV が無い</li>
+    <li>一般会計の歳入・歳出の内訳のうち、補正予算後と決算の額</li>
+    <li>報道の出典</li>
+  </ul>
+</Base>
+<style>.nw { white-space: nowrap; }</style>

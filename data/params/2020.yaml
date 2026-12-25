@@ -1,0 +1,175 @@
+# 計算機のパラメータ（2020年）。金額は円、率は小数（0.05 = 5%）。
+# 各ブロックの source は data/SOURCES.yaml の id、article はその資料のどこを読んだか。
+# 「upto」は「その金額以下」。null は上限なし。
+year: 2020
+label: 2020年（令和2年）
+basis:
+  income_tax: 2020年（令和2年）分の所得税
+  resident_tax: 2020年の所得にかかる2021年度（令和3年度）分の住民税
+  social_insurance: 2020年4月時点の料率と等級を12か月分に当てはめる（賞与は無いものとする）
+
+income_tax:
+  employment_deduction:
+    source: [ds-egov-shotokuzei-ho-20200101]
+    article: 所得税法第28条第3項
+    min: 550000
+    special_min: null
+    brackets:
+      - { upto: 1800000, rate: 0.40, plus: -100000 }
+      - { upto: 3600000, rate: 0.30, plus: 80000 }
+      - { upto: 6600000, rate: 0.20, plus: 440000 }
+      - { upto: 8500000, rate: 0.10, plus: 1100000 }
+      - { upto: null, rate: 0, plus: 1950000 }
+  income_adjustment:
+    source: [ds-egov-sotokuho-20200101]
+    article: 租税特別措置法第41条の3の3第1項
+    threshold: 8500000
+    cap: 10000000
+    rate: 0.10
+    dependent_age_under: 23
+  basic_deduction:
+    source: [ds-egov-shotokuzei-ho-20200101]
+    article: 所得税法第86条第1項
+    tiers:
+      - { upto: 24000000, amount: 480000 }
+      - { upto: 24500000, amount: 320000 }
+      - { upto: 25000000, amount: 160000 }
+      - { upto: null, amount: 0 }
+  spouse:
+    source: [ds-egov-shotokuzei-ho-20200101]
+    article: 所得税法第2条第1項第33号・第33号の2、第83条、第83条の2
+    dependent_income_limit: 480000
+    special_income_limit: 1330000
+    elderly_age: 70
+    deduction_tiers:
+      - { upto: 9000000, general: 380000, elderly: 480000 }
+      - { upto: 9500000, general: 260000, elderly: 320000 }
+      - { upto: 10000000, general: 130000, elderly: 160000 }
+    special_table:
+      - { upto: 950000, amount: 380000 }
+      - { upto: 1000000, amount: 360000 }
+      - { upto: 1050000, amount: 310000 }
+      - { upto: 1100000, amount: 260000 }
+      - { upto: 1150000, amount: 210000 }
+      - { upto: 1200000, amount: 160000 }
+      - { upto: 1250000, amount: 110000 }
+      - { upto: 1300000, amount: 60000 }
+      - { upto: 1330000, amount: 30000 }
+    special_factor:
+      - { upto: 9000000, num: 1, den: 1 }
+      - { upto: 9500000, num: 2, den: 3 }
+      - { upto: 10000000, num: 1, den: 3 }
+  dependents:
+    source: [ds-egov-shotokuzei-ho-20200101]
+    article: 所得税法第2条第1項第34号〜第34号の4、第84条
+    income_limit: 480000
+    min_age: 16
+    general: 380000
+    specific: { min_age: 19, max_age: 22, amount: 630000 }
+    elderly: { min_age: 70, amount: 480000 }
+  rates:
+    source: [ds-egov-shotokuzei-ho-20200101]
+    article: 所得税法第89条第1項
+    round_taxable_to: 1000
+    brackets:
+      - { upto: 1950000, rate: 0.05 }
+      - { upto: 3300000, rate: 0.10 }
+      - { upto: 6950000, rate: 0.20 }
+      - { upto: 9000000, rate: 0.23 }
+      - { upto: 18000000, rate: 0.33 }
+      - { upto: 40000000, rate: 0.40 }
+      - { upto: null, rate: 0.45 }
+  surtaxes:
+    - name: 復興特別所得税
+      rate: 0.021
+      source: [ds-egov-fukko-zaigen-20261201]
+      article: 復興財源確保法第9条・第13条
+  credits: []
+
+resident_tax:
+  fiscal_year: FY2021
+  source: [ds-egov-chihozei-ho-20210401, ds-egov-fukko-chihozei-tokurei]
+  article: 地方税法第32条第2項・第313条第2項・第38条・第292条・第310条・第314条の2・第314条の3・第37条・第314条の6、地方税の臨時特例法第2条（均等割に各500円を加算）
+  employment_deduction_uses_special_min: false
+  # 住民税の総所得金額は、所得税に関する法令の計算の例による（地方税法第32条第2項・第313条第2項）。租税特別措置法の所得金額調整控除も当てはまる
+  income_adjustment: true
+  rate: { prefecture: 0.04, municipality: 0.06 }
+  per_capita:
+    - { name: 道府県民税均等割, amount: 1000 }
+    - { name: 市町村民税均等割, amount: 3000 }
+    - { name: 均等割の復興特例（道府県）, amount: 500 }
+    - { name: 均等割の復興特例（市町村）, amount: 500 }
+  basic_deduction:
+    tiers:
+      - { upto: 24000000, amount: 430000 }
+      - { upto: 24500000, amount: 290000 }
+      - { upto: 25000000, amount: 150000 }
+      - { upto: null, amount: 0 }
+  spouse:
+    dependent_income_limit: 480000
+    special_income_limit: 1330000
+    deduction_tiers:
+      - { upto: 9000000, general: 330000, elderly: 380000 }
+      - { upto: 9500000, general: 220000, elderly: 260000 }
+      - { upto: 10000000, general: 110000, elderly: 130000 }
+    special_table:
+      - { upto: 1000000, amount: 330000 }
+      - { upto: 1050000, amount: 310000 }
+      - { upto: 1100000, amount: 260000 }
+      - { upto: 1150000, amount: 210000 }
+      - { upto: 1200000, amount: 160000 }
+      - { upto: 1250000, amount: 110000 }
+      - { upto: 1300000, amount: 60000 }
+      - { upto: 1330000, amount: 30000 }
+    special_factor:
+      - { upto: 9000000, num: 1, den: 1 }
+      - { upto: 9500000, num: 2, den: 3 }
+      - { upto: 10000000, num: 1, den: 3 }
+  dependents:
+    income_limit: 480000
+    general: 330000
+    specific: 450000
+    elderly: 380000
+  adjustment_credit:
+    income_limit: 25000000
+    threshold: 2000000
+    rate: 0.05
+    base: 50000
+    spouse_tiers:
+      - { upto: 9000000, general: 50000, elderly: 100000 }
+      - { upto: 9500000, general: 40000, elderly: 60000 }
+      - { upto: 10000000, general: 20000, elderly: 30000 }
+    dependent: { general: 50000, specific: 180000, elderly: 100000 }
+
+social_insurance:
+  employee:
+    health:
+      source: [ds-kyokai-kenpo-rates-fy2020]
+      fiscal_year: FY2020
+      note: 都道府県別の料率は data/params/kyokai_kenpo_rates.csv
+    care:
+      rate: 0.0179
+      min_age: 40
+      max_age: 64
+      source: [ds-kyokai-kenpo-rates-fy2020]
+    pension:
+      rate: 0.183
+      source: [ds-egov-kosei-nenkin-ho-20200401]
+      article: 厚生年金保険法第81条第4項
+    employment:
+      rate: 0.003
+      source: [ds-mhlw-koyo-rate-fy2020]
+      article: 一般の事業の労働者負担
+  self_employed:
+    national_pension_monthly:
+      amount: 16540
+      source: [ds-nenkin-kokunen-premium-history]
+      article: 令和2年4月〜令和3年3月
+
+# 消費税の概算（参考）。家計調査の年間収入五分位の支出から、税込みの支出に含まれる消費税（国＋地方）を逆算する
+consumption_tax:
+  source: [ds-egov-shohizei-ho-20191001, ds-egov-chihozei-ho-20191001]
+  survey_year: 2020
+  standard_pct: 10
+  reduced_pct: 8
+  note: 2019年10月からの標準税率10%・軽減税率8%（消費税法・地方税法の2019年10月1日の版）

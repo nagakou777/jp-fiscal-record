@@ -1,0 +1,15 @@
+---
+// 見つからないページ（GitHub Pages は 404.html を出す）。リンク切れの報告先も出す
+import Base from '../layouts/Base.astro';
+import { u, ISSUES_URL } from '../lib/url.mjs';
+---
+<Base title="ページが見つかりません" lastChecked={null} noSearch>
+  <h1>ページが見つかりません</h1>
+  <p>アドレスが変わったか、まだ無いページです。</p>
+  <ul>
+    <li><a href={u('/')}>トップへ</a></li>
+    <li><a href={u('/search/')}>サイト内を検索する</a></li>
+    <li><a href={u('/tax/cases/')}>税の事例</a>・<a href={u('/spending/cases/')}>支出の事例</a></li>
+  </ul>
+  <p class="note">このサイトの中のリンクから来た場合は、<a href={ISSUES_URL}>GitHub Issues</a>でお知らせください。</p>
+</Base>

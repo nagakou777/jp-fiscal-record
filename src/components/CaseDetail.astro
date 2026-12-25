@@ -1,0 +1,252 @@
+---
+// 事例の詳細（給付の数字）。税と支出の両方のページが使う。
+// 並びを変えたいときはこのファイル。文章はすべて data/cases/<id>.yaml から出す。
+import Base from '../layouts/Base.astro';
+import Cite from './Cite.astro';
+import Paras from './Paras.astro';
+import HookCard from './HookCard.astro';
+import PeriodChart from './PeriodChart.astro';
+import RsProjects from './RsProjects.astro';
+import RsAccounts from './RsAccounts.astro';
+import StatusSteps from './StatusSteps.astro';
+import TimelineAxis from './TimelineAxis.astro';
+import { load, fmtDate, sortKey, AI_AUDIT_DATE, checkLabel, adminCostRatio, benefitsOf, fmtYen, fmtAboutOku } from '../lib/data.mjs';
+import { diffParts } from '../lib/diff.mjs';
+import { u, ISSUES_URL } from '../lib/url.mjs';
+
+const { c } = Astro.props;
+const { categories, cases, changes } = load();
+const myChanges = changes.filter((x) => x.case_id === c.id);
+const fixes = myChanges.filter((x) => x.kind === '訂正');
+// 同じ分類の事例（同じ側・分類が1つでも重なるもの、4件まで）
+const related = cases.filter((x) => x.id !== c.id && x.side === c.side && x.category.some((k) => c.category.includes(k))).slice(0, 4);
+// 共有のリンク（各サービスの投稿画面を開くだけ。このサイトから外へ送るものは無い）
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareText = `${c.hook?.label ?? c.title}｜税金と支出の記録`;
+const enc = encodeURIComponent;
+const shares = [
+  { name: 'X', href: `https://x.com/intent/post?text=${enc(shareText)}&url=${enc(pageUrl)}` },
+  { name: 'LINE', href: `https://social-plugins.line.me/lineit/share?url=${enc(pageUrl)}` },
+  { name: 'Bluesky', href: `https://bsky.app/intent/compose?text=${enc(`${shareText} ${pageUrl}`)}` },
+];
+const host = (url: string) => { try { return new URL(url).hostname; } catch { return ''; } };
+const order = c.sources.map((s) => s.id);
+const timeline = [...c.timeline].sort((a, b) => sortKey(a.date) - sortKey(b.date));
+const revisions = c.legal_basis.flatMap((lb) => (lb.revisions.length ? lb.revisions : [null]).map((r) => ({ lb, r })));
+// 読む時間の目安（本文の文字数を1分500字で割る。参考：Full Fact の「2分で読める」）
+const chars = [c.summary, c.original_claim.text, c.current_state.text, c.government_rationale.text, ...c.criticisms.map((x) => x.text), ...c.timeline.map((t) => t.event)]
+  .filter(Boolean).join('').length;
+const minutes = Math.max(1, Math.round(chars / 500));
+const bs = benefitsOf(c);
+const ck = checkLabel(c);
+// 照合した日：全事例の点検の日と、その事例を確かめ直した日の新しいほう
+const checkedOn = [AI_AUDIT_DATE, c.last_checked].sort().at(-1);
+---
+<Base title={c.title} lastChecked={c.last_checked} description={c.summary} ogImage={`/og/${c.id}.png`}
+  crumbs={[['/', 'トップ'], [`/${c.side}/`, c.side === 'tax' ? '税・保険料' : '支出'], [`/${c.side}/cases/`, c.side === 'tax' ? '税の事例' : '支出の事例']]}>
+  <h1>{c.title}</h1>
+  <!-- 見出しの下の1行：状態を一番目立たせ、確認状況は小さな文字で添える -->
+  <p class="status-line">
+    <span class="st">{c.status}</span>
+    <span class="vf">{ck.ok ? <span class="ok-mark">✓</span> : '? '} {ck.text}（{fmtDate(checkedOn)}）</span>
+    {ck.partial && <span class="vf part">一部未確認</span>}
+
+    <span class="read-time">約{minutes}分で読めます</span>
+  </p>
+  {fixes.length > 0 && (
+    <aside class="fix" aria-label="訂正のお知らせ">
+      <strong>訂正しました</strong>
+      <ul>{fixes.map((x) => <li>{fmtDate(x.date)}：{x.text}<br /><span class="ba">訂正前：{x.before}／訂正後：{x.after}</span></li>)}</ul>
+    </aside>
+  )}
+  <p class="summary">{c.summary}<Cite ids={c.summary_source_ids} order={order} /></p>
+  {c.hook && <div class="hook-top"><HookCard c={c} mode="plain" order={order} /></div>}
+  {c.periods && <PeriodChart c={c} order={order} />}
+
+  <nav class="toc" aria-label="このページの目次">
+    このページの内容
+    <ol>
+      <li><a href="#basic">基本情報</a></li>
+      <li><a href="#compare">当初の説明と現在</a></li>
+      {bs.length > 0 && <li><a href="#benefit">給付の数字</a></li>}
+      <li><a href="#history">経緯</a></li>
+      {c.legal_basis.length > 0 && <li><a href="#law">根拠条文の変化</a></li>}
+      <li><a href="#gov">政府側の説明</a></li>
+      <li><a href="#crit">指摘されている問題点</a></li>
+      <li><a href="#src">出典</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="basic">基本情報</h2>
+  <StatusSteps c={c} />
+  <dl class="basic">
+    {c.tax_type && <><dt>{c.side === 'tax' ? '税目など' : '種類'}</dt><dd>{c.tax_type}</dd></>}
+    <dt>状態</dt><dd>{c.status}{c.bill_status && `（国会：${c.bill_status}）`}{c.current_state.as_of && `（${fmtDate(c.current_state.as_of)}時点）`}</dd>
+    <dt>本サイトの分類</dt><dd>{c.category.map((id) => <span class="badge">{categories.get(id)?.label ?? id}</span>)}</dd>
+  </dl>
+
+  <h2 id="compare" class="sr-only">当初の説明と現在</h2>
+  <div class="compare">
+    <section class="then">
+      <h3>当初の説明</h3>
+      <Paras text={c.original_claim.text} ids={c.original_claim.source_ids} order={order} />
+    </section>
+    <section class="now">
+      <h3>現在{c.current_state.as_of && <span class="asof">（{fmtDate(c.current_state.as_of)}時点）</span>}</h3>
+      <Paras text={c.current_state.text} ids={c.current_state.source_ids} order={order} />
+    </section>
+  </div>
+
+  {bs.length > 0 && (
+    <>
+      <h2 id="benefit">給付の数字</h2>
+      {bs.map((b) => { const ratio = adminCostRatio(b); return (<>
+      {bs.length > 1 && <h3>{b.name}（{fmtDate(b.fiscal_year)}）</h3>}
+      <table class="benefit">
+        <tbody>
+          <tr><th scope="row">対象</th><td>{b.target}</td></tr>
+          <tr><th scope="row">金額</th><td>{b.amount_per}</td></tr>
+          <tr><th scope="row">給付額（{b.budget.kind}）</th><td>{fmtYen(b.budget.payment_yen)}<Cite ids={b.budget.source_ids} order={order} /></td></tr>
+          <tr><th scope="row">事務費（{b.budget.kind}）</th><td>{fmtYen(b.budget.admin_cost_yen)}</td></tr>
+          <tr><th scope="row">事務費率</th><td>{ratio == null ? '—' : `${ratio.toFixed(1)}%`}（事務費 ÷ 給付額。本サイトの計算）</td></tr>
+          {b.paid && <tr><th scope="row">給付済みの額</th><td>{fmtYen(b.paid.amount_yen)}（{fmtDate(b.paid.as_of)}時点）<Cite ids={b.paid.source_ids} order={order} /></td></tr>}
+          {b.paid?.admin_cost_yen != null && <tr><th scope="row">実際に使った事務費（執行）</th><td>{fmtAboutOku(b.paid.admin_cost_yen)}（{fmtDate(b.paid.as_of)}時点。給付済みの額の{((b.paid.admin_cost_yen / b.paid.amount_yen) * 100).toFixed(1)}%）{b.paid.admin_note && <>。{b.paid.admin_note}</>}<Cite ids={b.paid.admin_source_ids ?? []} order={order} /></td></tr>}
+          <tr><th scope="row">支給開始までの期間</th><td>{b.lead_time.text ?? '本サイトではまだ確かめていません'}<Cite ids={b.lead_time.source_ids} order={order} /></td></tr>
+        </tbody>
+      </table>
+      </>); })}
+    </>
+  )}
+
+  <h2 id="history">経緯</h2>
+  {!c.periods && <TimelineAxis events={timeline} />}
+  <table>
+    <tbody>
+      {timeline.map((t, i) => (
+        <tr><th scope="row" style="white-space:nowrap">{!c.periods && <span class="tnum">{i + 1}</span>}{fmtDate(t.date)}</th><td>{t.event}<Cite ids={t.source_ids} order={order} /></td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  {c.legal_basis.length > 0 && <h2 id="law">根拠条文の変化</h2>}
+  {c.legal_basis.length > 0 && revisions.length === 0 && <p>条文の差分はありません（e-Gov 法令検索の収録範囲外。経緯は国会会議録などで示しています）。</p>}
+  {revisions.map(({ lb, r }) => {
+    const d = r && diffParts(r.before, r.after);
+    return (
+      <section>
+        <h3>{lb.law_title} {lb.article}<span class="badge">{lb.role}</span></h3>
+        {!r && <p>この条の改正の記録はありません。</p>}
+        {r && (
+          <>
+            <p>{r.amending_law}（{r.amending_law_number}）{r.promulgated ? `公布 ${fmtDate(r.promulgated)}・施行 ${fmtDate(r.effective)}` : `未成立（成立した場合の施行 ${fmtDate(r.effective)}）`}<Cite ids={r.source_ids} order={order} /></p>
+            {r.summary && <p>{r.summary}</p>}
+            <div class="diff">
+              <div><strong>改正前</strong><br />
+                {r.before == null ? <span>（この条は無かった）</span> : d ? <>{d.head}<del>{d.removed}</del>{d.tail}</> : r.before}
+              </div>
+              <div><strong>改正後</strong><br />
+                {r.after == null ? <span>（この条は削られた）</span> : d ? <>{d.head}<ins>{d.added}</ins>{d.tail}</> : r.after}
+              </div>
+            </div>
+          </>
+        )}
+      </section>
+    );
+  })}
+  {c.legal_basis.length > 0 && <p class="note">条文の差分は e-Gov 法令検索の収録範囲（おおむね2017年ごろ以降の版）に限られます。差分は施行日を基準にしており、成立日・公布日とは異なります。正確な条文は e-Gov 法令検索で確かめてください。</p>}
+
+  <h2 id="gov">政府側の説明</h2>
+  {c.government_rationale.text
+    ? <div class="side-box gov"><Paras text={c.government_rationale.text} ids={c.government_rationale.source_ids} order={order} /></div>
+    : <p>政府側の説明を確認できませんでした（調べた日：{fmtDate(c.government_rationale.not_found?.checked_on)}、調べた資料：{c.government_rationale.not_found?.searched}）。</p>}
+
+  <h2 id="crit">指摘されている問題点</h2>
+  {c.criticisms.length === 0 ? <p>記録はありません。</p> : (
+    <ul class="side-box crit">{c.criticisms.map((x) => <li><Paras text={x.text} ids={x.source_ids} order={order} /></li>)}</ul>
+  )}
+
+  <RsAccounts names={c.rs_accounts} from={c.hook?.label ?? c.title} levyStart={c.rs_levy_start} />
+  <RsProjects ids={c.rs_project_ids} heading="関係する予算事業（行政事業レビュー）" note={c.rs_note} />
+
+  <h2 id="src">出典</h2>
+  <ol class="sources">
+    {c.sources.map((s) => (
+      <li id={`src-${s.id}`}>
+        <span class="badge">{s.type}</span>{s.publisher}「{s.url ? <a href={s.url}>{s.title}</a> : s.title}」{s.date && `（${fmtDate(s.date)}）`} 取得日 {fmtDate(s.accessed)}{s.url && <span class="host">{host(s.url)}</span>}
+      </li>
+    ))}
+  </ol>
+
+  <h2>確認状況</h2>
+  <p>{ck.text}。{!c.reviewed_by_human && `AI が、数字を出典の資料と（全事例、2026年12月10日）、国会の発言の要約を会議録の本文と（全事例、2026年12月24日）照らし合わせました。この事例を最後に確かめ直したのは${fmtDate(c.last_checked)}です。人の確認はまだ済んでいません。`}</p>
+  {c.open_points.length > 0 && <><p>本サイトがまだ確かめていない点：</p><ul>{c.open_points.map((x) => <li>{x}</li>)}</ul></>}
+
+  {myChanges.length > 0 && (
+    <>
+      <h2 id="changes">変更の記録</h2>
+      <ul>{myChanges.map((x) => <li>{fmtDate(x.date)} <span class="badge">{x.kind}</span>{x.text}</li>)}</ul>
+    </>
+  )}
+  <p class="note">記録の決まりは<a href={u('/about/#changes')}>このサイトについて</a>にあります。誤りに気づいたら<a href={ISSUES_URL}>GitHub Issues</a>でお知らせください。</p>
+
+  <div class="share" aria-label="このページを共有">
+    <span>共有</span>
+    {shares.map((x) => <a class="no-ext" href={x.href} target="_blank" rel="noopener">{x.name}</a>)}
+    <button type="button" class="copy" data-url={pageUrl}>リンクをコピー</button>
+  </div>
+
+  {related.length > 0 && (
+    <section class="related">
+      <h2>同じ分類の事例</h2>
+      <ul>{related.map((x) => <li><a href={u(`/${x.side}/cases/${x.id}/`)}>{x.hook?.label ?? x.title} →</a></li>)}</ul>
+    </section>
+  )}
+  <script>
+    for (const b of document.querySelectorAll<HTMLButtonElement>('.share .copy')) {
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(b.dataset.url!); b.textContent = 'コピーしました'; }
+        catch { b.textContent = 'コピーできませんでした'; }
+        setTimeout(() => (b.textContent = 'リンクをコピー'), 2000);
+      });
+    }
+  </script>
+</Base>
+<style>
+  .hook-top { margin: 12px 0 20px; }
+  .tnum { display: inline-block; min-width: 1.6em; font-size: 11px; color: var(--text-2); }
+  /* 見出しの下の1行。状態は塗りつぶしで一番強く、確認状況と読む時間は小さく */
+  .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 16px; }
+  .st { background: var(--text); color: var(--bg); font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 4px; }
+  .vf { font-size: 13px; color: var(--text-2); }
+  .ok-mark { color: var(--s3); font-weight: 700; }
+  .read-time { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+  /* 要約：本文より一段大きく濃く、左の線で「まずここを読む」と分かるように */
+  .summary { font-size: 1.08rem; font-weight: 500; line-height: 1.8; border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 0 0 20px; }
+  /* 当初と現在：上の帯の色で見分ける（当初は灰、現在は青） */
+  .compare > section.then { border-top: 4px solid var(--text-2); }
+  .compare > section.now { border-top: 4px solid var(--accent); }
+  .compare h3 { font-size: 0.95rem; font-weight: 700; color: var(--text-2); margin-bottom: 4px; }
+  .compare .now h3 { color: var(--link); }
+  .asof { font-weight: 400; font-size: 13px; }
+  /* 段落は Paras.astro が出すので :global を付ける（付けないとこのファイルの見た目が届かない） */
+  .compare :global(p), .side-box :global(p) { margin: 0 0 10px; }
+  .compare :global(p:last-child), .side-box :global(p:last-child) { margin-bottom: 0; }
+  /* 政府側の説明と指摘：左の線の色で見分ける */
+  .side-box { border-left: 4px solid var(--s3); background: var(--surface); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+  .side-box.crit { border-left-color: var(--s2); list-style: none; }
+  .side-box.crit li { padding: 8px 0; } .side-box.crit li + li { border-top: 1px solid var(--rule); }
+  .side-box.crit li:first-child { padding-top: 0; } .side-box.crit li:last-child { padding-bottom: 0; }
+  .fix { border-left: 4px solid var(--s2); background: var(--surface); padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+  .fix ul { margin: 4px 0 0; padding-left: 1.2em; }
+  .ba { color: var(--text-2); }
+  dl.basic { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 14px; margin: 12px 0; }
+  dl.basic dt { color: var(--text-2); }
+  dl.basic dd { margin: 0; min-width: 0; }
+  dl.basic dd .badge { white-space: normal; }
+  .host { display: block; font-size: 12px; color: var(--text-2); }
+  .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0; font-size: 14px; }
+  .share a, .share button { border: 1px solid var(--rule); border-radius: 999px; padding: 4px 14px; text-decoration: none; color: var(--text); background: var(--bg); font-size: 14px; cursor: pointer; }
+  .related ul { list-style: none; padding: 0; }
+  .related li { border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  .benefit th { min-width: 6.5em; white-space: nowrap; }
+</style>

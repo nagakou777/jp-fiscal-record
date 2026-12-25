@@ -1,0 +1,106 @@
+---
+import { u } from '../../lib/url.mjs';
+// 基幹税の税率の推移（視点3）。数値はすべて data/rates/*.csv から。法案と、成立したがまだ始まっていない税率はグラフに入れず、下の表で区別して出す。
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import { load, toYear, fmtDate, lastChecked } from '../../lib/data.mjs';
+const { rates, brackets, datasets } = load();
+const done = rates.filter((r) => r.status === '施行済み');
+const pts = (tax: string, item: string, col: string) => done.filter((r) => r.tax === tax && r.item.startsWith(item))
+  .map((r) => ({ x: toYear(r.effective_date), y: Number(r[col]), date: r.effective_date }));
+const notYet = rates.filter((r) => r.status !== '施行済み');
+const years = [...new Set(brackets.map((b) => b.effective_year))];
+const yen = (v: string) => (v ? `${Number(v) / 10000}万円` : '');
+const checked = lastChecked(rates.flatMap((r) => r.source_id.split(';')).map((id) => datasets.get(id.trim())?.accessed));
+---
+<Base title="税率の推移" lastChecked={checked}>
+  <h1>基幹税の税率の推移</h1>
+  <p class="lead">税率は法律の条文・財務省の資料・国会会議録で確かめた値です。年の数え方は税によって違います（消費税は施行日、所得税は年分、法人税は年度、相続税は相続の時期）。</p>
+
+  <h2>消費税</h2>
+  <Chart id="rates-consumption" title="消費税の税率（国と地方の合計）" unit="%"
+    series={[
+      { name: '標準税率', slot: 1, step: true, points: pts('消費税', '標準税率', 'rate_total') },
+      { name: '軽減税率（飲食料品など）', slot: 2, step: true, points: pts('消費税', '軽減税率', 'rate_total') },
+    ]} />
+
+  <h2>所得税・住民税</h2>
+  <Chart id="rates-income-top" title="所得税と住民税の最高税率" unit="%"
+    series={[
+      { name: '所得税', slot: 1, step: true, points: pts('所得税', '最高税率', 'rate_national') },
+      { name: '住民税（所得割）', slot: 2, step: true, points: [
+        ...pts('住民税（所得割）', '最高税率', 'rate_local'),
+        ...pts('住民税（所得割）', '標準税率', 'rate_local').filter((p) => !done.some((r) => r.tax === '住民税（所得割）' && r.item === '最高税率' && r.effective_date === p.date)),
+      ] },
+    ]} />
+  <p class="note">1970年の行は、1984年の国会答弁（大蔵省主税局長）による「75%の水準は昭和45年から」に基づきます。所得税には別に復興特別所得税（2013年から基準所得税額の2.1%）がかかります。</p>
+  <details>
+    <summary>所得税の税率の刻み（課税所得金額ごと）</summary>
+    {years.map((y) => (
+      <div class="table-wrap">
+        <h3>{y}年分から</h3>
+        <table>
+          <thead><tr><th scope="col">課税所得金額</th><th scope="col" class="num">税率</th></tr></thead>
+          <tbody>
+            {brackets.filter((b) => b.effective_year === y).map((b) => (
+              <tr><td>{yen(b.lower_jpy)}〜{b.upper_jpy ? yen(b.upper_jpy) : ''}</td><td class="num">{b.rate}%</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+    <p class="source">出典：<a href={datasets.get('ds-mof-income-tax-rate-structure').url}>{datasets.get('ds-mof-income-tax-rate-structure').name}</a>（財務省、取得日 {fmtDate(datasets.get('ds-mof-income-tax-rate-structure').accessed)}）。加工：表の区切りと税率を書き写した</p>
+  </details>
+
+  <h2>法人税</h2>
+  <Chart id="rates-corporate" title="法人税の基本税率" unit="%"
+    series={[{ name: '基本税率', slot: 1, step: true, points: pts('法人税', '基本税率', 'rate_national') }]} />
+  <p>資本金1億円以下の法人などの所得のうち年800万円以下の部分は、法人税法の本則では19%です（第66条第2項）。2012年4月1日から2027年3月31日までに始まる事業年度は、特例で15%（所得が年10億円を超える事業年度は17%）です（租税特別措置法第42条の3の2）。与党の2027年度の<a href="https://storage2.jimin.jp/pdf/news/policy/214884_1.pdf">税制改正大綱</a>（2026年12月18日。法律になる前の案）には、期限を2年延ばし、所得が年1億円を超える事業年度を特例から外す案があります。</p>
+
+  <h2>相続税</h2>
+  <Chart id="rates-inheritance-top" title="相続税の最高税率" unit="%"
+    series={[{ name: '最高税率', slot: 1, step: true, points: pts('相続税', '最高税率', 'rate_national') }]} />
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">適用の始まり</th><th scope="col">基礎控除</th><th scope="col">最高税率がかかる部分</th></tr></thead>
+      <tbody>
+        {done.filter((r) => r.tax === '相続税' && r.item.startsWith('最高税率')).map((r) => {
+          const fix = done.find((x) => x.tax === '相続税' && x.item === '基礎控除（定額）' && x.effective_date === r.effective_date);
+          const per = done.find((x) => x.tax === '相続税' && x.item === '基礎控除（法定相続人1人あたり）' && x.effective_date === r.effective_date);
+          return <tr><td>{fmtDate(r.effective_date)}</td><td>{fix ? `${fix.rate_total}万円＋${per?.rate_total}万円×法定相続人の数` : '（変わらず）'}</td><td>{r.item.replace(/^最高税率（|）$/g, '')}</td></tr>;
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>厚生年金の保険料（参考）</h2>
+  <Chart id="rates-pension" title="厚生年金の保険料率（労使の合計）" unit="%"
+    series={[{ name: '保険料率', slot: 1, step: true, points: pts('厚生年金保険料', '保険料率', 'rate_total') }]} />
+
+  <h2>健康保険料・介護保険料（協会けんぽ、参考）</h2>
+  <p>中小企業の従業員などが入る協会けんぽの率です。会社の健康保険組合や国民健康保険は、率が違います。2003年に下がった後の率（8.2%）は、月給と賞与を合わせた額に保険料をかける「総報酬制」を入れたのと同じ改正で決まったもので、前の率とそのまま比べられません。2026年度は率が9.9%に下がりましたが、同じ年度から<a href={u('/tax/cases/childcare-support-levy/')}>子ども・子育て支援金</a>（0.23%）が上乗せされ、合わせると10.13%です（図には入れていません）。この引き下げを、厚生労働省の保険局長は「三十四年ぶり」と答弁しています（表では1992年の引き下げから数えて34年）。</p>
+  <Chart id="rates-health" title="協会けんぽの健康保険料率と介護保険料率（労使の合計）" unit="%"
+    series={[
+      { name: '健康保険料率', slot: 1, step: true, points: pts('健康保険料（協会けんぽ）', '保険料率', 'rate_total') },
+      { name: '介護保険料率（40〜64歳）', slot: 2, step: true, points: pts('介護保険料（協会けんぽ）', '保険料率', 'rate_total') },
+    ]} />
+
+  <h2 id="gasoline">ガソリン税（揮発油税・地方揮発油税）</h2>
+  <p>ガソリン1リットルにかかる国の税の合計です（1955年からの地方道路税、2009年からの地方揮発油税は、国が集めて地方に配る税）。1974年に「二年間の暫定措置」として上乗せが始まり、延長と「当分の間」への切り替えを経て、2025年12月31日に廃止されました（事例「<a href={u('/tax/cases/gasoline-provisional-rate/')}>ガソリンの暫定税率</a>」）。</p>
+  <Chart id="rates-gasoline" title="ガソリン税の税率（1リットルあたり、合計）" unit="円"
+    series={[{ name: '揮発油税＋地方道路税・地方揮発油税', slot: 1, step: true, points: pts('ガソリン税（揮発油税・地方揮発油税）', '税率', 'rate_total').map((p) => ({ ...p, y: p.y / 1000 })) }]} />
+
+  <h2>{notYet.some((r) => r.status === '予定(法案)') ? '決まっているが、まだ始まっていないもの・法案' : '決まっているが、まだ始まっていないもの'}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">始まり</th><th scope="col">内容</th></tr></thead>
+      <tbody>
+        {notYet.map((r) => (
+          <tr><td style="white-space:nowrap">{fmtDate(r.effective_date)}</td>
+            <td><strong>{r.tax}</strong> <span class:list={['badge', { planned: r.status === '予定(法案)' }]}>{r.status}</span><br />{r.item}：{r.rate_total || r.rate_national}{r.unit}。{r.note}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">まだ始まっていない税率は、グラフに入れません。状態は、e-Gov 法令検索と衆議院・参議院の議案情報で確かめた時点のものです。</p>
+</Base>

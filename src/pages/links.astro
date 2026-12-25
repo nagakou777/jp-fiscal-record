@@ -1,0 +1,27 @@
+---
+// 外部サイトへの案内。中身は data/links.yaml。
+import Base from '../layouts/Base.astro';
+import { load, fmtDate } from '../lib/data.mjs';
+const { links } = load();
+const last = links.flatMap((g) => g.items.map((i) => i.checked)).sort().at(-1);
+---
+<Base title="関連サイト" lastChecked={last}>
+  <h1>関連サイト</h1>
+  <p class="lead">本サイトは、税・負担ごとの「当初の説明 → 経緯 → 現在」と、根拠条文の変化を記録します。予算の全事業・全支出先の検索、詳細な資金の流れ、予算の組み替えは作らず、次のサイトを案内します。</p>
+  <p>掲載は、本サイトの内容と役割が重なるかどうかで選んだもので、運営者や内容を支持するものではありません。政党・団体が作成したものはその旨を書いています。</p>
+  {links.map((g) => (
+    <section>
+      <h2>{g.group}</h2>
+      <ul class="cards">
+        {g.items.map((i) => (
+          <li>
+            <a href={i.url}><strong>{i.name}</strong></a>
+            <p>{i.use}</p>
+            <p class="meta">{i.by}・リンクの確認 {fmtDate(i.checked)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+<style>.meta { font-size: 13px; color: var(--text-2); margin: 0; }</style>

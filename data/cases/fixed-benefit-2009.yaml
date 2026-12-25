@@ -1,0 +1,158 @@
+id: fixed-benefit-2009
+title: 定額給付金（2009年）
+summary: 2008年度の第2次補正予算で、1人1万2千円（65歳以上と18歳以下は2万円）を配った給付金。予算は給付額1兆9,570億円、事務費825億円。2010年3月末までに給付した額は1兆9,367億円（予算の99.0%）だった
+summary_source_ids: [s1, s2, s9, s12]
+side: spending
+category: [p13-benefits]
+tax_type: 給付金（補正予算の事業。根拠の法律は無い）
+status: 終了
+verification: 確認済み
+reviewed_by_human: false
+open_points:
+  - 実際に使った事務費
+original_claim:
+  text: |-
+    首相は、定額給付金は家計への緊急支援であり、あわせて消費を増やす経済効果もある、生活対策の重要な施策だと説明した（2009年1月）。
+    総務大臣は、75兆円の経済対策のうちの2兆円で、緊急の生活支援と、景気回復のきっかけに使うものだと説明した。
+  source_ids: [s3, s4]
+current_state:
+  text: |-
+    1回限りの給付として実施され、終わっている。
+    予算は2008年度第2次補正予算の「定額給付金給付事業助成費」2兆395億円（衆議院事務総長の報告）で、そのうち給付額が1兆9,570億円、事務費が825億円（財務大臣の答弁）。
+    総務省の最終結果（2010年3月31日時点）では、給付対象5,473万世帯の97.7%に給付し、給付済みの額は1兆9,367億円（予算の給付額の99.0%）だった。実際に使った事務費は、本サイトではまだ確かめていない。
+  as_of: "2026-12-08"
+  source_ids: [s2, s5, s12, s7]
+government_rationale:
+  text: |-
+    事務費について財務大臣は、給付額1兆9,570億円に対して825億円で約4.2%であり、1997年度の臨時福祉特別給付金（4.9%）、1998年度の臨時福祉特別給付金（5.0%）、地域振興券（9.9%）と比べて、全体では適正な事業費だと答弁した。
+  source_ids: [s2]
+criticisms:
+  - text: |-
+      生活支援なのか景気対策なのか、政策の理念があいまいだ。根拠となる法律を作らず、予算だけでこれだけの事業を行うのは問題だ（2009年2月、参議院の委員会での、定額給付金の支出を認めない法律案を出した野党議員の答弁）。
+    source_ids: [s5]
+  - text: |-
+      国民の8割が望んでいない。高額所得者も対象になっている。事務費に825億円もかかる（2009年3月、衆議院本会議の反対討論）。
+    source_ids: [s6]
+timeline:
+  - date: "2009-01-26"
+    event: 参議院が、2次補正予算から定額給付金の2兆395億円を削る修正をした（衆議院の議決が優先し、予算は成立）
+    source_ids: [s7]
+  - date: "2009-03-04"
+    event: 財源のための特例法案が参議院で否決され、衆議院で再び可決された
+    source_ids: [s8]
+benefit:
+  name: 定額給付金
+  fiscal_year: FY2008
+  target: 全員（所得制限なし。住民基本台帳などの情報で年齢を区分）
+  amount_per: 1人1万2千円（65歳以上と18歳以下は2万円）
+  budget:
+    kind: 予算
+    payment_yen: 1957000000000
+    admin_cost_yen: 82500000000
+    source_ids: [s2]
+  paid:
+    amount_yen: 1936700000000
+    as_of: "2010-03-31"
+    source_ids: [s12]
+  lead_time:
+    text: 予算の成立（2009年1月27日）から最初の給付（3月5日、2市町村）まで37日。財源の特例法の成立は3月4日。すべての市区町村で給付が始まったのは5月28日
+    source_ids: [s10, s11]
+rs_project_ids: []
+sources:
+  - id: s1
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2009年1月28日 内閣総理大臣の施政方針演説（1人1万2千円、子どもと高齢者は2万円）
+    date: "2009-01-28"
+    url: https://kokkai.ndl.go.jp/txt/117105254X00620090128/3
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s2
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2009年3月3日 財務大臣の答弁
+    date: "2009-03-03"
+    url: https://kokkai.ndl.go.jp/txt/117114370X00520090303/168
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s3
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2009年1月30日 内閣総理大臣の答弁
+    date: "2009-01-30"
+    url: https://kokkai.ndl.go.jp/txt/117105254X00820090130/4
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s4
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 総務委員会 2009年2月26日 総務大臣の答弁
+    date: "2009-02-26"
+    url: https://kokkai.ndl.go.jp/txt/117104601X00520090226/90
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s5
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 財政金融委員会 2009年2月10日 議員提出の法律案の発議者の答弁
+    date: "2009-02-10"
+    url: https://kokkai.ndl.go.jp/txt/117114370X00220090210/65
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s6
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2009年3月4日 反対討論
+    date: "2009-03-04"
+    url: https://kokkai.ndl.go.jp/txt/117105254X01220090304/17
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s7
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 議院運営委員会 2009年1月26日 事務総長の報告
+    date: "2009-01-26"
+    url: https://kokkai.ndl.go.jp/txt/117104024X00520090126/2
+    accessed: "2026-12-07"
+    archive_url: null
+  - id: s8
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2009年3月4日 議長の宣告（特例法案を3分の2以上の多数で再び可決）
+    date: "2009-03-04"
+    url: https://kokkai.ndl.go.jp/txt/117105254X01220090304/24
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s9
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 本会議 2009年2月9日 財務大臣の答弁（65歳以上と18歳以下に加算、所得制限なし）
+    date: "2009-02-09"
+    url: https://kokkai.ndl.go.jp/txt/117115254X00720090209/8
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s10
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 衆議院 本会議 2009年1月27日 議長の宣告（2次補正予算は衆議院の議決が国会の議決となった）
+    date: "2009-01-27"
+    url: https://kokkai.ndl.go.jp/txt/117105254X00520090127/4
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s11
+    type: 国会会議録
+    publisher: 国立国会図書館 国会会議録検索システム
+    title: 参議院 環境委員会 2009年6月16日 総務大臣官房審議官の答弁（給付の開始）
+    date: "2009-06-16"
+    url: https://kokkai.ndl.go.jp/txt/117114006X01020090616/117
+    accessed: "2026-12-08"
+    archive_url: null
+  - id: s12
+    type: 政府資料
+    publisher: 総務省
+    title: 総務省定額給付金担当「定額給付金の給付状況（最終結果：平成22年3月31日時点）」
+    date: "2010-04-30"
+    url: https://www.soumu.go.jp/main_content/000064356.pdf
+    accessed: "2026-12-08"
+    archive_url: null
+last_checked: "2026-12-24"
