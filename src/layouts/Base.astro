@@ -21,6 +21,8 @@ const here = Astro.url.pathname;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 検索には出さない（リンクからだけ来てもらう。運営者の決定 2026-12-26） -->
+  <meta name="robots" content="noindex" />
   <title>{fullTitle}</title>
   {description && <meta name="description" content={description} />}
   <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
